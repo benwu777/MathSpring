@@ -1217,6 +1217,29 @@ void main() {
     expect(find.text('Practice'), findsWidgets);
   });
 
+  testWidgets('language chosen in settings is kept after reopening the app',
+      (WidgetTester tester) async {
+    final TestWidgetsFlutterBinding binding =
+        TestWidgetsFlutterBinding.ensureInitialized();
+    binding.platformDispatcher.localeTestValue = const Locale('zh', 'TW');
+
+    final AppServices services = createTestServices();
+    await pumpApp(tester, services);
+    await tester.tap(find.byTooltip('設定'));
+    await tester.pumpAndSettle();
+    await tester
+        .ensureVisible(find.byKey(const ValueKey<String>('locale_option_en')));
+    await tester.tap(find.byKey(const ValueKey<String>('locale_option_en')));
+    await tester.pumpAndSettle();
+
+    // Close the app, then open it again with the same stored data.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await pumpApp(tester, services);
+
+    expect(find.text('Start practice'), findsOneWidget);
+    expect(find.text('開始練習'), findsNothing);
+  });
+
   testWidgets('settings offers all four supported language choices',
       (WidgetTester tester) async {
     final TestWidgetsFlutterBinding binding =

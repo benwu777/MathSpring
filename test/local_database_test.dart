@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:mathspring/data/local/app_services.dart';
@@ -129,6 +130,25 @@ void main() {
     expect(favorites, hasLength(1));
     expect(favorites.single.note, '和家人一起討論');
     expect(favorites.single.tags, <String>['數學', '討論']);
+  });
+
+  test('language chosen in the app survives reopening the services', () async {
+    final AppServices first = AppServices(
+      database: database,
+      appPreferencesRepository: appPreferencesRepository,
+    );
+    expect(await first.loadLocalePreference(), isNull);
+
+    await first.saveLocalePreference(const Locale('ja'));
+
+    final AppServices reopened = AppServices(
+      database: database,
+      appPreferencesRepository: AppPreferencesRepository(database),
+    );
+    expect(await reopened.loadLocalePreference(), const Locale('ja'));
+
+    await reopened.saveLocalePreference(const Locale('zh', 'CN'));
+    expect(await first.loadLocalePreference(), const Locale('zh', 'CN'));
   });
 
   test('favorite collection assignments can be replaced together', () async {

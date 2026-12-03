@@ -15,6 +15,14 @@ class AppStrings {
   static Locale resolveLocale(
       Locale? locale, Iterable<Locale> supportedLocales) {
     if (locale?.languageCode == 'zh') {
+      // The script is what the user reads; region is only a fallback
+      // (zh-Hans-US is Simplified, zh-Hant-CN is Traditional).
+      if (locale?.scriptCode == 'Hans') {
+        return const Locale('zh', 'CN');
+      }
+      if (locale?.scriptCode == 'Hant') {
+        return const Locale('zh', 'TW');
+      }
       if (locale?.countryCode == 'CN' || locale?.countryCode == 'SG') {
         return const Locale('zh', 'CN');
       }

@@ -178,4 +178,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(scheduler.settingsOpened, 1);
   });
+
+  testWidgets('notifications use the language chosen in the app from launch',
+      (WidgetTester tester) async {
+    final AppServices shared = services();
+    await shared.saveLocalePreference(const Locale('ja'));
+    await shared.markReminderPromptAnswered();
+    await practiceOnce(tester, shared);
+    final RecordingReminderScheduler scheduler = RecordingReminderScheduler();
+    await scheduler.requestPermission();
+
+    await launch(tester, services: shared, scheduler: scheduler);
+
+    expect(scheduler.lastBatch!.first.body,
+        AppStrings(const Locale('ja')).reminderWinBackBody(202));
+  });
 }

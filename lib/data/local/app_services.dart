@@ -1,4 +1,7 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter/foundation.dart' show ValueNotifier;
+
 import 'package:mathspring/data/local/app_preferences_repository.dart';
 import 'package:mathspring/data/local/favorite_question_repository.dart';
 import 'package:mathspring/data/local/answer_session_repository.dart';
@@ -584,6 +587,31 @@ class AppServices {
       todayMissionComplete: missionComplete,
       streakAtLastPracticeDay: streak,
     );
+  }
+
+  static const String _localeKey = 'app_locale';
+  String? _localeTag;
+
+  /// 使用者在 App 內選的介面語言；沒選過時回傳 null，代表跟著手機語言。
+  Future<Locale?> loadLocalePreference() async {
+    final String? tag = appPreferencesRepository == null
+        ? _localeTag
+        : await appPreferencesRepository!.getValue(_localeKey);
+    if (tag == null || tag.isEmpty) {
+      return null;
+    }
+    final List<String> parts = tag.split('_');
+    return Locale(parts.first, parts.length > 1 ? parts[1] : null);
+  }
+
+  Future<void> saveLocalePreference(Locale locale) async {
+    final String tag = locale.countryCode == null
+        ? locale.languageCode
+        : '${locale.languageCode}_${locale.countryCode}';
+    _localeTag = tag;
+    if (appPreferencesRepository != null) {
+      await appPreferencesRepository!.setValue(_localeKey, tag);
+    }
   }
 
   bool _enteredBefore = false;

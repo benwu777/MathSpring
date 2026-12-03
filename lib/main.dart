@@ -146,8 +146,15 @@ class _MathSpringAppState extends State<MathSpringApp>
     if (widget.services != null) {
       _attachReminders(widget.services!);
     }
-    _servicesFuture = opened.then((AppServices services) {
+    // Apply the language chosen in the app before the first screen shows.
+    _servicesFuture = opened.then((AppServices services) async {
       _attachReminders(services);
+      final Locale? saved = await services.loadLocalePreference();
+      if (saved != null && mounted) {
+        setState(() => _localeOverride ??= saved);
+        // Reminders may have been scheduled in the device language already.
+        unawaited(_reminders?.refresh());
+      }
       return services;
     });
     _monetization = widget.monetizationService ??
@@ -211,6 +218,8 @@ class _MathSpringAppState extends State<MathSpringApp>
     });
     // Scheduled notification text follows the app language.
     unawaited(_reminders?.refresh());
+    unawaited(_servicesFuture
+        .then((AppServices services) => services.saveLocalePreference(locale)));
   }
 
   @override
