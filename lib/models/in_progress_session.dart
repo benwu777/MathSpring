@@ -82,8 +82,9 @@ class InProgressSession {
         'currentIndex': currentIndex,
         'startedAtIso': startedAtIso,
         'answers': answers,
-        'practiceAnswers':
-            practiceAnswers.map((InProgressPracticeAnswer a) => a.toJson()).toList(),
+        'practiceAnswers': practiceAnswers
+            .map((InProgressPracticeAnswer a) => a.toJson())
+            .toList(),
         'isReviewing': isReviewing,
         'examQuestionCount': examQuestionCount,
         'examTimeLimitSeconds': examTimeLimitSeconds,
@@ -101,10 +102,11 @@ class InProgressSession {
         startedAtIso: json['startedAtIso'] as String,
         answers: Map<String, String>.from(
             (json['answers'] as Map?) ?? const <String, String>{}),
-        practiceAnswers: ((json['practiceAnswers'] as List?) ?? const <dynamic>[])
-            .map((dynamic e) => InProgressPracticeAnswer.fromJson(
-                Map<String, dynamic>.from(e as Map)))
-            .toList(),
+        practiceAnswers:
+            ((json['practiceAnswers'] as List?) ?? const <dynamic>[])
+                .map((dynamic e) => InProgressPracticeAnswer.fromJson(
+                    Map<String, dynamic>.from(e as Map)))
+                .toList(),
         isReviewing: (json['isReviewing'] as bool?) ?? false,
         examQuestionCount: json['examQuestionCount'] as int?,
         examTimeLimitSeconds: json['examTimeLimitSeconds'] as int?,

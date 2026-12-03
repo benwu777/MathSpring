@@ -36,7 +36,8 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized();
 
     final QuestionBank grade9Pack = await BundledQuestionBankRepository()
-        .loadPack('assets/questions/geometry/grade9_foundation.geometry.v1.json');
+        .loadPack(
+            'assets/questions/geometry/grade9_foundation.geometry.v1.json');
     final Question question = grade9Pack.questions.firstWhere(
       (Question item) => item.id == 'geometry_grade9_foundation_160',
     );
@@ -85,7 +86,8 @@ void main() {
       'challengeTier': 'competition',
       'prompt': {
         'zh-Hant': '觀察圖形，在 0 到 2π 間，sin(x) 與 cos(x) 在哪裡達到最大值？',
-        'en': 'On 0 to 2π, where do sin(x) and cos(x) reach their maximum values?',
+        'en':
+            'On 0 to 2π, where do sin(x) and cos(x) reach their maximum values?',
       },
       'answer': {
         'zh-Hant': 'sin(x) 在 π/2 達最大值 1，cos(x) 在 0 達最大值 1。',
@@ -93,7 +95,10 @@ void main() {
       },
       'solutionSteps': {
         'zh-Hant': ['找出兩條曲線的最高點。', '讀取對應的 x 座標。'],
-        'en': ['Find the peaks of both curves.', 'Read the corresponding x-values.'],
+        'en': [
+          'Find the peaks of both curves.',
+          'Read the corresponding x-values.'
+        ],
       },
       'figure': {
         'type': 'custom',
@@ -118,7 +123,8 @@ void main() {
         'name': 'MathSpring Editorial',
         'reference': 'kangaroo-style geometry',
         'displayText': 'Math Kangaroo USA 2025, Grades 3-4, Problem 12',
-        'notes': 'Rewritten from competition-style structure without protected wording.',
+        'notes':
+            'Rewritten from competition-style structure without protected wording.',
       },
     };
 
@@ -141,7 +147,8 @@ void main() {
     );
   });
 
-  test('matches Traditional Chinese question content for zh-TW locale codes', () {
+  test('matches Traditional Chinese question content for zh-TW locale codes',
+      () {
     final Question question = Question.fromJson({
       'id': 'locale_test_001',
       'topic': 'geometry',
@@ -202,9 +209,11 @@ void main() {
     expect(source.round, 'Final Round');
     expect(source.division, 'Grades 3-4');
     expect(source.problemNumber, '12');
-    expect(source.sourceUrl, 'https://mathkangaroo.org/mks/practice/pdf-exams/');
+    expect(
+        source.sourceUrl, 'https://mathkangaroo.org/mks/practice/pdf-exams/');
     expect(source.rightsStatus, 'needs_review');
-    expect(source.displayLabel, 'Math Kangaroo USA 2025, Grades 3-4, Problem 12');
+    expect(
+        source.displayLabel, 'Math Kangaroo USA 2025, Grades 3-4, Problem 12');
   });
 
   test('matches Simplified Chinese and Japanese locale fallbacks', () {
@@ -252,18 +261,27 @@ void main() {
   test('grade range helpers expand and filter matching packs', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    expect(levelStagesInRange(minLevelStage: 'grade1', maxLevelStage: 'grade2'), [
+    expect(
+        levelStagesInRange(minLevelStage: 'grade1', maxLevelStage: 'grade2'), [
       'grade1',
       'grade2',
     ]);
-    expect(levelStagesInRange(minLevelStage: 'grade3', maxLevelStage: 'grade4'), [
+    expect(
+        levelStagesInRange(minLevelStage: 'grade3', maxLevelStage: 'grade4'), [
       'grade3',
       'grade4',
     ]);
-    expect(isLevelStageWithinRange('grade4', minLevelStage: 'grade3', maxLevelStage: 'grade6'), isTrue);
-    expect(isLevelStageWithinRange('grade7', minLevelStage: 'grade3', maxLevelStage: 'grade6'), isFalse);
+    expect(
+        isLevelStageWithinRange('grade4',
+            minLevelStage: 'grade3', maxLevelStage: 'grade6'),
+        isTrue);
+    expect(
+        isLevelStageWithinRange('grade7',
+            minLevelStage: 'grade3', maxLevelStage: 'grade6'),
+        isFalse);
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final BundledQuestionManifest manifest = await repository.loadManifest();
     final List<BundledQuestionPackInfo> groupedPacks = manifest.packs
         .where(
@@ -290,21 +308,23 @@ void main() {
 
     const String manifestAssetPath = 'assets/questions/manifest.json';
     final String rawJson = await rootBundle.loadString(manifestAssetPath);
-    final Map<String, dynamic> decoded = jsonDecode(rawJson) as Map<String, dynamic>;
+    final Map<String, dynamic> decoded =
+        jsonDecode(rawJson) as Map<String, dynamic>;
 
-    final BundledQuestionManifest manifest = BundledQuestionManifest.fromJson(decoded);
+    final BundledQuestionManifest manifest =
+        BundledQuestionManifest.fromJson(decoded);
 
     expect(manifest.version, 1);
     expect(manifest.packs, hasLength(50));
     expect(manifest.packs.first.topicCode, 'geometry');
     expect(manifest.packs.first.levelStage, 'grade4');
     expect(manifest.packs.first.questionCount, greaterThanOrEqualTo(10));
-    final List<BundledQuestionPackInfo> upperAlgebraPacks = manifest.packs
-        .where((pack) => pack.topicCode == 'algebra')
-        .toList();
+    final List<BundledQuestionPackInfo> upperAlgebraPacks =
+        manifest.packs.where((pack) => pack.topicCode == 'algebra').toList();
     final List<BundledQuestionPackInfo> upperGeometryPacks = manifest.packs
         .where(
-          (pack) => pack.topicCode == 'geometry' &&
+          (pack) =>
+              pack.topicCode == 'geometry' &&
               pack.levelStage.startsWith('grade') &&
               {'grade7', 'grade8', 'grade9', 'grade10', 'grade11', 'grade12'}
                   .contains(pack.levelStage),
@@ -312,21 +332,24 @@ void main() {
         .toList();
     final List<BundledQuestionPackInfo> upperNumberTheoryPacks = manifest.packs
         .where(
-          (pack) => pack.topicCode == 'number_theory' &&
+          (pack) =>
+              pack.topicCode == 'number_theory' &&
               {'grade7', 'grade8', 'grade9', 'grade10', 'grade11', 'grade12'}
                   .contains(pack.levelStage),
         )
         .toList();
     final List<BundledQuestionPackInfo> upperCombinatoricsPacks = manifest.packs
         .where(
-          (pack) => pack.topicCode == 'combinatorics' &&
+          (pack) =>
+              pack.topicCode == 'combinatorics' &&
               {'grade7', 'grade8', 'grade9', 'grade10', 'grade11', 'grade12'}
                   .contains(pack.levelStage),
         )
         .toList();
     final List<BundledQuestionPackInfo> upperLogicPacks = manifest.packs
         .where(
-          (pack) => pack.topicCode == 'logic' &&
+          (pack) =>
+              pack.topicCode == 'logic' &&
               {'grade7', 'grade8', 'grade9', 'grade10', 'grade11', 'grade12'}
                   .contains(pack.levelStage),
         )
@@ -374,8 +397,14 @@ void main() {
                 pack.topicCode != 'geometry' &&
                 pack.topicCode != 'number_theory' &&
                 pack.topicCode != 'combinatorics' &&
-                !({'grade7', 'grade8', 'grade9', 'grade10', 'grade11', 'grade12'}
-                        .contains(pack.levelStage) &&
+                !({
+                      'grade7',
+                      'grade8',
+                      'grade9',
+                      'grade10',
+                      'grade11',
+                      'grade12'
+                    }.contains(pack.levelStage) &&
                     pack.topicCode == 'logic'),
           )
           .every((pack) => pack.questionCount >= 10),
@@ -406,12 +435,14 @@ void main() {
       final File file = entity as File;
       final Map<String, dynamic> payload =
           jsonDecode(await file.readAsString()) as Map<String, dynamic>;
-      final List<dynamic> questions = payload['questions'] as List<dynamic>? ?? <dynamic>[];
+      final List<dynamic> questions =
+          payload['questions'] as List<dynamic>? ?? <dynamic>[];
 
       for (final dynamic question in questions) {
         final Map<String, dynamic> record = question as Map<String, dynamic>;
         final Map<String, dynamic> solutionSteps =
-            record['solutionSteps'] as Map<String, dynamic>? ?? <String, dynamic>{};
+            record['solutionSteps'] as Map<String, dynamic>? ??
+                <String, dynamic>{};
         final List<String> texts = <String>[
           jsonEncode(record['prompt']),
           jsonEncode(record['answer']),
@@ -465,7 +496,8 @@ void main() {
     );
   });
 
-  test('olympiad template examples document one worked sample per topic', () async {
+  test('olympiad template examples document one worked sample per topic',
+      () async {
     final File examplesFile = File('docs/olympiad-template-examples.md');
 
     expect(await examplesFile.exists(), isTrue);
@@ -517,7 +549,8 @@ void main() {
     expect(templates, hasLength(36));
 
     final Set<String> topics = templates
-        .map((template) => (template as Map<String, dynamic>)['topicCode'] as String)
+        .map((template) =>
+            (template as Map<String, dynamic>)['topicCode'] as String)
         .toSet();
     expect(
       topics,
@@ -532,7 +565,8 @@ void main() {
     );
   });
 
-  test('parses olympiad template registry entries into typed records', () async {
+  test('parses olympiad template registry entries into typed records',
+      () async {
     final File registryFile = File(
       'assets/question_templates/olympiad_template_registry.v1.json',
     );
@@ -589,7 +623,8 @@ void main() {
   test('loads all bundled question packs through manifest indexing', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final List<QuestionBank> packs = await repository.loadAllPacks();
     final Map<String, dynamic> manifestJson = jsonDecode(
       await rootBundle.loadString('assets/questions/manifest.json'),
@@ -612,15 +647,16 @@ void main() {
       packs.every(
         (pack) {
           final bool isUpperOlympiadPack = pack.questions.isNotEmpty &&
-              {'algebra', 'geometry'}.contains(pack.questions.first.topic) &&
-              {
-                'grade7',
-                'grade8',
-                'grade9',
-                'grade10',
-                'grade11',
-                'grade12',
-              }.contains(pack.questions.first.levelStage) ||
+                  {'algebra', 'geometry'}
+                      .contains(pack.questions.first.topic) &&
+                  {
+                    'grade7',
+                    'grade8',
+                    'grade9',
+                    'grade10',
+                    'grade11',
+                    'grade12',
+                  }.contains(pack.questions.first.levelStage) ||
               (pack.questions.isNotEmpty &&
                   pack.questions.first.topic == 'number_theory' &&
                   {
@@ -642,7 +678,15 @@ void main() {
                     'grade12',
                   }.contains(pack.questions.first.levelStage)) ||
               (pack.questions.isNotEmpty &&
-                  pack.questions.first.topic == 'logic' &&
+                      pack.questions.first.topic == 'logic' &&
+                      {
+                        'grade7',
+                        'grade8',
+                        'grade9',
+                        'grade10',
+                        'grade11',
+                        'grade12',
+                      }.contains(pack.questions.first.levelStage)) &&
                   {
                     'grade7',
                     'grade8',
@@ -650,15 +694,7 @@ void main() {
                     'grade10',
                     'grade11',
                     'grade12',
-                  }.contains(pack.questions.first.levelStage)) &&
-              {
-                'grade7',
-                'grade8',
-                'grade9',
-                'grade10',
-                'grade11',
-                'grade12',
-              }.contains(pack.questions.first.levelStage);
+                  }.contains(pack.questions.first.levelStage);
           if (!isUpperOlympiadPack) {
             return pack.questions.length >= 10;
           }
@@ -685,7 +721,8 @@ void main() {
     );
     final List<QuestionBank> geometryPacks = packs
         .where(
-          (pack) => pack.questions.isNotEmpty &&
+          (pack) =>
+              pack.questions.isNotEmpty &&
               pack.questions.every((question) => question.topic == 'geometry'),
         )
         .toList();
@@ -716,7 +753,8 @@ void main() {
     expect(totalGeometryQuestions, expectedGeometryQuestions);
     expect(packs.first.questions.first.figure.type, FigureType.custom);
     expect(packs.first.questions.first.answerMode, isNotNull);
-    expect(packs.first.questions.first.source?.type, 'rewritten_olympiad_style');
+    expect(
+        packs.first.questions.first.source?.type, 'rewritten_olympiad_style');
     expect(packs.last.questions.first.answerMode, isNotNull);
     expect(
       packs.every(
@@ -730,7 +768,8 @@ void main() {
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade2Pack = await repository.loadPack(
       'assets/questions/geometry/grade2_foundation.geometry.v1.json',
     );
@@ -743,40 +782,51 @@ void main() {
     expect(grade4Pack.questions.first.figure.kind, isNot('trig_plane'));
   });
 
-  test('upper logic packs are no longer mostly duplicated across grades', () async {
+  test('upper logic packs are no longer mostly duplicated across grades',
+      () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final List<QuestionBank> logicPacks = <QuestionBank>[
-      await repository.loadPack('assets/questions/logic/grade3_foundation.logic.v1.json'),
-      await repository.loadPack('assets/questions/logic/grade4_foundation.logic.v1.json'),
-      await repository.loadPack('assets/questions/logic/grade5_foundation.logic.v1.json'),
-      await repository.loadPack('assets/questions/logic/grade6_foundation.logic.v1.json'),
+      await repository
+          .loadPack('assets/questions/logic/grade3_foundation.logic.v1.json'),
+      await repository
+          .loadPack('assets/questions/logic/grade4_foundation.logic.v1.json'),
+      await repository
+          .loadPack('assets/questions/logic/grade5_foundation.logic.v1.json'),
+      await repository
+          .loadPack('assets/questions/logic/grade6_foundation.logic.v1.json'),
     ];
 
     for (int i = 0; i < logicPacks.length; i++) {
       for (int j = i + 1; j < logicPacks.length; j++) {
-        final Set<String> promptsA = logicPacks[i].questions
+        final Set<String> promptsA = logicPacks[i]
+            .questions
             .map((question) => question.localizedPrompt('zh-Hant'))
             .toSet();
-        final Set<String> promptsB = logicPacks[j].questions
+        final Set<String> promptsB = logicPacks[j]
+            .questions
             .map((question) => question.localizedPrompt('zh-Hant'))
             .toSet();
         final Set<String> overlap = promptsA.intersection(promptsB);
         expect(
           overlap.length,
           lessThanOrEqualTo(1),
-          reason: 'logic packs ${i + 3} and ${j + 3} should not share large prompt sets',
+          reason:
+              'logic packs ${i + 3} and ${j + 3} should not share large prompt sets',
         );
       }
     }
   });
 
-  test('audited logic questions stay internally consistent and uniquely solvable',
+  test(
+      'audited logic questions stay internally consistent and uniquely solvable',
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade2Pack = await repository.loadPack(
       'assets/questions/logic/grade2_foundation.logic.v1.json',
     );
@@ -931,7 +981,8 @@ void main() {
   test('split mixed packs stay competition-like and multi-topic', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     for (final String path in <String>[
       'assets/questions/mixed/grade5_foundation.mixed.v1.json',
       'assets/questions/mixed/grade6_foundation.mixed.v1.json',
@@ -944,9 +995,8 @@ void main() {
         containsAll(<String>['zh-Hant', 'zh-Hans', 'en', 'ja']),
       );
 
-      final Set<String> topics = mixedPack.questions
-          .map((question) => question.topic)
-          .toSet();
+      final Set<String> topics =
+          mixedPack.questions.map((question) => question.topic).toSet();
       expect(topics.length, greaterThanOrEqualTo(4));
       expect(
         mixedPack.questions.every(
@@ -957,10 +1007,12 @@ void main() {
     }
   });
 
-  test('phase 1 ships a single foundation tier (no difficulty layering)', () async {
+  test('phase 1 ships a single foundation tier (no difficulty layering)',
+      () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     for (final String path in <String>[
       'assets/questions/arithmetic/grade6_foundation.arithmetic.v1.json',
       'assets/questions/geometry/grade6_foundation.geometry.v1.json',
@@ -987,7 +1039,8 @@ void main() {
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank geometryPack = await repository.loadPack(
       'assets/questions/geometry/grade6_foundation.geometry.v1.json',
     );
@@ -1017,7 +1070,8 @@ void main() {
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade3Pack = await repository.loadPack(
       'assets/questions/geometry/grade3_foundation.geometry.v1.json',
     );
@@ -1055,7 +1109,8 @@ void main() {
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade1Pack = await repository.loadPack(
       'assets/questions/geometry/grade1_foundation.geometry.v1.json',
     );
@@ -1117,7 +1172,8 @@ void main() {
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade1Pack = await repository.loadPack(
       'assets/questions/geometry/grade1_foundation.geometry.v1.json',
     );
@@ -1175,11 +1231,13 @@ void main() {
     );
   });
 
-  test('grade4 arithmetic pack includes multiple four-language olympiad-style questions',
+  test(
+      'grade4 arithmetic pack includes multiple four-language olympiad-style questions',
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade4Pack = await repository.loadPack(
       'assets/questions/arithmetic/grade4_foundation.arithmetic.v1.json',
     );
@@ -1199,11 +1257,13 @@ void main() {
     );
   });
 
-  test('grade3 arithmetic pack includes multiple four-language olympiad-style questions',
+  test(
+      'grade3 arithmetic pack includes multiple four-language olympiad-style questions',
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade3Pack = await repository.loadPack(
       'assets/questions/arithmetic/grade3_foundation.arithmetic.v1.json',
     );
@@ -1223,11 +1283,13 @@ void main() {
     );
   });
 
-  test('grade1 arithmetic pack includes multiple four-language olympiad-style questions',
+  test(
+      'grade1 arithmetic pack includes multiple four-language olympiad-style questions',
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade1Pack = await repository.loadPack(
       'assets/questions/arithmetic/grade1_foundation.arithmetic.v1.json',
     );
@@ -1247,11 +1309,13 @@ void main() {
     );
   });
 
-  test('grade2 arithmetic pack includes multiple four-language olympiad-style questions',
+  test(
+      'grade2 arithmetic pack includes multiple four-language olympiad-style questions',
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade2Pack = await repository.loadPack(
       'assets/questions/arithmetic/grade2_foundation.arithmetic.v1.json',
     );
@@ -1271,11 +1335,13 @@ void main() {
     );
   });
 
-  test('grade5 arithmetic pack includes multiple four-language olympiad-style questions',
+  test(
+      'grade5 arithmetic pack includes multiple four-language olympiad-style questions',
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade5Pack = await repository.loadPack(
       'assets/questions/arithmetic/grade5_foundation.arithmetic.v1.json',
     );
@@ -1295,11 +1361,13 @@ void main() {
     );
   });
 
-  test('grade6 arithmetic pack includes multiple four-language olympiad-style questions',
+  test(
+      'grade6 arithmetic pack includes multiple four-language olympiad-style questions',
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade6Pack = await repository.loadPack(
       'assets/questions/arithmetic/grade6_foundation.arithmetic.v1.json',
     );
@@ -1319,11 +1387,13 @@ void main() {
     );
   });
 
-  test('all logic packs include multiple four-language olympiad-style questions',
+  test(
+      'all logic packs include multiple four-language olympiad-style questions',
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     const List<String> logicPaths = <String>[
       'assets/questions/logic/grade1_foundation.logic.v1.json',
       'assets/questions/logic/grade2_foundation.logic.v1.json',
@@ -1369,13 +1439,15 @@ void main() {
 
     for (final MapEntry<String, int> entry in minimumCounts.entries) {
       final String rawJson = await rootBundle.loadString(entry.key);
-      final Map<String, dynamic> decoded = jsonDecode(rawJson) as Map<String, dynamic>;
+      final Map<String, dynamic> decoded =
+          jsonDecode(rawJson) as Map<String, dynamic>;
       final QuestionBank bank = QuestionBank.fromJson(decoded);
 
       expect(
         bank.questions.length,
         greaterThanOrEqualTo(entry.value),
-        reason: '${entry.key} should contain at least ${entry.value} logic questions',
+        reason:
+            '${entry.key} should contain at least ${entry.value} logic questions',
       );
     }
   });
@@ -1395,13 +1467,15 @@ void main() {
 
     for (final MapEntry<String, int> entry in minimumCounts.entries) {
       final String rawJson = await rootBundle.loadString(entry.key);
-      final Map<String, dynamic> decoded = jsonDecode(rawJson) as Map<String, dynamic>;
+      final Map<String, dynamic> decoded =
+          jsonDecode(rawJson) as Map<String, dynamic>;
       final QuestionBank bank = QuestionBank.fromJson(decoded);
 
       expect(
         bank.questions.length,
         greaterThanOrEqualTo(entry.value),
-        reason: '${entry.key} should contain at least ${entry.value} arithmetic questions',
+        reason:
+            '${entry.key} should contain at least ${entry.value} arithmetic questions',
       );
     }
   });
@@ -1409,12 +1483,14 @@ void main() {
   test('grade7 packs load with olympiad taxonomy metadata', () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final BundledQuestionManifest manifest = await repository.loadManifest();
 
     final BundledQuestionPackInfo grade7AlgebraPack = manifest.packs.firstWhere(
       (BundledQuestionPackInfo pack) =>
-          pack.path == 'assets/questions/algebra/grade7_foundation.algebra.v1.json',
+          pack.path ==
+          'assets/questions/algebra/grade7_foundation.algebra.v1.json',
     );
 
     final String rawGrade7Pack = await rootBundle.loadString(
@@ -1442,7 +1518,8 @@ void main() {
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade9Pack = await repository.loadPack(
       'assets/questions/geometry/grade9_foundation.geometry.v1.json',
     );
@@ -1468,7 +1545,8 @@ void main() {
     final Question grade10MedianQuestion = grade10Pack.questions.firstWhere(
       (Question item) => item.id == 'geometry_grade10_foundation_006',
     );
-    final Question grade12InscribedAngleQuestion = grade12Pack.questions.firstWhere(
+    final Question grade12InscribedAngleQuestion =
+        grade12Pack.questions.firstWhere(
       (Question item) => item.id == 'geometry_grade12_foundation_004',
     );
     final Question grade12ChordQuestion = grade12Pack.questions.firstWhere(
@@ -1489,11 +1567,13 @@ void main() {
     expect(grade12ChordQuestion.figure.kind, 'geometry_scene');
   });
 
-  test('geometry packs upgrade the next condition-heavy diagrams to geometry_scene',
+  test(
+      'geometry packs upgrade the next condition-heavy diagrams to geometry_scene',
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade9Pack = await repository.loadPack(
       'assets/questions/geometry/grade9_foundation.geometry.v1.json',
     );
@@ -1507,7 +1587,8 @@ void main() {
     final Question grade9MedianQuestion = grade9Pack.questions.firstWhere(
       (Question item) => item.id == 'geometry_grade9_foundation_006',
     );
-    final Question grade9ExternalPointQuestion = grade9Pack.questions.firstWhere(
+    final Question grade9ExternalPointQuestion =
+        grade9Pack.questions.firstWhere(
       (Question item) => item.id == 'geometry_grade9_foundation_007',
     );
     final Question grade10PowerQuestion = grade10Pack.questions.firstWhere(
@@ -1524,7 +1605,8 @@ void main() {
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade10Pack = await repository.loadPack(
       'assets/questions/geometry/grade10_foundation.geometry.v1.json',
     );
@@ -1554,7 +1636,8 @@ void main() {
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade11Pack = await repository.loadPack(
       'assets/questions/geometry/grade11_foundation.geometry.v1.json',
     );
@@ -1584,7 +1667,8 @@ void main() {
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade9Pack = await repository.loadPack(
       'assets/questions/geometry/grade9_foundation.geometry.v1.json',
     );
@@ -1614,7 +1698,8 @@ void main() {
       () async {
     TestWidgetsFlutterBinding.ensureInitialized();
 
-    final BundledQuestionBankRepository repository = BundledQuestionBankRepository();
+    final BundledQuestionBankRepository repository =
+        BundledQuestionBankRepository();
     final QuestionBank grade12Pack = await repository.loadPack(
       'assets/questions/geometry/grade12_foundation.geometry.v1.json',
     );
@@ -1692,7 +1777,8 @@ void main() {
   });
 
   test('grade 4 reviewed figures match their mathematical intent', () async {
-    final file = File('assets/questions/geometry/grade4_foundation.geometry.v1.json');
+    final file =
+        File('assets/questions/geometry/grade4_foundation.geometry.v1.json');
     final pack = QuestionBank.fromJson(
       jsonDecode(await file.readAsString()) as Map<String, dynamic>,
     );
@@ -1700,15 +1786,18 @@ void main() {
         pack.questions.firstWhere((question) => question.id == id);
 
     expect(byId('geometry_grade4_foundation_001').figure.kind, 'none');
-    expect(byId('geometry_grade4_foundation_002').figure.params['filledCells'],
+    expect(
+        byId('geometry_grade4_foundation_002').figure.params['filledCells'],
         equals([
           for (final row in [0, 1])
             for (final col in [0, 1, 2, 3]) [row, col],
           for (final row in [2, 3, 4])
             for (final col in [0, 1, 2, 3, 4, 5]) [row, col],
         ]));
-    expect(byId('geometry_grade4_foundation_003').figure.kind, 'geometry_scene');
-    expect(byId('geometry_grade4_foundation_005').figure.kind, 'geometry_scene');
+    expect(
+        byId('geometry_grade4_foundation_003').figure.kind, 'geometry_scene');
+    expect(
+        byId('geometry_grade4_foundation_005').figure.kind, 'geometry_scene');
     expect(
       byId('geometry_grade4_foundation_005').figure.params['segments'],
       contains(predicate((dynamic segment) =>
@@ -1731,7 +1820,8 @@ void main() {
     expect(byId('geometry_grade4_foundation_008').figure.params['minX'], -6);
   });
 
-  test('legacy kangaroo56 batch 1 uses distinct reviewed replacement questions', () async {
+  test('legacy kangaroo56 batch 1 uses distinct reviewed replacement questions',
+      () async {
     final file = File('assets/questions/mixed/grade6_foundation.mixed.v1.json');
     final rawPack =
         jsonDecode(await file.readAsString()) as Map<String, dynamic>;
@@ -1760,7 +1850,8 @@ void main() {
     expect(third.figure.kind, 'none');
   });
 
-  test('legacy kangaroo56 batch 2 uses distinct reviewed replacement questions', () async {
+  test('legacy kangaroo56 batch 2 uses distinct reviewed replacement questions',
+      () async {
     final file = File('assets/questions/mixed/grade6_foundation.mixed.v1.json');
     final rawPack =
         jsonDecode(await file.readAsString()) as Map<String, dynamic>;
@@ -1788,7 +1879,8 @@ void main() {
     expect(sixth.localizedPrompt('zh-Hant'), contains('3、6、9、12'));
   });
 
-  test('legacy kangaroo56 batch 3 uses distinct reviewed replacement questions', () async {
+  test('legacy kangaroo56 batch 3 uses distinct reviewed replacement questions',
+      () async {
     final file = File('assets/questions/mixed/grade6_foundation.mixed.v1.json');
     final rawPack =
         jsonDecode(await file.readAsString()) as Map<String, dynamic>;
@@ -1816,7 +1908,8 @@ void main() {
     expect(ninth.localizedPrompt('zh-Hant'), contains('3 比 4'));
   });
 
-  test('legacy kangaroo56 batch 4 uses distinct reviewed replacement questions', () async {
+  test('legacy kangaroo56 batch 4 uses distinct reviewed replacement questions',
+      () async {
     final rawPack = jsonDecode(await File(
       'assets/questions/mixed/grade6_foundation.mixed.v1.json',
     ).readAsString()) as Map<String, dynamic>;
@@ -1842,11 +1935,17 @@ void main() {
     expect(twelfth.source?.name, 'Original olympiad-style design');
   });
 
-  test('legacy kangaroo56 batch 5 uses distinct reviewed replacement questions', () async {
-    final rawPack = jsonDecode(await File('assets/questions/mixed/grade6_foundation.mixed.v1.json').readAsString()) as Map<String, dynamic>;
+  test('legacy kangaroo56 batch 5 uses distinct reviewed replacement questions',
+      () async {
+    final rawPack = jsonDecode(
+        await File('assets/questions/mixed/grade6_foundation.mixed.v1.json')
+            .readAsString()) as Map<String, dynamic>;
     final pack = QuestionBank.fromJson(rawPack);
-    Question byId(String id) => pack.questions.firstWhere((question) => question.id == id);
-    Map<String, dynamic> rawById(String id) => (rawPack['questions'] as List).cast<Map<String, dynamic>>().firstWhere((question) => question['id'] == id);
+    Question byId(String id) =>
+        pack.questions.firstWhere((question) => question.id == id);
+    Map<String, dynamic> rawById(String id) => (rawPack['questions'] as List)
+        .cast<Map<String, dynamic>>()
+        .firstWhere((question) => question['id'] == id);
     final thirteenth = byId('mixed_grade6_foundation_026');
     expect(thirteenth.topic, 'mixed');
     expect(rawById(thirteenth.id)['subtopic'], 'restricted_handshake_counting');
@@ -1860,43 +1959,86 @@ void main() {
     expect(fifteenth.source?.name, 'Original olympiad-style design');
   });
 
-  test('legacy kangaroo56 batch 6 uses distinct reviewed replacement questions', () async {
-    final raw = jsonDecode(await File('assets/questions/mixed/grade6_foundation.mixed.v1.json').readAsString()) as Map<String,dynamic>;
-    Map<String,dynamic> byId(String id) => (raw['questions'] as List).cast<Map<String,dynamic>>().firstWhere((q) => q['id'] == id);
-    expect(byId('mixed_grade6_foundation_029')['subtopic'], 'attribute_matching');
-    expect((byId('mixed_grade6_foundation_029')['correctAnswer'] as Map)['value'], 'B');
-    expect(byId('mixed_grade6_foundation_030')['subtopic'], 'square_classification');
-    expect((byId('mixed_grade6_foundation_030')['correctAnswer'] as Map)['value'], '5');
-    expect(byId('mixed_grade6_foundation_031')['subtopic'], 'percent_more_than');
-    expect((byId('mixed_grade6_foundation_031')['correctAnswer'] as Map)['value'], '60');
+  test('legacy kangaroo56 batch 6 uses distinct reviewed replacement questions',
+      () async {
+    final raw = jsonDecode(
+        await File('assets/questions/mixed/grade6_foundation.mixed.v1.json')
+            .readAsString()) as Map<String, dynamic>;
+    Map<String, dynamic> byId(String id) => (raw['questions'] as List)
+        .cast<Map<String, dynamic>>()
+        .firstWhere((q) => q['id'] == id);
+    expect(
+        byId('mixed_grade6_foundation_029')['subtopic'], 'attribute_matching');
+    expect(
+        (byId('mixed_grade6_foundation_029')['correctAnswer'] as Map)['value'],
+        'B');
+    expect(byId('mixed_grade6_foundation_030')['subtopic'],
+        'square_classification');
+    expect(
+        (byId('mixed_grade6_foundation_030')['correctAnswer'] as Map)['value'],
+        '5');
+    expect(
+        byId('mixed_grade6_foundation_031')['subtopic'], 'percent_more_than');
+    expect(
+        (byId('mixed_grade6_foundation_031')['correctAnswer'] as Map)['value'],
+        '60');
   });
 
-  test('legacy kangaroo56 batch 7 uses distinct reviewed replacement questions', () async {
-    final raw = jsonDecode(await File('assets/questions/mixed/grade6_foundation.mixed.v1.json').readAsString()) as Map<String,dynamic>;
-    Map<String,dynamic> byId(String id) => (raw['questions'] as List).cast<Map<String,dynamic>>().firstWhere((q) => q['id'] == id);
-    expect(byId('mixed_grade6_foundation_032')['subtopic'], 'restricted_coin_combinations');
-    expect((byId('mixed_grade6_foundation_032')['correctAnswer'] as Map)['value'], '3');
-    expect(byId('mixed_grade6_foundation_033')['subtopic'], 'inclusion_exclusion_neither');
-    expect((byId('mixed_grade6_foundation_033')['correctAnswer'] as Map)['value'], '5');
-    expect(byId('mixed_grade6_foundation_034')['subtopic'], 'age_difference_invariant');
-    expect((byId('mixed_grade6_foundation_034')['correctAnswer'] as Map)['value'], '10');
+  test('legacy kangaroo56 batch 7 uses distinct reviewed replacement questions',
+      () async {
+    final raw = jsonDecode(
+        await File('assets/questions/mixed/grade6_foundation.mixed.v1.json')
+            .readAsString()) as Map<String, dynamic>;
+    Map<String, dynamic> byId(String id) => (raw['questions'] as List)
+        .cast<Map<String, dynamic>>()
+        .firstWhere((q) => q['id'] == id);
+    expect(byId('mixed_grade6_foundation_032')['subtopic'],
+        'restricted_coin_combinations');
+    expect(
+        (byId('mixed_grade6_foundation_032')['correctAnswer'] as Map)['value'],
+        '3');
+    expect(byId('mixed_grade6_foundation_033')['subtopic'],
+        'inclusion_exclusion_neither');
+    expect(
+        (byId('mixed_grade6_foundation_033')['correctAnswer'] as Map)['value'],
+        '5');
+    expect(byId('mixed_grade6_foundation_034')['subtopic'],
+        'age_difference_invariant');
+    expect(
+        (byId('mixed_grade6_foundation_034')['correctAnswer'] as Map)['value'],
+        '10');
   });
 
-  test('legacy kangaroo56 batch 8 uses distinct reviewed replacement questions', () async {
-    final raw = jsonDecode(await File('assets/questions/mixed/grade6_foundation.mixed.v1.json').readAsString()) as Map<String,dynamic>;
-    Map<String,dynamic> byId(String id) => (raw['questions'] as List).cast<Map<String,dynamic>>().firstWhere((q) => q['id'] == id);
+  test('legacy kangaroo56 batch 8 uses distinct reviewed replacement questions',
+      () async {
+    final raw = jsonDecode(
+        await File('assets/questions/mixed/grade6_foundation.mixed.v1.json')
+            .readAsString()) as Map<String, dynamic>;
+    Map<String, dynamic> byId(String id) => (raw['questions'] as List)
+        .cast<Map<String, dynamic>>()
+        .firstWhere((q) => q['id'] == id);
     expect(byId('mixed_grade6_foundation_035')['subtopic'], 'calendar_cycle');
     // 2026-09-03 由 integer_input（用數字 5 代表星期四）改為選擇題，答案改為選項 B。
-    expect((byId('mixed_grade6_foundation_035')['correctAnswer'] as Map)['value'], 'B');
+    expect(
+        (byId('mixed_grade6_foundation_035')['correctAnswer'] as Map)['value'],
+        'B');
     expect(byId('mixed_grade6_foundation_036')['subtopic'], 'fold_symmetry');
-    expect((byId('mixed_grade6_foundation_036')['correctAnswer'] as Map)['value'], '4');
-    expect(byId('mixed_grade6_foundation_037')['subtopic'], 'two_digit_inequality_count');
-    expect((byId('mixed_grade6_foundation_037')['correctAnswer'] as Map)['value'], '45');
+    expect(
+        (byId('mixed_grade6_foundation_036')['correctAnswer'] as Map)['value'],
+        '4');
+    expect(byId('mixed_grade6_foundation_037')['subtopic'],
+        'two_digit_inequality_count');
+    expect(
+        (byId('mixed_grade6_foundation_037')['correctAnswer'] as Map)['value'],
+        '45');
   });
 
-  test('legacy kangaroo56 final batch uses reviewed replacement questions', () async {
-    final raw = jsonDecode(await File('assets/questions/mixed/grade6_foundation.mixed.v1.json').readAsString()) as Map<String,dynamic>;
-    final questions = (raw['questions'] as List).cast<Map<String,dynamic>>();
+  test('legacy kangaroo56 final batch uses reviewed replacement questions',
+      () async {
+    final raw = jsonDecode(
+        await File('assets/questions/mixed/grade6_foundation.mixed.v1.json')
+            .readAsString()) as Map<String, dynamic>;
+    final questions = (raw['questions'] as List).cast<Map<String, dynamic>>();
     // 2026-08-29 起舊 kangaroo56 題包已併入本 pack，id 為 014~042 的 29 題即為遷移進來的。
     final migrated = questions.where((q) {
       final index = int.parse((q['id'] as String).split('_').last);

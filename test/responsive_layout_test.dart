@@ -41,7 +41,8 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized()
         .platformDispatcher
         .localeTestValue = const Locale('en');
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, services: services()));
+    await tester
+        .pumpWidget(MathSpringApp(showWelcome: false, services: services()));
     await tester.runAsync(() async {
       await Future<void>.delayed(const Duration(milliseconds: 50));
     });
@@ -55,7 +56,12 @@ void main() {
         await pumpAt(tester, size);
         expect(tester.takeException(), isNull, reason: '$name 首頁就爆版了');
 
-        for (final String tab in <String>['Quiz', 'Review', 'Settings', 'Practice']) {
+        for (final String tab in <String>[
+          'Quiz',
+          'Review',
+          'Settings',
+          'Practice'
+        ]) {
           final Finder f = find.text(tab);
           if (f.evaluate().isEmpty) continue;
           await tester.tap(f.first);

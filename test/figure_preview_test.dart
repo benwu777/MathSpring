@@ -52,7 +52,8 @@ void main() {
     await loader.load();
 
     final List<dynamic> specs =
-        jsonDecode(File('$dir/figspec.json').readAsStringSync()) as List<dynamic>;
+        jsonDecode(File('$dir/figspec.json').readAsStringSync())
+            as List<dynamic>;
 
     final List<String> failures = <String>[];
     for (final dynamic raw in specs) {
@@ -88,16 +89,21 @@ void main() {
       const double pad = 16;
       canvas.save();
       canvas.translate(pad, pad);
-      child.painter!.paint(canvas, Size(size.width - pad * 2, size.height - pad * 2));
+      child.painter!
+          .paint(canvas, Size(size.width - pad * 2, size.height - pad * 2));
       canvas.restore();
 
       final ui.Image img = await recorder
           .endRecording()
           .toImage(size.width.round(), size.height.round());
-      final ByteData? png = await img.toByteData(format: ui.ImageByteFormat.png);
+      final ByteData? png =
+          await img.toByteData(format: ui.ImageByteFormat.png);
       File('$dir/$id.png').writeAsBytesSync(png!.buffer.asUint8List());
     }
 
     expect(failures, isEmpty, reason: failures.join('\n'));
-  }, skip: figDir == null ? 'set FIG_DIR to dump figure previews as PNG' : false);
+  },
+      skip: figDir == null
+          ? 'set FIG_DIR to dump figure previews as PNG'
+          : false);
 }

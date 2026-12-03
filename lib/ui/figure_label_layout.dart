@@ -53,13 +53,15 @@ abstract final class FigureLabelLayout {
   }
 
   /// Scale factor (≤ 1) that makes [textWidth] fit within [maxWidth].
-  static double fitScale({required double textWidth, required double maxWidth}) {
+  static double fitScale(
+      {required double textWidth, required double maxWidth}) {
     if (textWidth <= maxWidth || textWidth <= 0) return 1.0;
     return maxWidth / textWidth;
   }
 
   /// Label every n-th tick so neighbouring labels keep at least a small gap.
-  static int tickStride({required double unitPx, required double labelWidthPx}) {
+  static int tickStride(
+      {required double unitPx, required double labelWidthPx}) {
     const double gap = 4;
     if (unitPx <= 0) return 1;
     return ((labelWidthPx + gap) / unitPx).ceil().clamp(1, 1000);

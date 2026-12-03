@@ -17,6 +17,7 @@ import 'package:mathspring/models/favorite_question.dart';
 import 'package:mathspring/models/question_progress.dart';
 import 'package:mathspring/models/session_answer_record.dart';
 import 'package:mathspring/services/free_solution_allowance.dart';
+import 'package:mathspring/services/reminder_planner.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
@@ -576,13 +577,15 @@ void main() {
       challengeTier: 'foundation',
       createdAtIso: '2026-07-16T00:00:00Z',
     ));
-    await appPreferencesRepository.setValue('current_learner_id', 'learner_allen');
+    await appPreferencesRepository.setValue(
+        'current_learner_id', 'learner_allen');
 
     await services.seedDefaultDataIfNeeded(defaultLearnerName: '小學生');
 
     final List<LearnerProfile> profiles =
         await learnerProfileRepository.fetchAll();
-    expect(profiles.map((LearnerProfile p) => p.displayName), <String>['Allen']);
+    expect(
+        profiles.map((LearnerProfile p) => p.displayName), <String>['Allen']);
     expect(services.currentLearnerId, 'learner_allen');
   });
 
@@ -968,5 +971,124 @@ void main() {
     expect(await services.getLearnerMistakeQuestionIds('learner_allen'),
         <String>['q_new_wrong', 'q_old_wrong']);
     expect(await services.getLearnerMistakeQuestionIds('learner_mia'), isEmpty);
+  });
+
+  group('practice reminder data', () {
+    AppServices openServices() => AppServices(
+          database: database,
+          learnerProfileRepository: learnerProfileRepository,
+          questionProgressRepository: questionProgressRepository,
+          appPreferencesRepository: appPreferencesRepository,
+          answerSessionRepository: answerSessionRepository,
+        );
+
+    Future<void> practice(
+      AppServices services, {
+      required String learnerId,
+      required DateTime day,
+      required int answers,
+    }) async {
+      final String sessionId = 'reminder_${learnerId}_${day.toIso8601String()}';
+      final DateTime at = DateTime(day.year, day.month, day.day, 10);
+      await services.saveAnswerSession(
+        session: AnswerSession(
+          id: sessionId,
+          learnerId: learnerId,
+          mode: 'practice',
+          topicCode: 'geometry',
+          levelStage: 'grade4',
+          challengeTier: 'foundation',
+          startedAtIso: at.toUtc().toIso8601String(),
+          endedAtIso: at.toUtc().toIso8601String(),
+          elapsedSeconds: 60,
+          totalQuestions: answers,
+          correctCount: answers,
+        ),
+        records: <SessionAnswerRecord>[
+          for (int i = 0; i < answers; i++)
+            SessionAnswerRecord(
+              sessionId: sessionId,
+              questionId: 'q$i',
+              sequence: i + 1,
+              submittedAnswer: 'A',
+              isCorrect: true,
+              answeredAtIso:
+                  at.add(Duration(minutes: i)).toUtc().toIso8601String(),
+            ),
+        ],
+      );
+    }
+
+    test('reminder settings default to win-back on, daily off, 19:30',
+        () async {
+      expect(await openServices().loadReminderSettings(),
+          const ReminderSettings());
+    });
+
+    test('reminder settings survive reopening the services', () async {
+      await openServices().saveReminderSettings(const ReminderSettings(
+          winBackEnabled: false, dailyEnabled: true, hour: 7, minute: 5));
+      expect(
+        await openServices().loadReminderSettings(),
+        const ReminderSettings(
+            winBackEnabled: false, dailyEnabled: true, hour: 7, minute: 5),
+      );
+    });
+
+    test('prompt answered flag persists', () async {
+      expect(await openServices().hasAnsweredReminderPrompt(), isFalse);
+      await openServices().markReminderPromptAnswered();
+      expect(await openServices().hasAnsweredReminderPrompt(), isTrue);
+    });
+
+    test('device activity merges all learners', () async {
+      final AppServices services = openServices();
+      await services.seedDefaultDataIfNeeded();
+      final String first = services.learnerProfiles.single.id;
+      final LearnerProfile second = await services.createLearner(
+        displayName: 'B',
+        minLevelStage: 'grade1',
+        maxLevelStage: 'grade2',
+        challengeTier: 'foundation',
+        maxLearnerProfiles: 2,
+      );
+      await practice(services,
+          learnerId: first, day: DateTime(2026, 12, 1), answers: 2);
+      await practice(services,
+          learnerId: second.id, day: DateTime(2026, 12, 1), answers: 1);
+      await practice(services,
+          learnerId: second.id, day: DateTime(2026, 12, 2), answers: 5);
+
+      final ReminderActivity sameDay = await services.getDeviceReminderActivity(
+          now: DateTime(2026, 12, 2, 20));
+      expect(sameDay.lastPracticeDay, DateTime(2026, 12, 2));
+      expect(sameDay.streakAtLastPracticeDay, 2);
+      expect(sameDay.todayMissionComplete, isTrue);
+
+      final ReminderActivity nextDay = await services.getDeviceReminderActivity(
+          now: DateTime(2026, 12, 3, 8));
+      expect(nextDay.todayMissionComplete, isFalse);
+      expect(nextDay.lastPracticeDay, DateTime(2026, 12, 2));
+    });
+
+    test('device activity is empty before anyone practices', () async {
+      final AppServices services = openServices();
+      await services.seedDefaultDataIfNeeded();
+      final ReminderActivity activity = await services
+          .getDeviceReminderActivity(now: DateTime(2026, 12, 2, 20));
+      expect(activity.lastPracticeDay, isNull);
+      expect(activity.todayMissionComplete, isFalse);
+    });
+
+    test('saving an answer session bumps answerSessionsSaved', () async {
+      final AppServices services = openServices();
+      await services.seedDefaultDataIfNeeded();
+      final int before = services.answerSessionsSaved.value;
+      await practice(services,
+          learnerId: services.learnerProfiles.single.id,
+          day: DateTime(2026, 12, 1),
+          answers: 1);
+      expect(services.answerSessionsSaved.value, before + 1);
+    });
   });
 }

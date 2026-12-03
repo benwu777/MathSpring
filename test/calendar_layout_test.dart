@@ -33,7 +33,8 @@ void main() {
     TestWidgetsFlutterBinding.ensureInitialized()
         .platformDispatcher
         .localeTestValue = const Locale('en');
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, services: services()));
+    await tester
+        .pumpWidget(MathSpringApp(showWelcome: false, services: services()));
     await tester.runAsync(() async {
       await Future<void>.delayed(const Duration(milliseconds: 50));
     });
@@ -69,7 +70,13 @@ void main() {
     // 月曆顯示的是當月，所以要用當月 1 號實際的星期來對欄；
     // 寫死某一天（例如「9/1 是週二」）會在換月後失敗。
     const List<String> headers = <String>[
-      'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat',
+      'Sun',
+      'Mon',
+      'Tue',
+      'Wed',
+      'Thu',
+      'Fri',
+      'Sat',
     ];
     final DateTime now = DateTime.now();
     final String expected =

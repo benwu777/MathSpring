@@ -1,7 +1,8 @@
 # 每日練習提醒交接
 
-**狀態：尚未實作，僅完成可行性確認（2026-09-10）。**
-目前 `pubspec.yaml` 沒有任何通知相依（只有 `sqflite`、`path`、`url_launcher`），
+**狀態：2026-12-03 已實作**，最終規則（每日提醒預設關、找回提醒第 2／5／14 天預設開）見
+`docs/superpowers/specs/2026-12-03-practice-reminder-design.md`。以下是 2026-09-10 的可行性紀錄，留作背景。
+當時 `pubspec.yaml` 沒有任何通知相依（只有 `sqflite`、`path`、`url_launcher`），
 `lib/` 與 `ios/Runner/` 也沒有任何通知相關程式。
 
 ## 結論：可行，而且不需要伺服器
@@ -38,11 +39,7 @@ iOS 還要在 `AppDelegate` 設定 `UNUserNotificationCenterDelegate`。
 
 ## 與變現設計的關係
 
-依 `docs/plans/2026-09-10-freemium-monetization-design.md`，廣告只放底部 banner，
-**廣告收入完全取決於使用者是否每天打開 app**。每日提醒是提升留存最直接、成本最低的手段。
-
-**建議放在免費層**，不要當付費特典——付費賣的是詳解、去廣告、紙娃娃全套與 5 個角色；
-讓免費使用者持續回訪才有廣告收入，把提醒鎖起來等於自己掐掉留存。
+App 已改為一次買斷、沒有廣告，原本「提醒撐廣告收入」的考量不再適用；提醒的目的單純是學習留存，放在免費層。
 
 ## 動工前要先釐清的決策
 

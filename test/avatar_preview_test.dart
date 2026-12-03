@@ -282,7 +282,8 @@ void main() {
     );
   });
 
-  testWidgets('renders visibly different pixels for different girl hair colours',
+  testWidgets(
+      'renders visibly different pixels for different girl hair colours',
       (WidgetTester tester) async {
     final AvatarConfiguration base = AvatarConfiguration.defaultFor(
       AvatarPresentation.girl,
@@ -319,11 +320,11 @@ void main() {
         find.byKey(ValueKey<String>(key)),
       );
       final ByteData? data = await tester.runAsync<ByteData>(() async {
-            final ui.Image image = await boundary.toImage();
-            return (await image.toByteData(
-              format: ui.ImageByteFormat.rawRgba,
-            ))!;
-          });
+        final ui.Image image = await boundary.toImage();
+        return (await image.toByteData(
+          format: ui.ImageByteFormat.rawRgba,
+        ))!;
+      });
       return data ?? (throw StateError('Unable to render $key'));
     }
 
@@ -607,16 +608,16 @@ void main() {
       expect(
         assets.hairOffsetY,
         const <String, double>{
-          'boy_hair_01': -.075,
-          'boy_hair_02': -.05,
-          'boy_hair_03': -.05,
-          'boy_hair_04': -.075,
-          'boy_hair_05': -.075,
-          'boy_hair_07': -.075,
-          'boy_hair_08': -.10,
-          'boy_hair_09': -.09,
-          'boy_hair_10': -.07,
-        }[hairId] ??
+              'boy_hair_01': -.075,
+              'boy_hair_02': -.05,
+              'boy_hair_03': -.05,
+              'boy_hair_04': -.075,
+              'boy_hair_05': -.075,
+              'boy_hair_07': -.075,
+              'boy_hair_08': -.10,
+              'boy_hair_09': -.09,
+              'boy_hair_10': -.07,
+            }[hairId] ??
             0,
         reason: hairId,
       );
@@ -787,7 +788,8 @@ void main() {
         'boy_hair_09',
         'boy_hair_10',
       ])
-        AvatarAssetCatalog.resolve(base.copyWith(hairId: hairId)).hairFrontAsset,
+        AvatarAssetCatalog.resolve(base.copyWith(hairId: hairId))
+            .hairFrontAsset,
     };
 
     expect(resolvedAssets, <String>{

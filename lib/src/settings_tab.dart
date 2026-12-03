@@ -8,8 +8,10 @@ class _SettingsTab extends StatelessWidget {
     required this.currentLocale,
     required this.onLocaleChanged,
     required this.monetization,
+    this.reminders,
   });
 
+  final PracticeReminderController? reminders;
   final AppServices services;
   final VoidCallback onChanged;
   final Locale currentLocale;
@@ -58,6 +60,10 @@ class _SettingsTab extends StatelessWidget {
           currentLocale: currentLocale,
           onLocaleChanged: onLocaleChanged,
         ),
+        if (reminders != null) ...[
+          const SizedBox(height: 16),
+          _ReminderSettingsSection(reminders: reminders!),
+        ],
         const SizedBox(height: 16),
         _ProgressSection(
           title: strings.progressTitle,

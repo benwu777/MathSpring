@@ -24,8 +24,7 @@ void main() {
     final String storeKit =
         File('ios/Runner/Products.storekit').readAsStringSync();
 
-    expect(storeKit,
-        isNot(matches(RegExp(r'移除廣告|無廣告|无广告|広告なし|[Aa]d-free'))));
+    expect(storeKit, isNot(matches(RegExp(r'移除廣告|無廣告|无广告|広告なし|[Aa]d-free'))));
   });
 
   // 免費版每天也看得到 3 題詳解，付費的差別是「全部」而不是「有沒有詳解」。

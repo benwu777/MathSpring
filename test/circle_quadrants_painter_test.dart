@@ -32,8 +32,9 @@ Future<ByteData> _render(String shadedRegion) async {
     pointLabel: 'P',
     shadedRegion: shadedRegion,
   ).paint(canvas, size);
-  final ui.Image img =
-      await recorder.endRecording().toImage(canvasSize.round(), canvasSize.round());
+  final ui.Image img = await recorder
+      .endRecording()
+      .toImage(canvasSize.round(), canvasSize.round());
   return (await img.toByteData(format: ui.ImageByteFormat.rawRgba))!;
 }
 

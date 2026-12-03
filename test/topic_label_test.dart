@@ -35,11 +35,15 @@ void main() {
   test('every shipped pack topicCode resolves to a localized label', () {
     final AppStrings zh = AppStrings(zhHant);
     for (final String code in <String>[
-      'arithmetic', 'geometry', 'logic', 'mixed',
-      'algebra', 'combinatorics', 'number_theory',
+      'arithmetic',
+      'geometry',
+      'logic',
+      'mixed',
+      'algebra',
+      'combinatorics',
+      'number_theory',
     ]) {
-      expect(displayTopicCode(code, zh), isNot(code),
-          reason: '$code 仍顯示英文原字串');
+      expect(displayTopicCode(code, zh), isNot(code), reason: '$code 仍顯示英文原字串');
     }
   });
 }

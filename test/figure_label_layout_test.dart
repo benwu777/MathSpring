@@ -30,14 +30,12 @@ void main() {
 
   group('axis tick label stride', () {
     test('roomy axes label every unit', () {
-      expect(
-          FigureLabelLayout.tickStride(unitPx: 40, labelWidthPx: 18), 1);
+      expect(FigureLabelLayout.tickStride(unitPx: 40, labelWidthPx: 18), 1);
     });
 
     test('crowded axes skip labels so neighbours never touch', () {
       // 「9101112」：每格 14px、兩位數字約 16px 寬。
-      expect(
-          FigureLabelLayout.tickStride(unitPx: 14, labelWidthPx: 16), 2);
+      expect(FigureLabelLayout.tickStride(unitPx: 14, labelWidthPx: 16), 2);
       expect(FigureLabelLayout.tickStride(unitPx: 8, labelWidthPx: 16), 3);
     });
   });

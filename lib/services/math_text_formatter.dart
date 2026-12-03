@@ -57,9 +57,7 @@ String normalizeMathText(String text) {
     return text;
   }
 
-  String normalized = text
-      .replaceAll('<=', '≤')
-      .replaceAll('>=', '≥');
+  String normalized = text.replaceAll('<=', '≤').replaceAll('>=', '≥');
 
   normalized = _replaceExponentPattern(normalized, _numericExponentPattern);
   normalized = _replaceExponentPattern(normalized, _symbolExponentPattern);

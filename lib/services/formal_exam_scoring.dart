@@ -57,7 +57,8 @@ class FormalExamScoring {
   }
 
   static int _gradeFor(Question question) {
-    final int? grade = int.tryParse(question.levelStage.replaceFirst('grade', ''));
+    final int? grade =
+        int.tryParse(question.levelStage.replaceFirst('grade', ''));
     if (grade == null || grade < 1 || grade > 12) {
       throw ArgumentError.value(question.levelStage, 'levelStage');
     }

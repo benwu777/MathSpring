@@ -4,8 +4,10 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('duplicate audit tool groups obvious numeric and story reskins together', () async {
-    final Directory tempDir = await Directory.systemTemp.createTemp('mathspring-duplicate-audit-');
+  test('duplicate audit tool groups obvious numeric and story reskins together',
+      () async {
+    final Directory tempDir =
+        await Directory.systemTemp.createTemp('mathspring-duplicate-audit-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -68,12 +70,14 @@ void main() {
     final List<dynamic> groups = payload['candidateGroups'] as List<dynamic>;
 
     final bool hasWorkBackwardsGroup = groups.any((dynamic group) {
-      final List<dynamic> ids = (group as Map<String, dynamic>)['questionIds'] as List<dynamic>;
+      final List<dynamic> ids =
+          (group as Map<String, dynamic>)['questionIds'] as List<dynamic>;
       return ids.length == 2 && ids.contains('q1') && ids.contains('q2');
     });
 
     final bool hasBalanceTransferGroup = groups.any((dynamic group) {
-      final List<dynamic> ids = (group as Map<String, dynamic>)['questionIds'] as List<dynamic>;
+      final List<dynamic> ids =
+          (group as Map<String, dynamic>)['questionIds'] as List<dynamic>;
       return ids.length == 2 && ids.contains('q3') && ids.contains('q4');
     });
 
@@ -81,7 +85,8 @@ void main() {
     expect(hasBalanceTransferGroup, isTrue);
   });
 
-  test('duplicate audit tool only scans packs listed in manifest by default', () async {
+  test('duplicate audit tool only scans packs listed in manifest by default',
+      () async {
     final Directory tempDir =
         await Directory.systemTemp.createTemp('mathspring-duplicate-manifest-');
     addTearDown(() => tempDir.delete(recursive: true));
@@ -111,14 +116,19 @@ void main() {
       'subtopic': 'truth_statements',
       'levelStage': 'grade5',
       'prompt': {
-        'zh-Hant': '四個盒子 A、B、C、D 只有一個有硬幣。標籤寫著：A「硬幣在 D」，B「硬幣不在 A」，C「硬幣不在 D」，D「硬幣在 B」。已知恰好只有一句真話，硬幣在哪裡？',
+        'zh-Hant':
+            '四個盒子 A、B、C、D 只有一個有硬幣。標籤寫著：A「硬幣在 D」，B「硬幣不在 A」，C「硬幣不在 D」，D「硬幣在 B」。已知恰好只有一句真話，硬幣在哪裡？',
       },
     };
 
     await File('${mixedDir.path}/grade5_foundation.mixed.v1.json')
-        .writeAsString(jsonEncode({'questions': [duplicatePromptQuestion]}));
+        .writeAsString(jsonEncode({
+      'questions': [duplicatePromptQuestion]
+    }));
     await File('${mixedDir.path}/kangaroo56_foundation.mixed.v1.json')
-        .writeAsString(jsonEncode({'questions': [duplicatePromptQuestion]}));
+        .writeAsString(jsonEncode({
+      'questions': [duplicatePromptQuestion]
+    }));
 
     final ProcessResult result = await Process.run(
       'dart',
@@ -139,12 +149,14 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool skips groups marked as acceptable variants', () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-decisions-');
+  test('duplicate audit tool skips groups marked as acceptable variants',
+      () async {
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-decisions-');
     addTearDown(() => tempDir.delete(recursive: true));
 
-    final Directory assetsDir = Directory('${tempDir.path}/assets/questions/arithmetic');
+    final Directory assetsDir =
+        Directory('${tempDir.path}/assets/questions/arithmetic');
     await assetsDir.create(recursive: true);
     final Directory docsDir = Directory('${tempDir.path}/docs');
     await docsDir.create(recursive: true);
@@ -216,9 +228,11 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates clearly different perimeter-area structures', () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-perimeter-');
+  test(
+      'duplicate audit tool separates clearly different perimeter-area structures',
+      () async {
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-perimeter-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -263,9 +277,11 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates clearly different trapezoid-area structures', () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-trapezoid-');
+  test(
+      'duplicate audit tool separates clearly different trapezoid-area structures',
+      () async {
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-trapezoid-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -277,7 +293,8 @@ void main() {
           'subtopic': 'trapezoid_area',
           'levelStage': 'grade5',
           'prompt': {
-            'zh-Hant': '兩個完全一樣的梯形可以拼成一個平行四邊形。若每個梯形的上底是 8 公分、下底是 14 公分、高是 5 公分，拼成的平行四邊形面積是多少平方公分？',
+            'zh-Hant':
+                '兩個完全一樣的梯形可以拼成一個平行四邊形。若每個梯形的上底是 8 公分、下底是 14 公分、高是 5 公分，拼成的平行四邊形面積是多少平方公分？',
           },
         },
         {
@@ -310,9 +327,11 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates different arrangement constraint structures', () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-arrangements-');
+  test(
+      'duplicate audit tool separates different arrangement constraint structures',
+      () async {
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-arrangements-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -357,7 +376,8 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates different ordering query structures', () async {
+  test('duplicate audit tool separates different ordering query structures',
+      () async {
     final Directory tempDir =
         await Directory.systemTemp.createTemp('mathspring-duplicate-ordering-');
     addTearDown(() => tempDir.delete(recursive: true));
@@ -404,9 +424,10 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates position-direction concept families', () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-position-direction-');
+  test('duplicate audit tool separates position-direction concept families',
+      () async {
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-position-direction-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -451,10 +472,11 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates simple elimination from mislabeled-box logic',
+  test(
+      'duplicate audit tool separates simple elimination from mislabeled-box logic',
       () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-elimination-');
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-elimination-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -475,7 +497,8 @@ void main() {
           'subtopic': 'elimination',
           'levelStage': 'grade7',
           'prompt': {
-            'zh-Hant': '三個盒子上分別貼著「紅球」、「藍球」、「紅藍各一球」，但三張標籤全都貼錯。只抽一次一顆球，最少從哪個盒子抽，才能確定三個盒子的內容？',
+            'zh-Hant':
+                '三個盒子上分別貼著「紅球」、「藍球」、「紅藍各一球」，但三張標籤全都貼錯。只抽一次一顆球，最少從哪個盒子抽，才能確定三個盒子的內容？',
           },
         },
       ],
@@ -499,7 +522,8 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates pet matching from color preference matching',
+  test(
+      'duplicate audit tool separates pet matching from color preference matching',
       () async {
     final Directory tempDir =
         await Directory.systemTemp.createTemp('mathspring-duplicate-matching-');
@@ -547,10 +571,11 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates divisibility relation from decimal balancing',
+  test(
+      'duplicate audit tool separates divisibility relation from decimal balancing',
       () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-equation-reasoning-');
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-equation-reasoning-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -595,10 +620,11 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates total-cost from change-after-purchase stories',
+  test(
+      'duplicate audit tool separates total-cost from change-after-purchase stories',
       () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-multi-step-');
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-multi-step-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -643,10 +669,11 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates linear box elimination from multi-attribute matching',
+  test(
+      'duplicate audit tool separates linear box elimination from multi-attribute matching',
       () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-grid-elimination-');
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-grid-elimination-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -667,7 +694,8 @@ void main() {
           'subtopic': 'grid_elimination',
           'levelStage': 'grade5',
           'prompt': {
-            'zh-Hant': '佩佩、阿凱、小雨三人各養一種寵物（貓、狗、魚，各不相同），也各喜歡一種顏色（紅、藍、綠，各不相同）。已知：養貓的人喜歡紅色；阿凱不養狗；小雨喜歡藍色；佩佩不喜歡紅色；佩佩不養魚。誰養狗？',
+            'zh-Hant':
+                '佩佩、阿凱、小雨三人各養一種寵物（貓、狗、魚，各不相同），也各喜歡一種顏色（紅、藍、綠，各不相同）。已知：養貓的人喜歡紅色；阿凱不養狗；小雨喜歡藍色；佩佩不喜歡紅色；佩佩不養魚。誰養狗？',
           },
         },
       ],
@@ -691,9 +719,11 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates different shape-property reasoning structures', () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-shapes-properties-');
+  test(
+      'duplicate audit tool separates different shape-property reasoning structures',
+      () async {
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-shapes-properties-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -714,7 +744,8 @@ void main() {
           'subtopic': 'shapes_properties',
           'levelStage': 'grade1',
           'prompt': {
-            'zh-Hant': '老師說：「一個圖形只要四個角都一樣大，四條邊也一定會一樣長。」小恩想找一個圖形來反駁老師，他應該選下面哪一個？',
+            'zh-Hant':
+                '老師說：「一個圖形只要四個角都一樣大，四條邊也一定會一樣長。」小恩想找一個圖形來反駁老師，他應該選下面哪一個？',
           },
         },
       ],
@@ -738,9 +769,10 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates border total from side-recovery prompts', () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-border-counting-');
+  test('duplicate audit tool separates border total from side-recovery prompts',
+      () async {
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-border-counting-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -752,7 +784,8 @@ void main() {
           'subtopic': 'border_counting',
           'levelStage': 'grade3',
           'prompt': {
-            'zh-Hant': '一個長方形棋盤，沿著邊框排棋子：長的一邊（含兩端的角）排 7 顆，寬的一邊（含兩端的角）排 5 顆，四個角上的棋子由相鄰兩邊共用，不重複算。整個邊框一共排了幾顆棋子？',
+            'zh-Hant':
+                '一個長方形棋盤，沿著邊框排棋子：長的一邊（含兩端的角）排 7 顆，寬的一邊（含兩端的角）排 5 顆，四個角上的棋子由相鄰兩邊共用，不重複算。整個邊框一共排了幾顆棋子？',
           },
         },
         {
@@ -761,7 +794,8 @@ void main() {
           'subtopic': 'border_counting',
           'levelStage': 'grade2',
           'prompt': {
-            'zh-Hant': '一個長方形花壇，沿著邊框排磚：長邊（含兩端的角）排的磚，比短邊（含兩端的角）排的磚多 3 顆；四個角上的磚由相鄰兩邊共用，不重複算。已知整個邊框一共排了 34 顆磚，長邊排了幾顆？',
+            'zh-Hant':
+                '一個長方形花壇，沿著邊框排磚：長邊（含兩端的角）排的磚，比短邊（含兩端的角）排的磚多 3 顆；四個角上的磚由相鄰兩邊共用，不重複算。已知整個邊框一共排了 34 顆磚，長邊排了幾顆？',
           },
         },
       ],
@@ -785,9 +819,10 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates different pigeonhole bucket families', () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-pigeonhole-');
+  test('duplicate audit tool separates different pigeonhole bucket families',
+      () async {
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-pigeonhole-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -832,9 +867,11 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit tool separates different logical comparison query types', () async {
-    final Directory tempDir =
-        await Directory.systemTemp.createTemp('mathspring-duplicate-logic-comparison-');
+  test(
+      'duplicate audit tool separates different logical comparison query types',
+      () async {
+    final Directory tempDir = await Directory.systemTemp
+        .createTemp('mathspring-duplicate-logic-comparison-');
     addTearDown(() => tempDir.delete(recursive: true));
 
     final File fixture = File('${tempDir.path}/sample_questions.json');
@@ -879,7 +916,8 @@ void main() {
     expect(payload['candidateGroups'], isEmpty);
   });
 
-  test('duplicate audit no longer flags selected same-pack rewritten duplicates',
+  test(
+      'duplicate audit no longer flags selected same-pack rewritten duplicates',
       () async {
     final ProcessResult result = await Process.run(
       'dart',

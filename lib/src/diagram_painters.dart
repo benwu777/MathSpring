@@ -788,8 +788,8 @@ class CompositeGridShapePainter extends CustomPainter {
     // 文字最後才畫，粗外框才不會壓住格子裡的字；太長就縮小塞進格子。
     for (int row = 0; row < rows; row++) {
       for (int col = 0; col < cols; col++) {
-        final Offset center = Offset(startX + (col + 0.5) * cellSize,
-            startY + (row + 0.5) * cellSize);
+        final Offset center = Offset(
+            startX + (col + 0.5) * cellSize, startY + (row + 0.5) * cellSize);
         _paintText(canvas, cellLabels['$row,$col'], center,
             fontFamily: labelFontFamily, maxWidth: cellSize - 6);
       }

@@ -33,7 +33,12 @@ void main() {
             continue;
           }
           for (final dynamic option in options.values) {
-            for (final String lang in <String>['zh-Hant', 'zh-Hans', 'en', 'ja']) {
+            for (final String lang in <String>[
+              'zh-Hant',
+              'zh-Hans',
+              'en',
+              'ja'
+            ]) {
               final String text =
                   (option as Map<String, dynamic>)[lang] as String;
               if (RegExp(r'[√^≤≥]').hasMatch(text)) {
@@ -69,9 +74,8 @@ void main() {
   test('splitEmphasis 走完之後選項的可見文字一字不差', () {
     for (final String text in mathOptions) {
       final String normalized = normalizeMathText(text);
-      final String rebuilt = splitEmphasis(normalized)
-          .map((MathTextSegment s) => s.text)
-          .join();
+      final String rebuilt =
+          splitEmphasis(normalized).map((MathTextSegment s) => s.text).join();
       expect(rebuilt, normalized, reason: '「$text」拆解後拼不回來');
       expect(rebuilt.contains('*'), isFalse, reason: '「$text」殘留星號');
     }

@@ -14,19 +14,38 @@ Question _question(Map<String, String> labels) {
     'difficulty': 'foundation',
     'levelStage': 'grade4',
     'challengeTier': 'foundation',
-    'prompt': <String, String>{'zh-Hant': '題', 'zh-Hans': '题', 'en': 'q', 'ja': '問'},
-    'answer': <String, String>{'zh-Hant': '答', 'zh-Hans': '答', 'en': 'a', 'ja': '答'},
-    'solutionSteps': <String, dynamic>{
-      'zh-Hant': <String>['步'], 'zh-Hans': <String>['步'],
-      'en': <String>['s'], 'ja': <String>['ス'],
+    'prompt': <String, String>{
+      'zh-Hant': '題',
+      'zh-Hans': '题',
+      'en': 'q',
+      'ja': '問'
     },
-    'figure': <String, dynamic>{'type': 'custom', 'kind': 'none', 'params': <String, dynamic>{}},
+    'answer': <String, String>{
+      'zh-Hant': '答',
+      'zh-Hans': '答',
+      'en': 'a',
+      'ja': '答'
+    },
+    'solutionSteps': <String, dynamic>{
+      'zh-Hant': <String>['步'],
+      'zh-Hans': <String>['步'],
+      'en': <String>['s'],
+      'ja': <String>['ス'],
+    },
+    'figure': <String, dynamic>{
+      'type': 'custom',
+      'kind': 'none',
+      'params': <String, dynamic>{}
+    },
     'answerMode': 'multiple_choice',
     'correctAnswer': <String, String>{'type': 'choice', 'value': 'A'},
     'options': <String, dynamic>{
       for (final MapEntry<String, String> e in labels.entries)
         e.key: <String, String>{
-          'zh-Hant': e.value, 'zh-Hans': e.value, 'en': e.value, 'ja': e.value,
+          'zh-Hant': e.value,
+          'zh-Hans': e.value,
+          'en': e.value,
+          'ja': e.value,
         },
     },
   });
@@ -97,12 +116,13 @@ void _realPackTests() {
 
   test('選項內容就是代號的那些題，顯示成單一代號', () {
     // 全庫有 11 題屬於此類，抽一題實際確認
-    final File f = File(
-        'assets/questions/logic/grade4_foundation.logic.v1.json');
+    final File f =
+        File('assets/questions/logic/grade4_foundation.logic.v1.json');
     final Map<String, dynamic> pack =
         jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
     final Question q = (pack['questions'] as List<dynamic>)
-        .map((dynamic r) => Question.fromJson(Map<String, dynamic>.from(r as Map)))
+        .map((dynamic r) =>
+            Question.fromJson(Map<String, dynamic>.from(r as Map)))
         .firstWhere((Question x) => x.id == 'logic_grade4_foundation_032');
     expect(q.optionDisplayLabel('A', 'zh-Hant'), 'A');
     expect(q.optionDisplayLabel('C', 'zh-Hant'), 'C');

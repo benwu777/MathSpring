@@ -76,7 +76,8 @@ class _WelcomePageState extends State<WelcomePage> {
               child: Text(strings.switchLearner,
                   style: Theme.of(sheetContext).textTheme.titleLarge),
             ),
-            for (final LearnerProfile profile in widget.services.learnerProfiles)
+            for (final LearnerProfile profile
+                in widget.services.learnerProfiles)
               ListTile(
                 key: ValueKey<String>('welcome_learner_${profile.id}'),
                 leading: AvatarPreview(configuration: profile.avatar, size: 40),

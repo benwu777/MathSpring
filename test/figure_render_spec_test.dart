@@ -18,7 +18,8 @@ QuestionFigure _figure(String kind, [Map<String, dynamic> params = const {}]) {
   return QuestionFigure(type: FigureType.custom, kind: kind, params: params);
 }
 
-const Map<String, Map<String, dynamic>> minimalParams = <String, Map<String, dynamic>>{
+const Map<String, Map<String, dynamic>> minimalParams =
+    <String, Map<String, dynamic>>{
   'geometry_scene': <String, dynamic>{
     'bounds': <String, dynamic>{'minX': 0, 'minY': 0, 'maxX': 4, 'maxY': 3},
     'points': <dynamic>[
@@ -34,7 +35,10 @@ const Map<String, Map<String, dynamic>> minimalParams = <String, Map<String, dyn
     'labels': <String, dynamic>{'top': '4', 'bottom': '10'},
   },
   'coordinate_plane': <String, dynamic>{
-    'minX': -2, 'maxX': 6, 'minY': -2, 'maxY': 6,
+    'minX': -2,
+    'maxX': 6,
+    'minY': -2,
+    'maxY': 6,
     'showGrid': true,
     'points': <dynamic>[
       <String, dynamic>{'x': 1, 'y': 2, 'label': 'A'},
@@ -94,7 +98,8 @@ void main() {
             _figure(kind, minimalParams[kind]!),
             labelFontFamily: 'PreviewFont')!;
         final CustomPainter painter = (spec.child as CustomPaint).painter!;
-        expect(labelFontFamilyOf(painter), 'PreviewFont', reason: '$kind 沒有把字型傳下去');
+        expect(labelFontFamilyOf(painter), 'PreviewFont',
+            reason: '$kind 沒有把字型傳下去');
       }
     });
 
@@ -111,8 +116,13 @@ void main() {
       // 畫成一條幾乎看不見的細線。
       double ratio(int rows, int cols) => buildFigureRenderSpec(_figure(
             'composite_grid_shape',
-            <String, dynamic>{'rows': rows, 'cols': cols, 'filledCells': <dynamic>[]},
-          ))!.aspectRatio;
+            <String, dynamic>{
+              'rows': rows,
+              'cols': cols,
+              'filledCells': <dynamic>[]
+            },
+          ))!
+              .aspectRatio;
       // 1×17 與 2×7 都超過上限，會一起被夾到 3.0——寬的不可以比窄的還窄就好
       expect(ratio(1, 17), greaterThanOrEqualTo(ratio(2, 7)));
       expect(ratio(2, 7), greaterThan(ratio(3, 3)));
@@ -124,12 +134,14 @@ void main() {
       final double extreme = buildFigureRenderSpec(_figure(
         'composite_grid_shape',
         <String, dynamic>{'rows': 1, 'cols': 40, 'filledCells': <dynamic>[]},
-      ))!.aspectRatio;
+      ))!
+          .aspectRatio;
       expect(extreme, lessThanOrEqualTo(3.0));
       final double tall = buildFigureRenderSpec(_figure(
         'composite_grid_shape',
         <String, dynamic>{'rows': 40, 'cols': 1, 'filledCells': <dynamic>[]},
-      ))!.aspectRatio;
+      ))!
+          .aspectRatio;
       expect(tall, greaterThanOrEqualTo(0.5));
     });
 
@@ -138,16 +150,20 @@ void main() {
       // 固定 1.35 會把它壓成橫的。
       double ratio(int minX, int maxX, int minY, int maxY) =>
           buildFigureRenderSpec(_figure('coordinate_plane', <String, dynamic>{
-            'minX': minX, 'maxX': maxX, 'minY': minY, 'maxY': maxY,
+            'minX': minX,
+            'maxX': maxX,
+            'minY': minY,
+            'maxY': maxY,
             'points': <dynamic>[],
-          }))!.aspectRatio;
+          }))!
+              .aspectRatio;
       expect(ratio(0, 6, -8, 8), lessThan(1.0));
       expect(ratio(0, 20, 0, 5), greaterThan(ratio(0, 6, 0, 6)));
     });
 
     test('coordinate_plane 省略範圍時仍有可用的長寬比', () {
-      final FigureRenderSpec spec = buildFigureRenderSpec(
-          _figure('coordinate_plane', <String, dynamic>{'points': <dynamic>[]}))!;
+      final FigureRenderSpec spec = buildFigureRenderSpec(_figure(
+          'coordinate_plane', <String, dynamic>{'points': <dynamic>[]}))!;
       expect(spec.aspectRatio, closeTo(1.0, 0.001));
     });
 
@@ -155,14 +171,24 @@ void main() {
       final FigureRenderSpec? wide = buildFigureRenderSpec(_figure(
         'geometry_scene',
         <String, dynamic>{
-          'bounds': <String, dynamic>{'minX': 0, 'minY': 0, 'maxX': 10, 'maxY': 2},
+          'bounds': <String, dynamic>{
+            'minX': 0,
+            'minY': 0,
+            'maxX': 10,
+            'maxY': 2
+          },
           'points': <dynamic>[],
         },
       ));
       final FigureRenderSpec? tall = buildFigureRenderSpec(_figure(
         'geometry_scene',
         <String, dynamic>{
-          'bounds': <String, dynamic>{'minX': 0, 'minY': 0, 'maxX': 2, 'maxY': 10},
+          'bounds': <String, dynamic>{
+            'minX': 0,
+            'minY': 0,
+            'maxX': 2,
+            'maxY': 10
+          },
           'points': <dynamic>[],
         },
       ));

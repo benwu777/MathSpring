@@ -366,9 +366,8 @@ void main() {
       final Database upgraded = await MathSpringDatabase.openAtPath(path);
       final FavoriteQuestionRepository upgradedRepository =
           FavoriteQuestionRepository(upgraded);
-      final FavoriteQuestionCollection created =
-          await upgradedRepository.createCollection(
-              learnerId: learnerId, name: '易錯', colorKey: 'rose');
+      final FavoriteQuestionCollection created = await upgradedRepository
+          .createCollection(learnerId: learnerId, name: '易錯', colorKey: 'rose');
       final List<FavoriteQuestionCollection> collections =
           await upgradedRepository.fetchCollections(learnerId);
       await upgraded.close();

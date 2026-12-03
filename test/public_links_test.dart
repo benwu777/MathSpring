@@ -49,7 +49,8 @@ void main() {
     expect(workflow, contains('actions/deploy-pages@v4'));
   });
 
-  test('full unlock only describes benefits available in the first release', () {
+  test('full unlock only describes benefits available in the first release',
+      () {
     final String purchaseCopy = <String>[
       File('lib/main.dart').readAsStringSync(),
       File('ios/Runner/Products.storekit').readAsStringSync(),
@@ -65,7 +66,8 @@ void main() {
     expect(purchaseCopy, contains('five learner'));
   });
 
-  test('full unlock only describes benefits available in the first release', () {
+  test('full unlock only describes benefits available in the first release',
+      () {
     final String purchaseCopy = <String>[
       File('lib/src/app_strings.dart').readAsStringSync(),
       File('ios/Runner/Products.storekit').readAsStringSync(),

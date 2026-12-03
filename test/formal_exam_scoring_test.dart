@@ -33,8 +33,8 @@ void main() {
 
     expect(scores.map((FormalExamQuestionScore item) => item.maxScore),
         everyElement(isA<int>()));
-    expect(scores.fold<int>(0, (int total, item) => total + item.maxScore),
-        100);
+    expect(
+        scores.fold<int>(0, (int total, item) => total + item.maxScore), 100);
     expect(scores[0].maxScore, lessThan(scores[1].maxScore));
     expect(scores[1].maxScore, lessThan(scores[2].maxScore));
   });

@@ -38,8 +38,7 @@ void main() {
     expect(size.width, l.contentMaxWidth);
   });
 
-  testWidgets('expanded 也夾在自己的上限，不會跟著螢幕一路變寬',
-      (WidgetTester tester) async {
+  testWidgets('expanded 也夾在自己的上限，不會跟著螢幕一路變寬', (WidgetTester tester) async {
     final LayoutSpec l = LayoutSpec.forWidth(1180);
     final Size wide = await childSizeAt(tester, const Size(1180, 820));
     expect(wide.width, l.contentMaxWidth);
@@ -64,8 +63,7 @@ void main() {
     expect(r.left, closeTo(1180 - r.right, 0.5));
   });
 
-  testWidgets('留白可以關掉，給本來就自己處理 padding 的頁面用',
-      (WidgetTester tester) async {
+  testWidgets('留白可以關掉，給本來就自己處理 padding 的頁面用', (WidgetTester tester) async {
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = const Size(390, 844);
     addTearDown(tester.view.reset);
@@ -77,8 +75,8 @@ void main() {
         ),
       ),
     ));
-    expect(tester.getSize(find.byKey(const ValueKey<String>('probe'))).width,
-        390);
+    expect(
+        tester.getSize(find.byKey(const ValueKey<String>('probe'))).width, 390);
   });
 }
 
@@ -87,7 +85,8 @@ void main() {
 /// 這是標準的 `ConstrainedBox(minHeight: 視窗高) + Center` 慣用法：
 /// 只有在有多餘空間時才置中，內容變長就回到一般捲動行為，不影響捲動手感。
 void _scrollViewTests() {
-  Future<void> pump(WidgetTester tester, Size view, double contentHeight) async {
+  Future<void> pump(
+      WidgetTester tester, Size view, double contentHeight) async {
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = view;
     addTearDown(tester.view.reset);
@@ -113,12 +112,10 @@ void _scrollViewTests() {
     await pump(tester, const Size(820, 1180), 600);
     final double longTop =
         tester.getRect(find.byKey(const ValueKey<String>('probe'))).top;
-    expect(shortTop, longTop,
-        reason: '短內容起點 $shortTop 與長內容起點 $longTop 應該相同');
+    expect(shortTop, longTop, reason: '短內容起點 $shortTop 與長內容起點 $longTop 應該相同');
   });
 
-  testWidgets('內容超過視窗高度時回到靠上對齊，不會被推到中間',
-      (WidgetTester tester) async {
+  testWidgets('內容超過視窗高度時回到靠上對齊，不會被推到中間', (WidgetTester tester) async {
     await pump(tester, const Size(820, 1180), 3000);
     final Rect r = tester.getRect(find.byKey(const ValueKey<String>('probe')));
     expect(r.top, lessThan(100), reason: '內容比視窗長時應該靠上');
@@ -176,16 +173,14 @@ void _fillTests() {
     ));
   }
 
-  testWidgets('文字少時卡片仍然撐滿，不會縮成一小塊',
-      (WidgetTester tester) async {
+  testWidgets('文字少時卡片仍然撐滿，不會縮成一小塊', (WidgetTester tester) async {
     await pump(tester, const Size(820, 1180), 100);
     final double h =
         tester.getSize(find.byKey(const ValueKey<String>('card'))).height;
     expect(h, greaterThan(800), reason: '卡片應撐滿剩餘高度，實際 $h');
   });
 
-  testWidgets('文字多寡不影響卡片高度，畫面不會呼大呼小',
-      (WidgetTester tester) async {
+  testWidgets('文字多寡不影響卡片高度，畫面不會呼大呼小', (WidgetTester tester) async {
     await pump(tester, const Size(820, 1180), 100);
     final double short =
         tester.getSize(find.byKey(const ValueKey<String>('card'))).height;
@@ -195,8 +190,7 @@ void _fillTests() {
     expect(long, short, reason: '短文字 $short 與長文字 $long 應該一樣高');
   });
 
-  testWidgets('compact 也一樣撐滿：iPhone 上換題同樣不會忽大忽小',
-      (WidgetTester tester) async {
+  testWidgets('compact 也一樣撐滿：iPhone 上換題同樣不會忽大忽小', (WidgetTester tester) async {
     // fill 模式刻意不分寬度級別。iPhone 螢幕短，多數題目本來就接近滿版，
     // 但短題目在長螢幕（例如 Pro Max）上仍會有落差，一樣需要穩定。
     await pump(tester, const Size(390, 844), 100);
@@ -209,8 +203,7 @@ void _fillTests() {
     expect(short, greaterThan(600), reason: '應撐滿而非自然高度，實際 $short');
   });
 
-  testWidgets('內容超過視窗時仍可捲動，不會被硬壓在一頁裡',
-      (WidgetTester tester) async {
+  testWidgets('內容超過視窗時仍可捲動，不會被硬壓在一頁裡', (WidgetTester tester) async {
     await pump(tester, const Size(820, 600), 2000);
     expect(tester.takeException(), isNull);
     final double before =

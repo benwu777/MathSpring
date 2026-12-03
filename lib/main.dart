@@ -32,6 +32,9 @@ import 'package:mathspring/services/formal_exam_scoring.dart';
 import 'package:mathspring/services/free_solution_allowance.dart';
 import 'package:mathspring/services/math_text_formatter.dart';
 import 'package:mathspring/services/monetization_service.dart';
+import 'package:mathspring/services/reminder_planner.dart';
+import 'package:mathspring/services/local_notifications_reminder_scheduler.dart';
+import 'package:mathspring/services/reminder_scheduler.dart';
 import 'package:mathspring/services/session_launch_plan_builder.dart';
 import 'package:mathspring/services/storekit_monetization_service.dart';
 import 'package:mathspring/ui/content_scroll_view.dart';
@@ -53,6 +56,8 @@ part 'src/question_figures.dart';
 part 'src/session_helpers.dart';
 part 'src/diagram_painters.dart';
 part 'src/welcome_page.dart';
+part 'src/practice_reminder_controller.dart';
+part 'src/reminder_widgets.dart';
 
 const String appSupportUrl = 'https://benwu777.github.io/MathSpring/support/';
 const String appPrivacyPolicyUrl =
@@ -82,7 +87,9 @@ abstract final class AppTextScale {
 }
 
 void main() {
-  runApp(const MathSpringApp());
+  runApp(MathSpringApp(
+    reminderScheduler: LocalNotificationsReminderScheduler(),
+  ));
 }
 
 class MathSpringApp extends StatefulWidget {
@@ -90,11 +97,15 @@ class MathSpringApp extends StatefulWidget {
     super.key,
     this.services,
     this.monetizationService,
+    this.reminderScheduler,
     this.showWelcome = true,
   });
 
   final AppServices? services;
   final MonetizationService? monetizationService;
+
+  /// Where practice reminders are scheduled; null turns reminders off.
+  final ReminderScheduler? reminderScheduler;
 
   /// 冷啟動時先顯示進入畫面（[WelcomePage]）。
   final bool showWelcome;
@@ -103,17 +114,26 @@ class MathSpringApp extends StatefulWidget {
   State<MathSpringApp> createState() => _MathSpringAppState();
 }
 
-class _MathSpringAppState extends State<MathSpringApp> {
+class _MathSpringAppState extends State<MathSpringApp>
+    with WidgetsBindingObserver {
   Locale? _localeOverride;
   late final Future<AppServices> _servicesFuture;
   bool _entered = false;
   InProgressSession? _pendingResume;
   late final MonetizationService _monetization;
+  PracticeReminderController? _reminders;
+
+  Locale get _resolvedLocale =>
+      _localeOverride ??
+      AppStrings.resolveLocale(
+        WidgetsBinding.instance.platformDispatcher.locale,
+        AppStrings.supportedLocales,
+      );
 
   @override
   void initState() {
     super.initState();
-    _servicesFuture = widget.services == null
+    final Future<AppServices> opened = widget.services == null
         ? AppServices.openDefault(
             defaultLearnerName: AppStrings(AppStrings.resolveLocale(
               WidgetsBinding.instance.platformDispatcher.locale,
@@ -121,15 +141,47 @@ class _MathSpringAppState extends State<MathSpringApp> {
             )).defaultLearnerName,
           )
         : Future<AppServices>.value(widget.services!);
+    // Injected services build the home right away, so attach reminders now;
+    // opened ones attach before the FutureBuilder sees the services.
+    if (widget.services != null) {
+      _attachReminders(widget.services!);
+    }
+    _servicesFuture = opened.then((AppServices services) {
+      _attachReminders(services);
+      return services;
+    });
     _monetization = widget.monetizationService ??
         StoreKitMonetizationService(
           gateway: InAppPurchaseStorefrontGateway(),
         );
     unawaited(_monetization.initialize());
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  void _attachReminders(AppServices services) {
+    if (_reminders != null) {
+      return;
+    }
+    final PracticeReminderController reminders = PracticeReminderController(
+      services: services,
+      scheduler: widget.reminderScheduler ?? const NoopReminderScheduler(),
+      locale: () => _resolvedLocale,
+    );
+    _reminders = reminders;
+    unawaited(reminders.start());
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      unawaited(_reminders?.refresh());
+    }
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _reminders?.dispose();
     _monetization.dispose();
     super.dispose();
   }
@@ -148,6 +200,7 @@ class _MathSpringAppState extends State<MathSpringApp> {
       onLocaleChanged: _updateLocale,
       services: services,
       monetization: _monetization,
+      reminders: _reminders,
       pendingResume: _pendingResume,
     );
   }
@@ -156,16 +209,14 @@ class _MathSpringAppState extends State<MathSpringApp> {
     setState(() {
       _localeOverride = locale;
     });
+    // Scheduled notification text follows the app language.
+    unawaited(_reminders?.refresh());
   }
 
   @override
   Widget build(BuildContext context) {
     const Color seedColor = AppVisualTokens.primary;
-    final Locale resolvedLocale = _localeOverride ??
-        AppStrings.resolveLocale(
-          WidgetsBinding.instance.platformDispatcher.locale,
-          AppStrings.supportedLocales,
-        );
+    final Locale resolvedLocale = _resolvedLocale;
 
     return MaterialApp(
       title: 'MathSpring',
@@ -188,8 +239,7 @@ class _MathSpringAppState extends State<MathSpringApp> {
             service: _monetization,
             child: Theme(
               data: base.copyWith(
-                textTheme:
-                    LayoutSpec.of(context).textThemeFrom(base.textTheme),
+                textTheme: LayoutSpec.of(context).textThemeFrom(base.textTheme),
               ),
               child: child ?? const SizedBox.shrink(),
             ),

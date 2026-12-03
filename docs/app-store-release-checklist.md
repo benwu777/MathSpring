@@ -11,9 +11,10 @@
 年齡分級 4+、**不進 Kids Category**。完整設計見
 `docs/plans/2026-09-10-freemium-monetization-design.md`，接入步驟見 `docs/monetization-handoff.md`。
 
-**待辦功能**：每日練習提醒（本地通知，不需伺服器）尚未實作，
-可行性與實作注意事項見 `docs/daily-reminder-handoff.md`。若實作，送審前需確認
-符合審查指南 4.5.4，並更新 App Privacy 中的通知相關敘述。
+**練習提醒（2026-12-03 已實作）**：本地通知，不需伺服器、不收集資料，App Privacy 不必新增項目。
+規則見 `docs/superpowers/specs/2026-12-03-practice-reminder-design.md`。送審前在實機確認：
+首次練完出現詢問卡片 → 按「好」跳出系統權限視窗 → 設定頁把每日提醒時間調到兩分鐘後，回桌面看通知跳出，
+測完改回 19:30。通知不放購買字眼、不是 App 運作的必要條件，符合審查指南 4.5.4。
 
 ## 發布驗收（必須全部完成）
 

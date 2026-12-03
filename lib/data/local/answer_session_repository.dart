@@ -55,7 +55,8 @@ class AnswerSessionRepository {
   Future<void> deleteAnswerRecordsByLearnerId(String learnerId) {
     return _database.delete(
       'session_answer_records',
-      where: 'session_id IN (SELECT id FROM answer_sessions WHERE learner_id = ?)',
+      where:
+          'session_id IN (SELECT id FROM answer_sessions WHERE learner_id = ?)',
       whereArgs: [learnerId],
     );
   }

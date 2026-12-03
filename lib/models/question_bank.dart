@@ -12,13 +12,16 @@ class QuestionBank {
   final List<Question> questions;
 
   factory QuestionBank.fromJson(Map<String, dynamic> json) {
-    final List<dynamic> rawQuestions = json['questions'] as List<dynamic>? ?? const [];
+    final List<dynamic> rawQuestions =
+        json['questions'] as List<dynamic>? ?? const [];
 
     return QuestionBank(
       version: json['version'] as int? ?? 1,
-      languages: List<String>.from(json['languages'] as List<dynamic>? ?? const []),
+      languages:
+          List<String>.from(json['languages'] as List<dynamic>? ?? const []),
       questions: rawQuestions
-          .map((item) => Question.fromJson(Map<String, dynamic>.from(item as Map)))
+          .map((item) =>
+              Question.fromJson(Map<String, dynamic>.from(item as Map)))
           .toList(),
     );
   }

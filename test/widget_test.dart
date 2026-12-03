@@ -670,7 +670,8 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     tester.view.physicalSize = size;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, 
+    await tester.pumpWidget(MathSpringApp(
+      showWelcome: false,
       services: services,
       monetizationService: monetizationService,
     ));
@@ -867,8 +868,7 @@ void main() {
         find.byKey(const ValueKey<String>('home_shell_frame')), findsOneWidget);
     expect(find.byKey(const ValueKey<String>('top_bar_brand_chip')),
         findsOneWidget);
-    expect(
-        find.byKey(const ValueKey<String>('section_card_Profiles')),
+    expect(find.byKey(const ValueKey<String>('section_card_Profiles')),
         findsOneWidget);
     expect(find.byKey(const ValueKey<String>('learner_summary_banner')),
         findsOneWidget);
@@ -1090,7 +1090,9 @@ void main() {
   testWidgets('shows the daily mission before ordinary practice',
       (WidgetTester tester) async {
     await tester.pumpWidget(
-      MathSpringApp(showWelcome: false, services: createTestServices(completeDailyMission: false)),
+      MathSpringApp(
+          showWelcome: false,
+          services: createTestServices(completeDailyMission: false)),
     );
     await tester.pumpAndSettle();
 
@@ -1108,7 +1110,9 @@ void main() {
     binding.platformDispatcher.localeTestValue = const Locale('en');
 
     await tester.pumpWidget(
-      MathSpringApp(showWelcome: false, services: createTestServices(completeDailyMission: false)),
+      MathSpringApp(
+          showWelcome: false,
+          services: createTestServices(completeDailyMission: false)),
     );
     await tester.pumpAndSettle();
 
@@ -1363,8 +1367,7 @@ void main() {
               find.byKey(ValueKey<String>('topic_action_$code')))
           .style!;
       final Color accent = TopicPalette.accentOf(code);
-      expect(style.side!.resolve(<WidgetState>{})!.color, accent,
-          reason: code);
+      expect(style.side!.resolve(<WidgetState>{})!.color, accent, reason: code);
       expect(style.foregroundColor!.resolve(<WidgetState>{}), accent,
           reason: code);
     }
@@ -1379,15 +1382,14 @@ void main() {
     await pumpApp(tester, createTestServices());
     await tester.tap(find.byKey(const ValueKey<String>('open_topic_practice')));
     await tester.pumpAndSettle();
-    await tester
-        .tap(find.byKey(const ValueKey<String>('topic_action_logic')));
+    await tester.tap(find.byKey(const ValueKey<String>('topic_action_logic')));
     await tester.pumpAndSettle();
 
     final ColoredBox stripe = tester.widget<ColoredBox>(
         find.byKey(const ValueKey<String>('topic_accent_logic')));
     expect(stripe.color, TopicPalette.accentOf('logic'));
-    final Text name = tester.widget<Text>(find.byKey(
-        const ValueKey<String>('selected_topic_name')));
+    final Text name = tester.widget<Text>(
+        find.byKey(const ValueKey<String>('selected_topic_name')));
     expect(name.style?.color, TopicPalette.accentOf('logic'));
     // 開始按鈕維持靛藍主色，不跟著主題變色。
     final FilledButton start = tester.widget<FilledButton>(
@@ -1416,7 +1418,8 @@ void main() {
 
   testWidgets('formal exam start offers the fixed exam presets',
       (WidgetTester tester) async {
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, services: createTestServices()));
+    await tester.pumpWidget(
+        MathSpringApp(showWelcome: false, services: createTestServices()));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Quiz'));
     await tester.pumpAndSettle();
@@ -1777,7 +1780,8 @@ void main() {
         findsOneWidget);
   });
 
-  testWidgets('accessibility text sizes are capped so headers do not break apart',
+  testWidgets(
+      'accessibility text sizes are capped so headers do not break apart',
       (WidgetTester tester) async {
     // iOS 最大輔助字級約 3.1 倍：首頁標題會被拆成「Mat / hSp / ring」，
     // 選主題按鈕也被擠出畫面（2026-11-14 模擬器實測）。
@@ -1804,30 +1808,38 @@ void main() {
     expect(title, findsOneWidget);
     final RenderParagraph paragraph = tester.renderObject(title);
     // 一行字的高度不會超過字級的兩倍；被拆成「MathSprin / g」就會超過。
-    expect(paragraph.size.height,
-        lessThan(paragraph.text.style!.fontSize! * 2));
+    expect(
+        paragraph.size.height, lessThan(paragraph.text.style!.fontSize! * 2));
   });
 
-  testWidgets('bottom navigation bar stays compact', (WidgetTester tester) async {
+  testWidgets('bottom navigation bar stays compact',
+      (WidgetTester tester) async {
     // 2026-10-31 使用者：底部四個按鈕的區塊太高、佔太多空間。
     // 模擬 iPhone 15 Pro Max（430×932 pt）；只改 setSurfaceSize 的話 MediaQuery
     // 仍是預設寬度，版面會誤判成寬版。
     tester.view.physicalSize = const Size(1290, 2796);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, services: createTestServices()));
+    await tester.pumpWidget(
+        MathSpringApp(showWelcome: false, services: createTestServices()));
     await tester.pumpAndSettle();
 
     expect(tester.getSize(find.byType(NavigationBar)).height,
         lessThanOrEqualTo(50));
     // 2026-11-01 改成只留圖示：文字不顯示，但每個按鈕仍有提示與語意標籤。
     final NavigationBar bar = tester.widget(find.byType(NavigationBar));
-    expect(bar.labelBehavior ??
-        Theme.of(tester.element(find.byType(NavigationBar)))
-            .navigationBarTheme
-            .labelBehavior,
+    expect(
+        bar.labelBehavior ??
+            Theme.of(tester.element(find.byType(NavigationBar)))
+                .navigationBarTheme
+                .labelBehavior,
         NavigationDestinationLabelBehavior.alwaysHide);
-    for (final String label in <String>['Practice', 'Quiz', 'Review', 'Settings']) {
+    for (final String label in <String>[
+      'Practice',
+      'Quiz',
+      'Review',
+      'Settings'
+    ]) {
       expect(find.byTooltip(label), findsOneWidget, reason: label);
     }
   });
@@ -1838,14 +1850,16 @@ void main() {
     tester.view.physicalSize = const Size(1290, 2796);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, services: createTestServices()));
+    await tester.pumpWidget(
+        MathSpringApp(showWelcome: false, services: createTestServices()));
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
 
     final AppStrings strings = AppStrings(const Locale('en'));
     expect(
-        find.text('Manage learners, grade ranges, and the active profile here.'),
+        find.text(
+            'Manage learners, grade ranges, and the active profile here.'),
         findsNothing);
     expect(find.textContaining('Switch the interface language here.'),
         findsNothing);
@@ -1920,7 +1934,8 @@ void main() {
         home: PracticeSessionPage(
           services: services,
           pack: const BundledQuestionPackInfo(
-            path: 'assets/questions/geometry/grade2_foundation.geometry.v1.json',
+            path:
+                'assets/questions/geometry/grade2_foundation.geometry.v1.json',
             topic: '幾何',
             topicCode: 'geometry',
             levelStage: 'grade2',
@@ -2026,8 +2041,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(await services.loadInProgressSession('learner_allen'), isNotNull);
 
-    await tester.tap(
-        find.byKey(const ValueKey<String>('close_practice_session')));
+    await tester
+        .tap(find.byKey(const ValueKey<String>('close_practice_session')));
     await tester.pumpAndSettle();
     expect(await services.loadInProgressSession('learner_allen'), isNull);
   });
@@ -2072,8 +2087,8 @@ void main() {
         await services.loadInProgressSession('learner_allen');
     expect(saved, isNotNull);
     expect(saved!.kind, InProgressSessionKind.quiz);
-    expect(saved.answers,
-        <String, String>{'geometry_grade4_foundation_001': 'B'});
+    expect(
+        saved.answers, <String, String>{'geometry_grade4_foundation_001': 'B'});
     expect(saved.examQuestionCount, 5);
     expect(saved.examTimeLimitSeconds, 600);
     expect(saved.remainingSeconds, inInclusiveRange(590, 600));
@@ -2199,7 +2214,8 @@ void main() {
       const InProgressSession(
         kind: InProgressSessionKind.practice,
         packJson: <String, dynamic>{
-          'path': 'assets/questions/arithmetic/grade1_foundation.arithmetic.v1.json',
+          'path':
+              'assets/questions/arithmetic/grade1_foundation.arithmetic.v1.json',
           'topic': '算術',
           'topicCode': 'arithmetic',
           'levelStage': 'grade1',
@@ -3721,7 +3737,8 @@ void main() {
         ),
       ],
     );
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, services: services));
+    await tester
+        .pumpWidget(MathSpringApp(showWelcome: false, services: services));
     await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const ValueKey<String>('start_daily_mission')));
@@ -3953,7 +3970,8 @@ void main() {
         TestWidgetsFlutterBinding.ensureInitialized();
     binding.platformDispatcher.localeTestValue = const Locale('en');
     // 20 題幾何就達到第一個主題里程碑。
-    final List<SessionAnswerRecord> records = List<SessionAnswerRecord>.generate(
+    final List<SessionAnswerRecord> records =
+        List<SessionAnswerRecord>.generate(
       20,
       (int i) => SessionAnswerRecord(
         sessionId: 'session_geometry',
@@ -3961,7 +3979,8 @@ void main() {
         sequence: i + 1,
         submittedAnswer: 'A',
         isCorrect: true,
-        answeredAtIso: '2026-08-20T09:${(i + 1).toString().padLeft(2, '0')}:00Z',
+        answeredAtIso:
+            '2026-08-20T09:${(i + 1).toString().padLeft(2, '0')}:00Z',
       ),
     );
     final AppServices services = createTestServices(
@@ -3996,8 +4015,8 @@ void main() {
         .decoration! as BoxDecoration;
     expect((decoration.border! as Border).top.color,
         TopicPalette.accentOf('geometry'));
-    final Icon icon =
-        tester.widget<Icon>(find.descendant(of: badge, matching: find.byType(Icon)));
+    final Icon icon = tester
+        .widget<Icon>(find.descendant(of: badge, matching: find.byType(Icon)));
     expect(icon.color, TopicPalette.accentOf('geometry'));
   });
 
@@ -4040,15 +4059,15 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    final Finder card = find
-        .byKey(const ValueKey<String>('history_session_session_algebra'));
+    final Finder card =
+        find.byKey(const ValueKey<String>('history_session_session_algebra'));
     expect(card, findsOneWidget);
     final ColoredBox stripe = tester.widget<ColoredBox>(find.descendant(
         of: card,
         matching: find.byKey(const ValueKey<String>('topic_accent_algebra'))));
     expect(stripe.color, TopicPalette.accentOf('algebra'));
-    final Text chip = tester.widget<Text>(find.descendant(
-        of: card, matching: find.text('Algebra')));
+    final Text chip = tester.widget<Text>(
+        find.descendant(of: card, matching: find.text('Algebra')));
     expect(chip.style?.color, TopicPalette.accentOf('algebra'));
   });
 
@@ -4323,7 +4342,8 @@ void main() {
     final InMemoryMonetizationService monetization =
         InMemoryMonetizationService.withProduct();
     await monetization.initialize();
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, 
+    await tester.pumpWidget(MathSpringApp(
+      showWelcome: false,
       services: createTestServices(),
       monetizationService: monetization,
     ));
@@ -4350,7 +4370,8 @@ void main() {
     WidgetTester tester,
     MonetizationService monetization,
   ) async {
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, 
+    await tester.pumpWidget(MathSpringApp(
+      showWelcome: false,
       services: createTestServices(),
       monetizationService: monetization,
     ));
@@ -4498,10 +4519,12 @@ void main() {
     tester.view.physicalSize = const Size(1290, 2796);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, services: createTestServices()));
+    await tester.pumpWidget(
+        MathSpringApp(showWelcome: false, services: createTestServices()));
     await tester.pumpAndSettle();
 
-    final Finder header = find.byKey(const ValueKey<String>('home_hero_surface'));
+    final Finder header =
+        find.byKey(const ValueKey<String>('home_hero_surface'));
     expect(find.descendant(of: header, matching: find.text('MathSpring')),
         findsOneWidget);
     for (final String placeholder in <String>[
@@ -4519,7 +4542,8 @@ void main() {
 
   testWidgets('no otter companion is shown on home or review',
       (WidgetTester tester) async {
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, 
+    await tester.pumpWidget(MathSpringApp(
+      showWelcome: false,
       services: createTestServices(),
       monetizationService: NoopMonetizationService(),
     ));
@@ -4532,9 +4556,11 @@ void main() {
         findsNothing);
   });
 
-  testWidgets('home shell uses rounded filled icons for the selected destination',
+  testWidgets(
+      'home shell uses rounded filled icons for the selected destination',
       (WidgetTester tester) async {
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, services: createTestServices()));
+    await tester.pumpWidget(
+        MathSpringApp(showWelcome: false, services: createTestServices()));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const ValueKey<String>('home_background_glow')),
@@ -4547,8 +4573,8 @@ void main() {
       (WidgetTester tester) async {
     // 導覽列只顯示圖示，圖示本身要說得出功能：練習＝鉛筆作答、測驗＝考卷、
     // 學習回顧＝進度圖表、設定＝齒輪。
-    await tester.pumpWidget(MathSpringApp(
-        showWelcome: false, services: createTestServices()));
+    await tester.pumpWidget(
+        MathSpringApp(showWelcome: false, services: createTestServices()));
     await tester.pumpAndSettle();
 
     final List<NavigationDestination> destinations = tester
@@ -4561,8 +4587,8 @@ void main() {
       Icons.insert_chart_outlined,
       Icons.settings_outlined,
     ]);
-    expect(destinations.map((d) => iconOf(d.selectedIcon!)).toList(),
-        <IconData>[
+    expect(
+        destinations.map((d) => iconOf(d.selectedIcon!)).toList(), <IconData>[
       Icons.edit_rounded,
       Icons.assignment_rounded,
       Icons.insert_chart_rounded,
@@ -4572,7 +4598,8 @@ void main() {
 
   testWidgets('app uses the compact indigo and teal learning-workspace theme',
       (WidgetTester tester) async {
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, services: createTestServices()));
+    await tester.pumpWidget(
+        MathSpringApp(showWelcome: false, services: createTestServices()));
     await tester.pumpAndSettle();
 
     final ThemeData theme =
@@ -4588,7 +4615,8 @@ void main() {
 
   testWidgets('home primary actions use the shared indigo accent',
       (WidgetTester tester) async {
-    await tester.pumpWidget(MathSpringApp(showWelcome: false, services: createTestServices()));
+    await tester.pumpWidget(
+        MathSpringApp(showWelcome: false, services: createTestServices()));
     await tester.pumpAndSettle();
 
     final FilledButton practiceButton = tester.widget<FilledButton>(

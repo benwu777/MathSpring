@@ -83,7 +83,8 @@ void main() {
           final AvatarAssetBundle bundle = AvatarAssetCatalog.resolve(
             AvatarConfiguration.defaultFor(presentation).copyWith(hairId: hair),
           );
-          expect(bundle.hairFrontAsset, contains('/hair/'), reason: '$hair 必須有髮型素材');
+          expect(bundle.hairFrontAsset, contains('/hair/'),
+              reason: '$hair 必須有髮型素材');
           expect(bundle.hairScale, inInclusiveRange(.8, 1),
               reason: '$hair 不得放大而跑出頭部');
           expect(bundle.hairScaleX.abs(), inInclusiveRange(.8, 1),
@@ -100,8 +101,7 @@ void main() {
         AvatarConfiguration.defaultFor(AvatarPresentation.boy),
       );
 
-      expect(reference.hairFrontAsset,
-          'assets/avatars/boy/hair/hair-01.png');
+      expect(reference.hairFrontAsset, 'assets/avatars/boy/hair/hair-01.png');
       expect(reference.hairScale, 1);
       expect(reference.hairScaleX, 1);
       expect(reference.hairOffsetX, 0);

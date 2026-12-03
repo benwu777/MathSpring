@@ -2,7 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mathspring/services/question_bank_duplicate_audit.dart';
 
 void main() {
-  test('duplicate audit fingerprint ignores raw caret-vs-superscript notation differences', () {
+  test(
+      'duplicate audit fingerprint ignores raw caret-vs-superscript notation differences',
+      () {
     final DuplicateAuditQuestion caretQuestion = DuplicateAuditQuestion(
       id: 'algebra-001',
       topic: 'algebra',

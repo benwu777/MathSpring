@@ -149,6 +149,63 @@ class AppStrings {
         en: 'The purchase product cannot be loaded right now. Please try again later.',
         ja: '購入商品を読み込めません。しばらくしてからもう一度お試しください。',
       );
+  String get reminderPromptTitle => _text(
+      zhHant: '練習提醒', zhHans: '练习提醒', en: 'Practice reminders', ja: '練習リマインダー');
+  String get reminderPromptBody => _text(
+        zhHant: '久沒練習時，晚上提醒一下？',
+        zhHans: '久没练习时，晚上提醒一下？',
+        en: 'Get an evening nudge after a few days without practice?',
+        ja: 'しばらく練習していないとき、夜にお知らせしますか？',
+      );
+  String get reminderPromptAccept =>
+      _text(zhHant: '好', zhHans: '好', en: 'Turn on', ja: 'オンにする');
+  String get reminderPromptDecline =>
+      _text(zhHant: '不用了', zhHans: '不用了', en: 'Not now', ja: '今はしない');
+  String get reminderWinBackSwitch => _text(
+      zhHant: '久沒練習時提醒',
+      zhHans: '久没练习时提醒',
+      en: 'Remind me after a break',
+      ja: 'しばらく練習していないとき');
+  String get reminderDailySwitch => _text(
+      zhHant: '每日提醒', zhHans: '每日提醒', en: 'Daily reminder', ja: '毎日のリマインダー');
+  String get reminderTimeLabel =>
+      _text(zhHant: '提醒時間', zhHans: '提醒时间', en: 'Reminder time', ja: '通知時刻');
+  String get reminderPermissionOff => _text(
+      zhHant: '通知已在系統設定關閉',
+      zhHans: '通知已在系统设置关闭',
+      en: 'Notifications are off in Settings',
+      ja: '設定で通知がオフになっています');
+  String get reminderOpenSettings =>
+      _text(zhHant: '打開設定', zhHans: '打开设置', en: 'Open Settings', ja: '設定を開く');
+
+  // Practice reminder notifications: no names (devices are shared), no guilt,
+  // no purchase talk.
+  String get reminderNotificationTitle => 'MathSpring';
+  String get reminderDailyBody => _text(
+        zhHant: '今天來做 5 題吧！',
+        zhHans: '今天来做 5 题吧！',
+        en: "Time for today's 5 questions!",
+        ja: '今日の5問に挑戦しよう！',
+      );
+  String reminderDailyStreakBody(int days) => _text(
+        zhHant: '已經連續 $days 天了，今天的 5 題還在等你。',
+        zhHans: '已经连续 $days 天了，今天的 5 题还在等你。',
+        en: "$days days in a row! Today's 5 questions are waiting.",
+        ja: '$days日連続！今日の5問が待っています。',
+      );
+  String reminderWinBackBody(int id) => id.isEven
+      ? _text(
+          zhHant: '好幾天沒見了，來挑戰一題吧！',
+          zhHans: '好几天没见了，来挑战一题吧！',
+          en: "It's been a few days. Try a new puzzle!",
+          ja: 'しばらくぶり！1問チャレンジしてみよう。',
+        )
+      : _text(
+          zhHant: '新的一題在等你。',
+          zhHans: '新的一题在等你。',
+          en: 'A new problem is waiting for you.',
+          ja: '新しい問題が待っています。',
+        );
   String purchaseFullUnlock(String price) => _text(
         zhHant: '以 $price 解鎖',
         zhHans: '以 $price 解锁',
@@ -398,8 +455,7 @@ class AppStrings {
   String get saveLearner =>
       _text(zhHant: '儲存', zhHans: '保存', en: 'Save', ja: '保存');
   String get progressTitle =>
-      _text(
-          zhHant: '學習進度', zhHans: '学习进度', en: 'Progress', ja: '学習の進み具合');
+      _text(zhHant: '學習進度', zhHans: '学习进度', en: 'Progress', ja: '学習の進み具合');
   String get navPractice =>
       _text(zhHant: '練習', zhHans: '练习', en: 'Practice', ja: '練習');
   String get navQuiz =>

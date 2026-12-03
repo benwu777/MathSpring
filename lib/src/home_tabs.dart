@@ -6,12 +6,16 @@ class MathSpringHomePage extends StatefulWidget {
     required this.onLocaleChanged,
     required this.services,
     required this.monetization,
+    this.reminders,
     this.pendingResume,
   });
 
   final ValueChanged<Locale> onLocaleChanged;
   final AppServices services;
   final MonetizationService monetization;
+
+  /// Practice reminders; null until the app services are ready.
+  final PracticeReminderController? reminders;
 
   /// 從進入畫面選了「繼續上次」：首頁出現後接著打開那一回。
   final InProgressSession? pendingResume;
@@ -74,9 +78,19 @@ class _MathSpringHomePageState extends State<MathSpringHomePage> {
         child: _HomeShellFrame(
           learner: _currentLearner,
           child: switch (_currentTab) {
-            _HomeTab.practice => _PracticeTab(
-                services: widget.services,
-                learner: _currentLearner,
+            _HomeTab.practice => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  _ReminderPromptSlot(reminders: widget.reminders),
+                  // The shell gives this tab a bounded height; keep it bounded
+                  // for the practice tab, whose landing fills the space.
+                  Expanded(
+                    child: _PracticeTab(
+                      services: widget.services,
+                      learner: _currentLearner,
+                    ),
+                  ),
+                ],
               ),
             _HomeTab.quiz => _QuizTab(
                 services: widget.services,
@@ -92,6 +106,7 @@ class _MathSpringHomePageState extends State<MathSpringHomePage> {
                 currentLocale: Localizations.localeOf(context),
                 onLocaleChanged: widget.onLocaleChanged,
                 monetization: widget.monetization,
+                reminders: widget.reminders,
               ),
           },
         ),

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:mathspring/data/local/app_preferences_repository.dart';
 import 'package:mathspring/data/local/favorite_question_repository.dart';
 import 'package:mathspring/data/local/answer_session_repository.dart';
@@ -14,6 +15,7 @@ import 'package:mathspring/models/session_answer_record.dart';
 import 'package:mathspring/services/learning_activity_summary.dart';
 import 'package:mathspring/services/daily_mission.dart';
 import 'package:mathspring/services/free_solution_allowance.dart';
+import 'package:mathspring/services/reminder_planner.dart';
 import 'package:sqflite/sqflite.dart';
 
 class AppServices {
@@ -497,6 +499,93 @@ class AppServices {
     return true;
   }
 
+  /// Bumped after every saved answer session, so reminders can reschedule.
+  final ValueNotifier<int> answerSessionsSaved = ValueNotifier<int>(0);
+
+  static const String _reminderWinBackKey = 'reminder_win_back';
+  static const String _reminderDailyKey = 'reminder_daily';
+  static const String _reminderTimeKey = 'reminder_time';
+  static const String _reminderPromptKey = 'reminder_prompt_answered';
+  final Map<String, String> _inMemoryReminderPrefs = <String, String>{};
+
+  Future<String?> _reminderPref(String key) async =>
+      appPreferencesRepository == null
+          ? _inMemoryReminderPrefs[key]
+          : await appPreferencesRepository!.getValue(key);
+
+  Future<void> _setReminderPref(String key, String value) async {
+    if (appPreferencesRepository == null) {
+      _inMemoryReminderPrefs[key] = value;
+    } else {
+      await appPreferencesRepository!.setValue(key, value);
+    }
+  }
+
+  Future<ReminderSettings> loadReminderSettings() async {
+    const ReminderSettings defaults = ReminderSettings();
+    final String? winBack = await _reminderPref(_reminderWinBackKey);
+    final String? daily = await _reminderPref(_reminderDailyKey);
+    final List<String>? time =
+        (await _reminderPref(_reminderTimeKey))?.split(':');
+    final int? hour = time?.length == 2 ? int.tryParse(time![0]) : null;
+    final int? minute = time?.length == 2 ? int.tryParse(time![1]) : null;
+    return ReminderSettings(
+      winBackEnabled:
+          winBack == null ? defaults.winBackEnabled : winBack == '1',
+      dailyEnabled: daily == null ? defaults.dailyEnabled : daily == '1',
+      hour: hour ?? defaults.hour,
+      minute: minute ?? defaults.minute,
+    );
+  }
+
+  Future<void> saveReminderSettings(ReminderSettings settings) async {
+    await _setReminderPref(
+        _reminderWinBackKey, settings.winBackEnabled ? '1' : '0');
+    await _setReminderPref(
+        _reminderDailyKey, settings.dailyEnabled ? '1' : '0');
+    await _setReminderPref(_reminderTimeKey,
+        '${settings.hour.toString().padLeft(2, '0')}:${settings.minute.toString().padLeft(2, '0')}');
+  }
+
+  Future<bool> hasAnsweredReminderPrompt() async =>
+      await _reminderPref(_reminderPromptKey) == '1';
+
+  Future<void> markReminderPromptAnswered() =>
+      _setReminderPref(_reminderPromptKey, '1');
+
+  /// Reminders belong to the device, not a learner: merge every learner.
+  Future<ReminderActivity> getDeviceReminderActivity({DateTime? now}) async {
+    final DateTime today = now ?? DateTime.now();
+    DateTime? lastDay;
+    int streak = 0;
+    bool missionComplete = false;
+    for (final LearnerProfile learner
+        in List<LearnerProfile>.of(learnerProfiles)) {
+      final LearningActivitySummary summary =
+          await getLearnerLearningActivitySummary(learner.id);
+      if (summary.days.isNotEmpty) {
+        final DateTime learnerLast = summary.days.keys
+            .reduce((DateTime a, DateTime b) => a.isAfter(b) ? a : b);
+        if (lastDay == null || learnerLast.isAfter(lastDay)) {
+          lastDay = learnerLast;
+          streak = summary.currentStreak;
+        } else if (learnerLast == lastDay && summary.currentStreak > streak) {
+          streak = summary.currentStreak;
+        }
+      }
+      if (!missionComplete) {
+        missionComplete =
+            (await getLearnerDailyMissionProgress(learner.id, date: today))
+                .isComplete;
+      }
+    }
+    return ReminderActivity(
+      lastPracticeDay: lastDay,
+      todayMissionComplete: missionComplete,
+      streakAtLastPracticeDay: streak,
+    );
+  }
+
   bool _enteredBefore = false;
 
   /// 是否曾經從進入畫面進過 app：決定問候語是「歡迎來到」還是「歡迎回來」。
@@ -533,8 +622,8 @@ class AppServices {
 
   Future<InProgressSession?> loadInProgressSession(String learnerId) async {
     if (appPreferencesRepository != null) {
-      return InProgressSession.decode(await appPreferencesRepository!
-          .getValue(_inProgressKey(learnerId)));
+      return InProgressSession.decode(
+          await appPreferencesRepository!.getValue(_inProgressKey(learnerId)));
     }
     return InProgressSession.decode(_inProgressSessions[learnerId]);
   }
@@ -561,16 +650,13 @@ class AppServices {
 
     if (onSaveAnswerSession != null) {
       await onSaveAnswerSession!(session, records);
-      return;
+    } else if (answerSessionRepository != null) {
+      await answerSessionRepository!.saveSession(
+        session: session,
+        records: records,
+      );
     }
-
-    if (answerSessionRepository == null) {
-      return;
-    }
-    await answerSessionRepository!.saveSession(
-      session: session,
-      records: records,
-    );
+    answerSessionsSaved.value += 1;
   }
 
   Future<LearnerProfile> createLearner({
