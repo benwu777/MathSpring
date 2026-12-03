@@ -255,10 +255,33 @@ class _SolutionStepsGateState extends State<_SolutionStepsGate> {
   }
 }
 
-class _FullUnlockSheet extends StatelessWidget {
+class _FullUnlockSheet extends StatefulWidget {
   const _FullUnlockSheet({required this.monetization});
 
   final MonetizationService monetization;
+
+  @override
+  State<_FullUnlockSheet> createState() => _FullUnlockSheetState();
+}
+
+class _FullUnlockSheetState extends State<_FullUnlockSheet> {
+  MonetizationService get monetization => widget.monetization;
+
+  @override
+  void initState() {
+    super.initState();
+    // The launch query may have failed (offline, or before the store was
+    // ready); ask again now that someone actually wants to buy.
+    // After the first frame: reloading changes the store state, which must
+    // not happen while the sheet itself is being built.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted &&
+          monetization.value.product == null &&
+          !monetization.value.hasFullUnlock) {
+        unawaited(monetization.reloadProducts());
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -289,9 +312,20 @@ class _FullUnlockSheet extends StatelessWidget {
               if (state.hasFullUnlock)
                 Text(strings.fullUnlockAlreadyPurchased)
               else ...[
-                if (state.product == null)
-                  Text(strings.fullUnlockProductUnavailable)
-                else
+                if (state.product == null &&
+                    state.status == MonetizationStatus.loading)
+                  const Center(child: CircularProgressIndicator())
+                else if (state.product == null) ...[
+                  Text(strings.fullUnlockProductUnavailable),
+                  const SizedBox(height: 8),
+                  OutlinedButton(
+                    key: const ValueKey<String>('retry_load_product'),
+                    onPressed: state.status == MonetizationStatus.restoring
+                        ? null
+                        : monetization.reloadProducts,
+                    child: Text(strings.retryLoadProduct),
+                  ),
+                ] else
                   FilledButton(
                     key: const ValueKey<String>('purchase_full_unlock'),
                     onPressed: state.status == MonetizationStatus.purchasing ||

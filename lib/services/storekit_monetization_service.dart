@@ -89,6 +89,23 @@ class StoreKitMonetizationService extends ValueNotifier<MonetizationState>
     try {
       await _gateway.restore();
     } catch (_) {}
+    await _loadProduct();
+  }
+
+  @override
+  Future<void> reloadProducts() async {
+    final bool busy = value.status == MonetizationStatus.loading ||
+        value.status == MonetizationStatus.purchasing ||
+        value.status == MonetizationStatus.restoring;
+    if (value.product != null || busy) {
+      return;
+    }
+    value =
+        value.copyWith(status: MonetizationStatus.loading, clearError: true);
+    await _loadProduct();
+  }
+
+  Future<void> _loadProduct() async {
     try {
       if (!await _gateway.isAvailable()) {
         value = value.copyWith(status: MonetizationStatus.unavailable);

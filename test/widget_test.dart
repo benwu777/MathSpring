@@ -4408,6 +4408,52 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('opening the purchase sheet retries loading the product',
+      (tester) async {
+    // e.g. the launch query failed before the Paid Apps Agreement was active.
+    final _ScriptedStorefrontGateway gateway =
+        _ScriptedStorefrontGateway(returnNoProducts: true);
+    final StoreKitMonetizationService monetization =
+        StoreKitMonetizationService(gateway: gateway);
+    await tester.pumpWidget(MathSpringApp(
+      showWelcome: false,
+      services: createTestServices(),
+      monetizationService: monetization,
+    ));
+    await tester.pumpAndSettle();
+    expect(monetization.value.product, isNull);
+
+    gateway.returnNoProducts = false;
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pumpAndSettle();
+    final Finder fullUnlock =
+        find.byKey(const ValueKey<String>('open_full_unlock'));
+    await tester.ensureVisible(fullUnlock);
+    await tester.tap(fullUnlock);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey<String>('purchase_full_unlock')),
+        findsOneWidget);
+  });
+
+  testWidgets('try again button reloads the product', (tester) async {
+    final _ScriptedStorefrontGateway gateway =
+        _ScriptedStorefrontGateway(returnNoProducts: true);
+    final StoreKitMonetizationService monetization =
+        StoreKitMonetizationService(gateway: gateway);
+
+    await openFullUnlockSheet(tester, monetization);
+    expect(find.byKey(const ValueKey<String>('purchase_full_unlock')),
+        findsNothing);
+
+    gateway.returnNoProducts = false;
+    await tester.tap(find.byKey(const ValueKey<String>('retry_load_product')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey<String>('purchase_full_unlock')),
+        findsOneWidget);
+  });
+
   testWidgets('restore stays reachable when the product cannot be loaded',
       (tester) async {
     final StoreKitMonetizationService monetization =
@@ -4663,7 +4709,7 @@ class _ScriptedStorefrontGateway implements StorefrontGateway {
     this.throwOnPurchase = false,
   });
 
-  final bool returnNoProducts;
+  bool returnNoProducts;
   final bool throwOnPurchase;
 
   @override

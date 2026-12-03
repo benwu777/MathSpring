@@ -214,6 +214,8 @@ class AppStrings {
           en: 'A new problem is waiting for you.',
           ja: '新しい問題が待っています。',
         );
+  String get retryLoadProduct =>
+      _text(zhHant: '重新載入', zhHans: '重新加载', en: 'Try again', ja: '再読み込み');
   String purchaseFullUnlock(String price) => _text(
         zhHant: '以 $price 解鎖',
         zhHans: '以 $price 解锁',

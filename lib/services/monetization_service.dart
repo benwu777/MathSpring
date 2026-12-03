@@ -86,6 +86,10 @@ abstract interface class MonetizationService
   Future<void> initialize();
   Future<void> purchaseFullUnlock();
   Future<void> restorePurchases();
+
+  /// Asks the store for the product again when it is not loaded yet (the
+  /// launch query failed or the product was not listed). No-op otherwise.
+  Future<void> reloadProducts();
   void dispose();
 }
 
@@ -100,6 +104,9 @@ class NoopMonetizationService extends ValueNotifier<MonetizationState>
   Future<void> purchaseFullUnlock() async {}
 
   @override
+  Future<void> reloadProducts() async {}
+
+  @override
   Future<void> restorePurchases() async {}
 }
 
@@ -112,6 +119,9 @@ class InMemoryMonetizationService extends ValueNotifier<MonetizationState>
         ));
 
   bool _canRestore = false;
+
+  @override
+  Future<void> reloadProducts() async {}
 
   @override
   Future<void> initialize() async {

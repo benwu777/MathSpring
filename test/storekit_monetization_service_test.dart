@@ -127,6 +127,48 @@ void main() {
     expect(service.value.hasFullUnlock, isTrue);
   });
 
+  test('reloading after a failed product load makes the product available',
+      () async {
+    final _FakeStorefrontGateway gateway =
+        _FakeStorefrontGateway(throwOnLoadProducts: true);
+    final StoreKitMonetizationService service =
+        StoreKitMonetizationService(gateway: gateway);
+    await service.initialize();
+    expect(service.value.product, isNull);
+
+    gateway.throwOnLoadProducts = false;
+    await service.reloadProducts();
+
+    expect(service.value.status, MonetizationStatus.ready);
+    expect(service.value.product?.price, r'$1.99');
+    expect(service.value.errorMessage, isNull);
+  });
+
+  test('reloading retries when the product was not listed', () async {
+    final _FakeStorefrontGateway gateway =
+        _FakeStorefrontGateway(returnNoProducts: true);
+    final StoreKitMonetizationService service =
+        StoreKitMonetizationService(gateway: gateway);
+    await service.initialize();
+    expect(service.value.status, MonetizationStatus.unavailable);
+
+    gateway.returnNoProducts = false;
+    await service.reloadProducts();
+
+    expect(service.value.status, MonetizationStatus.ready);
+  });
+
+  test('reload does not query again once the product is loaded', () async {
+    final _FakeStorefrontGateway gateway = _FakeStorefrontGateway();
+    final StoreKitMonetizationService service =
+        StoreKitMonetizationService(gateway: gateway);
+    await service.initialize();
+
+    await service.reloadProducts();
+
+    expect(gateway.loadCalls, 1);
+  });
+
   test('restore still runs when the product could not be loaded', () async {
     final _FakeStorefrontGateway gateway =
         _FakeStorefrontGateway(returnNoProducts: true);
@@ -198,8 +240,9 @@ class _FakeStorefrontGateway implements StorefrontGateway {
 
   final bool throwOnAvailability;
   bool restoreOnRequest;
-  final bool throwOnLoadProducts;
-  final bool returnNoProducts;
+  bool throwOnLoadProducts;
+  bool returnNoProducts;
+  int loadCalls = 0;
   final StreamController<StorePurchaseEvent> _events =
       StreamController<StorePurchaseEvent>.broadcast();
   Set<String>? requestedProductIds;
@@ -218,6 +261,7 @@ class _FakeStorefrontGateway implements StorefrontGateway {
   @override
   Future<List<StorefrontProduct>> loadProducts(Set<String> productIds) async {
     requestedProductIds = productIds;
+    loadCalls += 1;
     if (throwOnLoadProducts) throw StateError('The Internet is offline.');
     if (returnNoProducts) return const <StorefrontProduct>[];
     return const <StorefrontProduct>[
