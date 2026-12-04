@@ -145,8 +145,16 @@ void main() {
     await practice();
     await reminders.answerPrompt(accepted: true);
 
+    final int batchesBefore = scheduler.batches.length;
     now = DateTime(2026, 12, 6, 9);
     await practice();
+    // The listener's refresh reads the database on a background isolate, so
+    // pumpEventQueue alone is not enough under load; wait for the new batch.
+    final Stopwatch watch = Stopwatch()..start();
+    while (scheduler.batches.length == batchesBefore &&
+        watch.elapsed < const Duration(seconds: 5)) {
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
     expect(scheduler.lastBatch!.first.at, DateTime(2026, 12, 8, 19, 30));
   });
 
