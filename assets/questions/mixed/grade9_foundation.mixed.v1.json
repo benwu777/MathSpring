@@ -1,0 +1,902 @@
+{
+  "version": 1,
+  "topic": "綜合",
+  "topicCode": "mixed",
+  "levelStage": "grade9",
+  "challengeTier": "foundation",
+  "languages": [
+    "zh-Hant",
+    "zh-Hans",
+    "en",
+    "ja"
+  ],
+  "questions": [
+    {
+      "id": "mixed_grade9_foundation_001",
+      "reviewStatus": "ok",
+      "topic": "combinatorics",
+      "subtopic": "row_column_flip_black_count_by_factoring",
+      "tags": [
+        "c:algebraic_identity",
+        "c:logic_deduction",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade9",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "一張 8 × 8 的方格板，64 格一開始全是白色。每一次操作可以選一整個橫排或一整個直行，把這一排（或這一行）的 8 格全部變色（白變黑、黑變白）。經過任意多次操作之後，板上黑格的個數一共可能有幾種不同的值？（0 個也算一種。）",
+        "zh-Hans": "一张 8 × 8 的方格板，64 格一开始全是白色。每一次操作可以选一整个横排或一整个竖排，把这一排的 8 格全部变色（白变黑、黑变白）。经过任意多次操作之后，板上黑格的个数一共可能有几种不同的值？（0 个也算一种。）",
+        "en": "An 8 × 8 board has 64 squares, all white at the start. In one move you choose a whole row or a whole column and switch the colour of all 8 of its squares (white becomes black, black becomes white). After any number of moves, how many different values can the number of black squares take? (0 counts as one value.)",
+        "ja": "8 × 8 のマス目の板があり、64 マスははじめすべて白です。1 回の操作では、横 1 行または縦 1 列をまるごと選び、その 8 マスの色をすべて反対にします（白は黒に、黒は白に）。何回か操作したあとの黒いマスの個数は、全部で何通りの値になりえますか。（0 個も 1 通りと数えます。）"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "19"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 19 種。",
+        "zh-Hans": "答案是 19 种。",
+        "en": "The answer is 19.",
+        "ja": "答えは 19 通りです。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "一格被變色的次數 = 它所在橫排被選的次數 + 它所在直行被選的次數。這一格最後是黑色，若且唯若這個總次數是奇數。",
+          "所以只要看每一排、每一行被選了奇數次還是偶數次。設被選奇數次的橫排有 r 排、直行有 c 行（r、c 都是 0～8 的整數；任意一組 r、c 都做得到，只要把指定的排和行各選一次）。",
+          "黑格是「排奇、行偶」或「排偶、行奇」的格子，共 r(8 − c) + c(8 − r) = 8r + 8c − 2rc 格。",
+          "整理成乘積：8r + 8c − 2rc = 32 − 2(r − 4)(c − 4)。（展開右邊：32 − 2(rc − 4r − 4c + 16) = 8r + 8c − 2rc。）",
+          "令 p = r − 4、q = c − 4，兩者都是 −4 到 4 的整數。乘積 pq 可能是 0；也可能是 ±1、±2、±3、±4、±6、±8、±9、±12、±16（例如 2 × 3、3 × 4、4 × 4，正負號由 p、q 的正負決定）。5、7、10、11、13、14、15 都不能寫成兩個 1～4 的數相乘，不會出現。所以 pq 共有 1 + 2 × 9 = 19 種值。",
+          "不同的 pq 給出不同的黑格數 32 − 2pq，所以黑格數共有 19 種可能（從 0 到 64，例如 pq = 16 時是 0 格，pq = −16 時是 64 格）。"
+        ],
+        "zh-Hans": [
+          "一格被变色的次数 = 它所在横排被选的次数 + 它所在竖排被选的次数。这一格最后是黑色，当且仅当这个总次数是奇数。",
+          "所以只要看每一横排、每一竖排被选了奇数次还是偶数次。设被选奇数次的横排有 r 排、竖排有 c 排（r、c 都是 0～8 的整数；任意一组 r、c 都做得到，只要把指定的横排和竖排各选一次）。",
+          "黑格是「横排奇、竖排偶」或「横排偶、竖排奇」的格子，共 r(8 − c) + c(8 − r) = 8r + 8c − 2rc 格。",
+          "整理成乘积：8r + 8c − 2rc = 32 − 2(r − 4)(c − 4)。（展开右边：32 − 2(rc − 4r − 4c + 16) = 8r + 8c − 2rc。）",
+          "令 p = r − 4、q = c − 4，两者都是 −4 到 4 的整数。乘积 pq 可能是 0；也可能是 ±1、±2、±3、±4、±6、±8、±9、±12、±16（例如 2 × 3、3 × 4、4 × 4，正负号由 p、q 的正负决定）。5、7、10、11、13、14、15 都不能写成两个 1～4 的数相乘，不会出现。所以 pq 共有 1 + 2 × 9 = 19 种值。",
+          "不同的 pq 给出不同的黑格数 32 − 2pq，所以黑格数共有 19 种可能（从 0 到 64，例如 pq = 16 时是 0 格，pq = −16 时是 64 格）。"
+        ],
+        "en": [
+          "The number of times a square changes colour equals the number of times its row was chosen plus the number of times its column was chosen. The square ends up black exactly when this total is odd.",
+          "So only the parity of each row and column count matters. Let r rows and c columns be chosen an odd number of times (r and c are integers from 0 to 8; every pair r, c can be produced by choosing the required rows and columns once each).",
+          "Black squares are those in an odd row and an even column, or an even row and an odd column: r(8 − c) + c(8 − r) = 8r + 8c − 2rc of them.",
+          "Rewrite as a product: 8r + 8c − 2rc = 32 − 2(r − 4)(c − 4). (Expanding the right side: 32 − 2(rc − 4r − 4c + 16) = 8r + 8c − 2rc.)",
+          "Let p = r − 4 and q = c − 4, both integers from −4 to 4. The product pq can be 0, or ±1, ±2, ±3, ±4, ±6, ±8, ±9, ±12, ±16 (e.g. 2 × 3, 3 × 4, 4 × 4, with the sign set by the signs of p and q). None of 5, 7, 10, 11, 13, 14, 15 is a product of two numbers from 1 to 4. So pq takes 1 + 2 × 9 = 19 values.",
+          "Different values of pq give different black counts 32 − 2pq, so there are 19 possible numbers of black squares (from 0 when pq = 16 up to 64 when pq = −16)."
+        ],
+        "ja": [
+          "あるマスの色が変わる回数は、そのマスの横の行が選ばれた回数と縦の列が選ばれた回数の和です。この和が奇数のとき、そしてそのときに限り、マスは最後に黒になります。",
+          "だから各行・各列が選ばれた回数の偶奇だけが問題です。奇数回選ばれた行を r 行、列を c 列とします（r、c は 0〜8 の整数で、指定した行と列を 1 回ずつ選べば、どの r、c の組も実現できます）。",
+          "黒いマスは「行が奇数回・列が偶数回」か「行が偶数回・列が奇数回」のマスで、r(8 − c) + c(8 − r) = 8r + 8c − 2rc 個です。",
+          "積の形に直すと、8r + 8c − 2rc = 32 − 2(r − 4)(c − 4) です。（右辺を展開すると 32 − 2(rc − 4r − 4c + 16) = 8r + 8c − 2rc。）",
+          "p = r − 4、q = c − 4 とおくと、どちらも −4 から 4 の整数です。積 pq は 0 のほか、±1、±2、±3、±4、±6、±8、±9、±12、±16 になりえます（2 × 3、3 × 4、4 × 4 など。符号は p、q の符号で決まります）。5、7、10、11、13、14、15 は 1〜4 の 2 数の積では表せないので現れません。よって pq は 1 + 2 × 9 = 19 通りです。",
+          "pq がちがえば黒いマスの数 32 − 2pq もちがうので、黒いマスの数は 19 通りです（pq = 16 のとき 0 個、pq = −16 のとき 64 個）。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "combinatorics-grade9-foundation",
+        "notes": "Row/column flipping board turned into a factoring-and-counting question; the 19 values were confirmed by enumerating all r and c."
+      }
+    },
+    {
+      "id": "mixed_grade9_foundation_002",
+      "reviewStatus": "ok",
+      "topic": "geometry",
+      "subtopic": "similar_triangles_sharing_two_sides_integer",
+      "tags": [
+        "c:similar",
+        "c:triangle",
+        "c:factor_multiple",
+        "m:extremal"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade9",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "兩個三角形相似但不全等，而且其中一個三角形有兩條邊的長度，分別和另一個三角形的兩條邊一樣長。若這兩個三角形的六條邊長都是整數，較大那個三角形的周長最小是多少？",
+        "zh-Hans": "两个三角形相似但不全等，而且其中一个三角形有两条边的长度，分别和另一个三角形的两条边一样长。若这两个三角形的六条边长都是整数，较大那个三角形的周长最小是多少？",
+        "en": "Two triangles are similar but not congruent, and two of the side lengths of one triangle are equal to two of the side lengths of the other. If all six side lengths are integers, what is the smallest possible perimeter of the larger triangle?",
+        "ja": "2 つの三角形は相似ですが合同ではなく、一方の三角形の 2 辺の長さが、もう一方の三角形の 2 辺の長さとそれぞれ等しくなっています。6 本の辺の長さがすべて整数のとき、大きいほうの三角形の周の長さは最も小さくていくつですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "57"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 57。",
+        "zh-Hans": "答案是 57。",
+        "en": "The answer is 57.",
+        "ja": "答えは 57 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "設小三角形三邊 a ≤ b ≤ c，大三角形是它放大 k 倍（k > 1），三邊是 ka ≤ kb ≤ kc。",
+          "大三角形的最長邊 kc 比 c 還長，不會等於小三角形的任何一邊，所以相同的兩條邊是 ka 和 kb。kb 比 b 長，只能等於 c。ka 比 a 長，只能等於 b 或 c；如果 ka = c，那麼大三角形的 ka、kb 兩條邊都等於 c，小三角形也必須有兩條邊等於 c，可是 b = c ÷ k 比 c 短、a 又不比 b 長，小三角形只有一條邊等於 c，矛盾。所以 ka = b、kb = c。",
+          "於是 b = ka、c = k²a：小三角形三邊是 a、ka、k²a，大三角形三邊是 ka、k²a、k³a，相鄰兩邊的比都是 k。",
+          "小三角形要滿足兩邊和大於第三邊：a + ka > k²a，即 k² < k + 1。若 k ≥ 2，k² ≥ 2k = k + k ≥ k + 2 > k + 1，不成立，所以 1 < k < 2。k = b ÷ a 是分數，寫成最簡分數 q/p（q > p），因為 k 不是整數，所以 p ≥ 2。",
+          "大三角形最長邊 k³a = q³a ÷ p³ 要是整數，而 q、p 互質，所以 a 必須是 p³ 的倍數。大三角形周長 = ka + k²a + k³a = (a ÷ p³) × (p²q + pq² + q³)，至少是 p²q + pq² + q³。",
+          "p = 2 時，k 在 1 和 2 之間，q 只能是 3，周長至少 4 × 3 + 2 × 9 + 27 = 57；p ≥ 3 時 q ≥ 4，周長至少 9 × 4 + 3 × 16 + 64 = 148，更大。",
+          "57 做得到：取 a = 8、k = 3/2，小三角形 8、12、18（8 + 12 = 20 > 18），大三角形 12、18、27（12 + 18 = 30 > 27），共用 12 和 18 兩邊，周長 12 + 18 + 27 = 57。"
+        ],
+        "zh-Hans": [
+          "设小三角形三边 a ≤ b ≤ c，大三角形是它放大 k 倍（k > 1），三边是 ka ≤ kb ≤ kc。",
+          "大三角形的最长边 kc 比 c 还长，不会等于小三角形的任何一边，所以相同的两条边是 ka 和 kb。kb 比 b 长，只能等于 c。ka 比 a 长，只能等于 b 或 c；如果 ka = c，那么大三角形的 ka、kb 两条边都等于 c，小三角形也必须有两条边等于 c，可是 b = c ÷ k 比 c 短、a 又不比 b 长，小三角形只有一条边等于 c，矛盾。所以 ka = b、kb = c。",
+          "于是 b = ka、c = k²a：小三角形三边是 a、ka、k²a，大三角形三边是 ka、k²a、k³a，相邻两边的比都是 k。",
+          "小三角形要满足两边和大于第三边：a + ka > k²a，即 k² < k + 1。若 k ≥ 2，k² ≥ 2k = k + k ≥ k + 2 > k + 1，不成立，所以 1 < k < 2。k = b ÷ a 是分数，写成最简分数 q/p（q > p），因为 k 不是整数，所以 p ≥ 2。",
+          "大三角形最长边 k³a = q³a ÷ p³ 要是整数，而 q、p 互质，所以 a 必须是 p³ 的倍数。大三角形周长 = ka + k²a + k³a = (a ÷ p³) × (p²q + pq² + q³)，至少是 p²q + pq² + q³。",
+          "p = 2 时，k 在 1 和 2 之间，q 只能是 3，周长至少 4 × 3 + 2 × 9 + 27 = 57；p ≥ 3 时 q ≥ 4，周长至少 9 × 4 + 3 × 16 + 64 = 148，更大。",
+          "57 做得到：取 a = 8、k = 3/2，小三角形 8、12、18（8 + 12 = 20 > 18），大三角形 12、18、27（12 + 18 = 30 > 27），共用 12 和 18 两边，周长 12 + 18 + 27 = 57。"
+        ],
+        "en": [
+          "Let the smaller triangle have sides a ≤ b ≤ c and the larger be scaled by k > 1, with sides ka ≤ kb ≤ kc.",
+          "The longest side kc of the larger triangle is longer than c, so it equals no side of the smaller triangle; the shared lengths are therefore ka and kb. Since kb is longer than b, it must equal c. Since ka is longer than a, it equals b or c. If ka = c, then both ka and kb equal c, so the smaller triangle would also need two sides of length c; but b = c ÷ k is shorter than c and a ≤ b, so the smaller triangle has only one side of length c, a contradiction. So ka = b and kb = c.",
+          "Hence b = ka and c = k²a: the smaller triangle has sides a, ka, k²a and the larger has ka, k²a, k³a, consecutive sides in ratio k.",
+          "The smaller triangle needs a + ka > k²a, i.e. k² < k + 1. If k ≥ 2 then k² ≥ 2k = k + k ≥ k + 2 > k + 1, which fails, so 1 < k < 2. Write k = b ÷ a in lowest terms as q/p with q > p; since k is not a whole number, p ≥ 2.",
+          "The longest side k³a = q³a ÷ p³ must be an integer, and q, p share no factor, so a is a multiple of p³. The larger perimeter is ka + k²a + k³a = (a ÷ p³) × (p²q + pq² + q³), which is at least p²q + pq² + q³.",
+          "For p = 2, k lies between 1 and 2, so q = 3 and the perimeter is at least 4 × 3 + 2 × 9 + 27 = 57. For p ≥ 3 we have q ≥ 4 and the perimeter is at least 9 × 4 + 3 × 16 + 64 = 148, which is larger.",
+          "57 is achieved with a = 8 and k = 3/2: the smaller triangle 8, 12, 18 (8 + 12 = 20 > 18) and the larger 12, 18, 27 (12 + 18 = 30 > 27) share the sides 12 and 18, and 12 + 18 + 27 = 57."
+        ],
+        "ja": [
+          "小さい三角形の 3 辺を a ≤ b ≤ c とし、大きい三角形はそれを k 倍（k > 1）したもので、3 辺は ka ≤ kb ≤ kc とします。",
+          "大きい三角形の最長辺 kc は c より長いので、小さい三角形のどの辺とも等しくありません。よって等しい 2 辺は ka と kb です。kb は b より長いので kb = c です。ka は a より長いので b か c です。もし ka = c なら、ka と kb がどちらも c に等しくなり、小さい三角形にも長さ c の辺が 2 本必要です。しかし b = c ÷ k は c より短く、a ≤ b なので、小さい三角形で長さ c の辺は 1 本だけとなり、矛盾します。よって ka = b、kb = c です。",
+          "したがって b = ka、c = k²a で、小さい三角形の辺は a、ka、k²a、大きい三角形の辺は ka、k²a、k³a です。となり合う辺の比はどれも k です。",
+          "小さい三角形では 2 辺の和が残りの辺より長いので a + ka > k²a、つまり k² < k + 1 です。k ≥ 2 なら k² ≥ 2k = k + k ≥ k + 2 > k + 1 となり成り立たないので、1 < k < 2 です。k = b ÷ a を既約分数 q/p（q > p）で表すと、k は整数ではないので p ≥ 2 です。",
+          "大きい三角形の最長辺 k³a = q³a ÷ p³ は整数で、q と p は互いに素なので、a は p³ の倍数です。大きい三角形の周 = ka + k²a + k³a = (a ÷ p³) × (p²q + pq² + q³) で、少なくとも p²q + pq² + q³ です。",
+          "p = 2 のとき、k は 1 と 2 の間なので q = 3 しかなく、周は少なくとも 4 × 3 + 2 × 9 + 27 = 57 です。p ≥ 3 なら q ≥ 4 で、周は少なくとも 9 × 4 + 3 × 16 + 64 = 148 となり、もっと大きくなります。",
+          "57 は実現できます。a = 8、k = 3/2 とすると、小さい三角形は 8、12、18（8 + 12 = 20 > 18）、大きい三角形は 12、18、27（12 + 18 = 30 > 27）で、12 と 18 の 2 辺が共通、周は 12 + 18 + 27 = 57 です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "geometry-grade9-foundation",
+        "notes": "Known \"five equal parts but not congruent\" triangle puzzle turned into an integer-minimum question; minimum confirmed by searching all integer triangle pairs with perimeter up to 150."
+      }
+    },
+    {
+      "id": "mixed_grade9_foundation_003",
+      "reviewStatus": "ok",
+      "topic": "geometry",
+      "subtopic": "hypotenuse_reversed_digits_is_leg",
+      "tags": [
+        "c:pythagoras",
+        "c:place_value",
+        "c:factor_multiple",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade9",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "一個直角三角形的三邊長都是整數。斜邊長是一個兩位數；把斜邊長的十位數字和個位數字對調，得到的兩位數（十位數字不是 0）恰好是其中一股的長度。另一股的長度是多少？",
+        "zh-Hans": "一个直角三角形的三边长都是整数。斜边长是一个两位数；把斜边长的十位数字和个位数字对调，得到的两位数（十位数字不是 0）恰好是其中一条直角边的长度。另一条直角边的长度是多少？",
+        "en": "A right triangle has integer side lengths. Its hypotenuse is a two-digit number, and swapping the tens digit and the units digit of the hypotenuse gives a two-digit number (with nonzero tens digit) that is exactly the length of one leg. What is the length of the other leg?",
+        "ja": "直角三角形の 3 辺の長さはすべて整数です。斜辺の長さは 2 けたの数で、その十の位と一の位の数字を入れかえた 2 けたの数（十の位は 0 でない）が、ちょうど一方の直角をはさむ辺の長さになっています。もう一方の直角をはさむ辺の長さはいくつですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "33"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 33。",
+        "zh-Hans": "答案是 33。",
+        "en": "The answer is 33.",
+        "ja": "答えは 33 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "設斜邊是 10a + b，那一股是 10b + a（a、b 是 1～9 的數字）。斜邊比股長，所以 a > b。",
+          "另一股的平方 = (10a + b)² − (10b + a)² = (10a + b + 10b + a)(10a + b − 10b − a) = 11(a + b) × 9(a − b) = 9 × 11 × (a + b)(a − b)。",
+          "這要是完全平方數。9 已經是平方數，所以 11 × (a + b)(a − b) 要是完全平方數，裡面必須再有一個因數 11。a − b 在 1～8 之間，不是 11 的倍數；a + b 在 3～17 之間，所以 a + b = 11。",
+          "這時另一股的平方 = 9 × 121 × (a − b)，所以 a − b 也要是完全平方數：1、4 或 9。又 a + b 與 a − b 的奇偶相同（兩者相差 2b），a + b = 11 是奇數，所以 a − b 是奇數：1 或 9。a − b = 9 會讓 a = 10，不合，所以 a − b = 1，a = 6、b = 5。",
+          "斜邊 65、一股 56，另一股的平方 = 9 × 121 × 1 = 1089 = 33²，另一股是 33。",
+          "驗算：33² + 56² = 1089 + 3136 = 4225 = 65² ✓。"
+        ],
+        "zh-Hans": [
+          "设斜边是 10a + b，那条直角边是 10b + a（a、b 是 1～9 的数字）。斜边比直角边长，所以 a > b。",
+          "另一条直角边的平方 = (10a + b)² − (10b + a)² = (10a + b + 10b + a)(10a + b − 10b − a) = 11(a + b) × 9(a − b) = 9 × 11 × (a + b)(a − b)。",
+          "这要是完全平方数。9 已经是平方数，所以 11 × (a + b)(a − b) 要是完全平方数，里面必须再有一个因数 11。a − b 在 1～8 之间，不是 11 的倍数；a + b 在 3～17 之间，所以 a + b = 11。",
+          "这时另一条直角边的平方 = 9 × 121 × (a − b)，所以 a − b 也要是完全平方数：1、4 或 9。又 a + b 与 a − b 的奇偶相同（两者相差 2b），a + b = 11 是奇数，所以 a − b 是奇数：1 或 9。a − b = 9 会让 a = 10，不合，所以 a − b = 1，a = 6、b = 5。",
+          "斜边 65、一条直角边 56，另一条直角边的平方 = 9 × 121 × 1 = 1089 = 33²，另一条直角边是 33。",
+          "验算：33² + 56² = 1089 + 3136 = 4225 = 65² ✓。"
+        ],
+        "en": [
+          "Let the hypotenuse be 10a + b and that leg 10b + a (a and b are digits from 1 to 9). The hypotenuse is longer than a leg, so a > b.",
+          "The square of the other leg is (10a + b)² − (10b + a)² = (10a + b + 10b + a)(10a + b − 10b − a) = 11(a + b) × 9(a − b) = 9 × 11 × (a + b)(a − b).",
+          "This must be a perfect square. Since 9 is already a square, 11 × (a + b)(a − b) must be a square, so it needs another factor 11. a − b is between 1 and 8, not a multiple of 11; a + b is between 3 and 17, so a + b = 11.",
+          "Then the square of the other leg is 9 × 121 × (a − b), so a − b must itself be a square: 1, 4 or 9. Also a + b and a − b have the same parity (they differ by 2b), and 11 is odd, so a − b is 1 or 9. a − b = 9 would give a = 10, impossible, so a − b = 1, giving a = 6, b = 5.",
+          "The hypotenuse is 65 and one leg is 56; the other leg squared is 9 × 121 × 1 = 1089 = 33², so the other leg is 33.",
+          "Check: 33² + 56² = 1089 + 3136 = 4225 = 65² ✓."
+        ],
+        "ja": [
+          "斜辺を 10a + b、その辺を 10b + a とします（a、b は 1〜9 の数字）。斜辺のほうが長いので a > b です。",
+          "もう一方の辺の 2 乗は (10a + b)² − (10b + a)² = (10a + b + 10b + a)(10a + b − 10b − a) = 11(a + b) × 9(a − b) = 9 × 11 × (a + b)(a − b) です。",
+          "これは平方数でなければなりません。9 はすでに平方数なので、11 × (a + b)(a − b) が平方数となり、もう 1 つ因数 11 が必要です。a − b は 1〜8 で 11 の倍数ではなく、a + b は 3〜17 なので、a + b = 11 です。",
+          "このとき 2 乗は 9 × 121 × (a − b) なので、a − b も平方数で 1、4、9 のどれかです。また a + b と a − b は偶奇が同じ（差が 2b）で、11 は奇数なので a − b は 1 か 9 です。a − b = 9 だと a = 10 で不適なので、a − b = 1、a = 6、b = 5 です。",
+          "斜辺 65、一方の辺 56 で、もう一方の辺の 2 乗は 9 × 121 × 1 = 1089 = 33² なので、33 です。",
+          "確かめ：33² + 56² = 1089 + 3136 = 4225 = 65² ✓。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "geometry-grade9-foundation",
+        "notes": "Original digit-reversal Pythagorean question; uniqueness confirmed by checking every two-digit hypotenuse."
+      }
+    },
+    {
+      "id": "mixed_grade9_foundation_004",
+      "reviewStatus": "ok",
+      "topic": "algebra",
+      "subtopic": "parabola_statements_exactly_one_false",
+      "tags": [
+        "c:quadratic",
+        "c:function",
+        "c:logic_deduction",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade9",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "關於二次函數 y = x² + bx + c（b、c 是常數），四位同學各說了一句話：\n甲：「它的圖形通過點 (1, 0)。」\n乙：「它的圖形的對稱軸是直線 x = 2。」\n丙：「它的圖形和 y 軸交在點 (0, 3)。」\n丁：「它的最小值是 −2。」\n已知四句話中恰好有一句是錯的。這個函數的最小值是多少？",
+        "zh-Hans": "关于二次函数 y = x² + bx + c（b、c 是常数），四位同学各说了一句话：\n甲：「它的图形通过点 (1, 0)。」\n乙：「它的图形的对称轴是直线 x = 2。」\n丙：「它的图形和 y 轴交在点 (0, 3)。」\n丁：「它的最小值是 −2。」\n已知四句话中恰好有一句是错的。这个函数的最小值是多少？",
+        "en": "About the quadratic function y = x² + bx + c (b and c are constants), four students each made one claim:\nAmy: \"Its graph passes through the point (1, 0).\"\nBen: \"The axis of symmetry of its graph is the line x = 2.\"\nCara: \"Its graph meets the y-axis at the point (0, 3).\"\nDan: \"Its minimum value is −2.\"\nExactly one of the four claims is false. What is the minimum value of the function?",
+        "ja": "2 次関数 y = x² + bx + c（b、c は定数）について、4 人が 1 つずつ発言しました。\nA さん：「グラフは点 (1, 0) を通る。」\nB さん：「グラフの軸は直線 x = 2 である。」\nC さん：「グラフは y 軸と点 (0, 3) で交わる。」\nD さん：「最小値は −2 である。」\n4 つの発言のうち、ちょうど 1 つがまちがいです。この関数の最小値はいくつですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "-1"
+      },
+      "inputConstraints": {
+        "allowNegative": true,
+        "maxDigits": 1
+      },
+      "answer": {
+        "zh-Hant": "答案是 −1。",
+        "zh-Hans": "答案是 −1。",
+        "en": "The answer is −1.",
+        "ja": "答えは −1 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "把四句話寫成式子。配方：y = (x + b/2)² + c − b²/4，所以對稱軸是 x = −b/2，最小值是 c − b²/4。甲：1 + b + c = 0；乙：−b/2 = 2，即 b = −4；丙：c = 3；丁：c − b²/4 = −2。",
+          "假設甲是錯的：乙、丙、丁成立，b = −4、c = 3，最小值是 3 − 16/4 = −1，不是 −2，丁也錯了，變成兩句錯，矛盾。",
+          "假設乙是錯的：甲、丙成立，c = 3、b = −1 − 3 = −4，但這樣乙反而成立，矛盾。",
+          "假設丙是錯的：乙、丁成立，b = −4、c = −2 + 4 = 2；代入甲：1 − 4 + 2 = −1 ≠ 0，甲也錯了，矛盾。",
+          "假設丁是錯的：甲、乙、丙成立，b = −4、c = 3；檢查甲：1 − 4 + 3 = 0 ✓。最小值 3 − 4 = −1 ≠ −2，丁確實是錯的，恰好一句錯，符合。",
+          "所以函數是 y = x² − 4x + 3 = (x − 2)² − 1，最小值是 −1。"
+        ],
+        "zh-Hans": [
+          "把四句话写成式子。配方：y = (x + b/2)² + c − b²/4，所以对称轴是 x = −b/2，最小值是 c − b²/4。甲：1 + b + c = 0；乙：−b/2 = 2，即 b = −4；丙：c = 3；丁：c − b²/4 = −2。",
+          "假设甲是错的：乙、丙、丁成立，b = −4、c = 3，最小值是 3 − 16/4 = −1，不是 −2，丁也错了，变成两句错，矛盾。",
+          "假设乙是错的：甲、丙成立，c = 3、b = −1 − 3 = −4，但这样乙反而成立，矛盾。",
+          "假设丙是错的：乙、丁成立，b = −4、c = −2 + 4 = 2；代入甲：1 − 4 + 2 = −1 ≠ 0，甲也错了，矛盾。",
+          "假设丁是错的：甲、乙、丙成立，b = −4、c = 3；检查甲：1 − 4 + 3 = 0 ✓。最小值 3 − 4 = −1 ≠ −2，丁确实是错的，恰好一句错，符合。",
+          "所以函数是 y = x² − 4x + 3 = (x − 2)² − 1，最小值是 −1。"
+        ],
+        "en": [
+          "Write each claim as an equation. Completing the square, y = (x + b/2)² + c − b²/4, so the axis is x = −b/2 and the minimum is c − b²/4. Amy: 1 + b + c = 0; Ben: −b/2 = 2, i.e. b = −4; Cara: c = 3; Dan: c − b²/4 = −2.",
+          "Suppose Amy is wrong: Ben, Cara, Dan hold, so b = −4, c = 3 and the minimum is 3 − 16/4 = −1, not −2. Then Dan is wrong too: two false claims, contradiction.",
+          "Suppose Ben is wrong: Amy and Cara hold, so c = 3 and b = −1 − 3 = −4, which makes Ben right after all: contradiction.",
+          "Suppose Cara is wrong: Ben and Dan hold, so b = −4 and c = −2 + 4 = 2; then Amy gives 1 − 4 + 2 = −1 ≠ 0, so Amy is wrong too: contradiction.",
+          "Suppose Dan is wrong: Amy, Ben, Cara hold, so b = −4, c = 3; Amy checks: 1 − 4 + 3 = 0 ✓. The minimum is 3 − 4 = −1 ≠ −2, so Dan is indeed the only false claim. Consistent.",
+          "So the function is y = x² − 4x + 3 = (x − 2)² − 1, and its minimum value is −1."
+        ],
+        "ja": [
+          "4 つの発言を式にします。平方完成すると y = (x + b/2)² + c − b²/4 なので、軸は x = −b/2、最小値は c − b²/4 です。A さん：1 + b + c = 0、B さん：−b/2 = 2 つまり b = −4、C さん：c = 3、D さん：c − b²/4 = −2。",
+          "A さんがまちがいとすると、B、C、D さんが正しく b = −4、c = 3 で、最小値は 3 − 16/4 = −1 となり −2 ではありません。D さんもまちがいになり、2 つまちがうので矛盾です。",
+          "B さんがまちがいとすると、A、C さんが正しく c = 3、b = −1 − 3 = −4 となり、かえって B さんが正しくなるので矛盾です。",
+          "C さんがまちがいとすると、B、D さんが正しく b = −4、c = −2 + 4 = 2 です。A さんの式に入れると 1 − 4 + 2 = −1 ≠ 0 で、A さんもまちがいとなり矛盾です。",
+          "D さんがまちがいとすると、A、B、C さんが正しく b = −4、c = 3 です。A さんの式は 1 − 4 + 3 = 0 ✓。最小値は 3 − 4 = −1 ≠ −2 で、D さんだけがまちがいとなり、条件に合います。",
+          "よって関数は y = x² − 4x + 3 = (x − 2)² − 1 で、最小値は −1 です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "algebra-grade9-foundation",
+        "notes": "Original \"exactly one claim is false\" casework combined with completing the square; each of the four cases was checked symbolically. Text similarity with algebra_grade9_foundation_037 (0.62) comes only from the shared phrase about the axis of symmetry; that item computes an axis directly, while this one is a truth-value case analysis over four conditions."
+      }
+    },
+    {
+      "id": "mixed_grade9_foundation_005",
+      "reviewStatus": "ok",
+      "topic": "number_theory",
+      "subtopic": "guarantee_three_with_sum_multiple_of_three",
+      "tags": [
+        "c:modular",
+        "m:pigeonhole",
+        "m:construction"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade9",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "從整數中任意挑出若干個（可以挑到相同的數）。最少要挑幾個，才能保證一定可以從挑出的數中選出 3 個，使這 3 個數的和是 3 的倍數？",
+        "zh-Hans": "从整数中任意挑出若干个（可以挑到相同的数）。最少要挑几个，才能保证一定可以从挑出的数中选出 3 个，使这 3 个数的和是 3 的倍数？",
+        "en": "Some integers are chosen arbitrarily (repeats are allowed). What is the smallest number of integers that guarantees you can always pick 3 of them whose sum is a multiple of 3?",
+        "ja": "整数をいくつか自由に選びます（同じ数を選んでもかまいません）。選んだ数の中から、和が 3 の倍数になる 3 つの数を必ず選び出せるようにするには、最も少なくていくつ選べばよいですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "5"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 1
+      },
+      "answer": {
+        "zh-Hant": "答案是 5 個。",
+        "zh-Hans": "答案是 5 个。",
+        "en": "The answer is 5.",
+        "ja": "答えは 5 つです。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "三個數的和是不是 3 的倍數，只看它們除以 3 的餘數（0、1 或 2）加起來是不是 3 的倍數。",
+          "4 個不夠：例如挑 3、3、1、1，餘數是 0、0、1、1。任選 3 個，餘數和不是 0 + 0 + 1 = 1 就是 0 + 1 + 1 = 2，都不是 3 的倍數。",
+          "5 個一定夠，分兩種情形。情形一：餘數 0、1、2 三種都出現，各挑一個，餘數和 0 + 1 + 2 = 3，是 3 的倍數。",
+          "情形二：最多只出現兩種餘數。若每種餘數最多 2 個，兩種加起來最多 4 個，不到 5 個；所以有一種餘數至少 3 個。挑這 3 個，餘數和是 0、3 或 6，都是 3 的倍數。",
+          "所以最少要挑 5 個。"
+        ],
+        "zh-Hans": [
+          "三个数的和是不是 3 的倍数，只看它们除以 3 的余数（0、1 或 2）加起来是不是 3 的倍数。",
+          "4 个不够：例如挑 3、3、1、1，余数是 0、0、1、1。任选 3 个，余数和不是 0 + 0 + 1 = 1 就是 0 + 1 + 1 = 2，都不是 3 的倍数。",
+          "5 个一定够，分两种情形。情形一：余数 0、1、2 三种都出现，各挑一个，余数和 0 + 1 + 2 = 3，是 3 的倍数。",
+          "情形二：最多只出现两种余数。若每种余数最多 2 个，两种加起来最多 4 个，不到 5 个；所以有一种余数至少 3 个。挑这 3 个，余数和是 0、3 或 6，都是 3 的倍数。",
+          "所以最少要挑 5 个。"
+        ],
+        "en": [
+          "Whether three numbers sum to a multiple of 3 depends only on their remainders on division by 3 (0, 1 or 2).",
+          "4 numbers are not enough: take 3, 3, 1, 1, with remainders 0, 0, 1, 1. Any 3 of them have remainder sum 0 + 0 + 1 = 1 or 0 + 1 + 1 = 2, never a multiple of 3.",
+          "5 numbers always suffice. Case 1: all three remainders 0, 1, 2 appear. Pick one of each; the remainder sum is 0 + 1 + 2 = 3, a multiple of 3.",
+          "Case 2: at most two remainders appear. If each appeared at most twice there would be at most 4 numbers, so some remainder appears at least 3 times. Pick those 3; their remainder sum is 0, 3 or 6, a multiple of 3.",
+          "So the smallest number is 5."
+        ],
+        "ja": [
+          "3 つの数の和が 3 の倍数かどうかは、それぞれを 3 でわった余り（0、1、2）の和が 3 の倍数かどうかだけで決まります。",
+          "4 つでは足りません。たとえば 3、3、1、1 を選ぶと余りは 0、0、1、1 で、どの 3 つを選んでも余りの和は 0 + 0 + 1 = 1 か 0 + 1 + 1 = 2 で、3 の倍数になりません。",
+          "5 つなら必ずできます。場合 1：余り 0、1、2 の 3 種類がすべて現れるとき、1 つずつ選べば余りの和は 0 + 1 + 2 = 3 で 3 の倍数です。",
+          "場合 2：現れる余りが 2 種類以下のとき、どの余りも 2 つ以下なら合計 4 つ以下になってしまうので、ある余りは 3 つ以上あります。その 3 つを選べば余りの和は 0、3、6 のどれかで 3 の倍数です。",
+          "したがって最も少なくて 5 つです。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "number_theory-grade9-foundation",
+        "notes": "Smallest case of the Erdős–Ginzburg–Ziv theorem phrased for junior-high students; checked over all remainder patterns of length 4 and 5."
+      }
+    },
+    {
+      "id": "mixed_grade9_foundation_006",
+      "reviewStatus": "ok",
+      "topic": "geometry",
+      "subtopic": "crossed_ropes_integer_heights_factor_pairs",
+      "tags": [
+        "c:similar",
+        "c:factor_multiple",
+        "m:enumeration"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade9",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "平地上垂直立著兩根竿子，高度分別是 a 公尺和 b 公尺（a、b 都是正整數，a ≤ b）。從每一根竿子的頂端拉一條直繩到另一根竿子的底部，兩條繩子交於一點，這一點離地面恰好 6 公尺。(a, b) 一共有幾組可能？（兩根竿子之間的距離不限。）",
+        "zh-Hans": "平地上垂直立着两根竿子，高度分别是 a 米和 b 米（a、b 都是正整数，a ≤ b）。从每一根竿子的顶端拉一条直绳到另一根竿子的底部，两条绳子交于一点，这一点离地面恰好 6 米。(a, b) 一共有几组可能？（两根竿子之间的距离不限。）",
+        "en": "Two poles stand vertically on flat ground, with heights a metres and b metres (a and b are positive integers, a ≤ b). A straight rope runs from the top of each pole to the foot of the other, and the two ropes cross at a point exactly 6 metres above the ground. How many pairs (a, b) are possible? (The distance between the poles can be anything.)",
+        "ja": "平らな地面に 2 本の棒が垂直に立っていて、高さはそれぞれ a m と b m です（a、b は正の整数で a ≤ b）。それぞれの棒の先から、もう一方の棒の根もとへまっすぐなロープを張ると、2 本のロープは地面からちょうど 6 m の高さの点で交わりました。(a, b) の組は全部で何通りありますか。（2 本の棒の間の距離は自由です。）"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "5"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 1
+      },
+      "answer": {
+        "zh-Hant": "答案是 5 組。",
+        "zh-Hans": "答案是 5 组。",
+        "en": "The answer is 5.",
+        "ja": "答えは 5 通りです。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "設高 a 的竿子底部是 L、高 b 的竿子底部是 R，兩竿相距 d；交點 P 離地 h = 6，P 的正下方是地面上的 Q。",
+          "從 b 竿頂端拉到 L 的繩子：P 在這條繩上，△LQP 與「L、R、b 竿頂端」組成的大三角形相似，所以 h ÷ b = LQ ÷ d。從 a 竿頂端拉到 R 的繩子同理：h ÷ a = QR ÷ d。",
+          "兩式相加：h ÷ a + h ÷ b = (LQ + QR) ÷ d = 1，也就是 1/a + 1/b = 1/h = 1/6，和距離 d 無關。",
+          "1/a = 1/6 − 1/b < 1/6，所以 a > 6，同理 b > 6。把 1/a + 1/b = 1/6 通分：6a + 6b = ab，移項加 36：ab − 6a − 6b + 36 = 36，即 (a − 6)(b − 6) = 36。",
+          "a − 6、b − 6 是正整數，乘積 36，且 a − 6 ≤ b − 6：1 × 36、2 × 18、3 × 12、4 × 9、6 × 6，對應 (a, b) = (7, 42)、(8, 24)、(9, 18)、(10, 15)、(12, 12)。",
+          "驗算 (10, 15)：1/10 + 1/15 = 3/30 + 2/30 = 1/6 ✓。共 5 組。"
+        ],
+        "zh-Hans": [
+          "设高 a 的竿子底部是 L、高 b 的竿子底部是 R，两竿相距 d；交点 P 离地 h = 6，P 的正下方是地面上的 Q。",
+          "从 b 竿顶端拉到 L 的绳子：P 在这条绳上，△LQP 与「L、R、b 竿顶端」组成的大三角形相似，所以 h ÷ b = LQ ÷ d。从 a 竿顶端拉到 R 的绳子同理：h ÷ a = QR ÷ d。",
+          "两式相加：h ÷ a + h ÷ b = (LQ + QR) ÷ d = 1，也就是 1/a + 1/b = 1/h = 1/6，和距离 d 无关。",
+          "1/a = 1/6 − 1/b < 1/6，所以 a > 6，同理 b > 6。把 1/a + 1/b = 1/6 通分：6a + 6b = ab，移项加 36：ab − 6a − 6b + 36 = 36，即 (a − 6)(b − 6) = 36。",
+          "a − 6、b − 6 是正整数，乘积 36，且 a − 6 ≤ b − 6：1 × 36、2 × 18、3 × 12、4 × 9、6 × 6，对应 (a, b) = (7, 42)、(8, 24)、(9, 18)、(10, 15)、(12, 12)。",
+          "验算 (10, 15)：1/10 + 1/15 = 3/30 + 2/30 = 1/6 ✓。共 5 组。"
+        ],
+        "en": [
+          "Let L be the foot of the pole of height a and R the foot of the pole of height b, a distance d apart. The crossing point P is at height h = 6, directly above the point Q on the ground.",
+          "P lies on the rope from the top of the b pole to L, so triangle LQP is similar to the large triangle formed by L, R and the top of the b pole: h ÷ b = LQ ÷ d. Likewise, for the rope from the top of the a pole to R: h ÷ a = QR ÷ d.",
+          "Adding: h ÷ a + h ÷ b = (LQ + QR) ÷ d = 1, so 1/a + 1/b = 1/h = 1/6, whatever d is.",
+          "1/a = 1/6 − 1/b < 1/6, so a > 6, and likewise b > 6. Clearing denominators in 1/a + 1/b = 1/6 gives 6a + 6b = ab; rearranging and adding 36 gives ab − 6a − 6b + 36 = 36, that is, (a − 6)(b − 6) = 36.",
+          "a − 6 and b − 6 are positive integers with product 36 and a − 6 ≤ b − 6: 1 × 36, 2 × 18, 3 × 12, 4 × 9, 6 × 6, giving (a, b) = (7, 42), (8, 24), (9, 18), (10, 15), (12, 12).",
+          "Check (10, 15): 1/10 + 1/15 = 3/30 + 2/30 = 1/6 ✓. There are 5 pairs."
+        ],
+        "ja": [
+          "高さ a の棒の根もとを L、高さ b の棒の根もとを R、その距離を d とします。交点 P の高さを h = 6 とし、P の真下の地面の点を Q とします。",
+          "P は b の棒の先から L へのロープ上にあるので、△LQP は L、R、b の棒の先でできる大きな三角形と相似で、h ÷ b = LQ ÷ d です。a の棒の先から R へのロープも同様に h ÷ a = QR ÷ d です。",
+          "2 式をたすと h ÷ a + h ÷ b = (LQ + QR) ÷ d = 1、つまり 1/a + 1/b = 1/h = 1/6 で、距離 d には関係しません。",
+          "1/a = 1/6 − 1/b < 1/6 なので a > 6、同様に b > 6 です。1/a + 1/b = 1/6 を通分すると 6a + 6b = ab、移項して 36 を足すと ab − 6a − 6b + 36 = 36、つまり (a − 6)(b − 6) = 36 です。",
+          "a − 6、b − 6 は積が 36 の正の整数で a − 6 ≤ b − 6 なので、1 × 36、2 × 18、3 × 12、4 × 9、6 × 6 となり、(a, b) = (7, 42)、(8, 24)、(9, 18)、(10, 15)、(12, 12) です。",
+          "確かめ：(10, 15) は 1/10 + 1/15 = 3/30 + 2/30 = 1/6 ✓。全部で 5 通りです。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "geometry-grade9-foundation",
+        "notes": "Crossed-ladders similarity relation 1/a + 1/b = 1/h turned into an integer-counting question; pairs confirmed by brute force."
+      }
+    },
+    {
+      "id": "mixed_grade9_foundation_007",
+      "reviewStatus": "ok",
+      "topic": "geometry",
+      "subtopic": "pigeonhole_concurrent_lines_small_angle",
+      "tags": [
+        "c:angle",
+        "m:pigeonhole",
+        "m:construction"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade9",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "在平面上畫若干條直線，全部通過同一點 O，而且任兩條都不重合。最少要畫幾條，才能保證一定有兩條直線的夾角小於 15°？（兩條直線的夾角是指它們相交形成的角中較小的那個，不超過 90°。）",
+        "zh-Hans": "在平面上画若干条直线，全部通过同一点 O，而且任两条都不重合。最少要画几条，才能保证一定有两条直线的夹角小于 15°？（两条直线的夹角是指它们相交形成的角中较小的那个，不超过 90°。）",
+        "en": "Several lines are drawn in a plane, all passing through the same point O, with no two lines the same. What is the smallest number of lines that guarantees some two of them make an angle less than 15°? (The angle between two lines is the smaller of the angles they form, at most 90°.)",
+        "ja": "平面上に、すべて同じ点 O を通る直線を何本かひきます。どの 2 本も重なりません。どのようにひいても、なす角が 15° より小さい 2 本の直線が必ずあるようにするには、最も少なくて何本ひけばよいですか。（2 直線のなす角とは、交わってできる角のうち小さいほうで、90° 以下です。）"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "13"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 13 條。",
+        "zh-Hans": "答案是 13 条。",
+        "en": "The answer is 13.",
+        "ja": "答えは 13 本です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "過 O 畫一條水平的參考線。每條直線和參考線（往右的方向）逆時針量起，都有一個 0° 以上、小於 180° 的方向角，不同的直線方向角不同。",
+          "把 n 條直線的方向角由小到大排好。相鄰兩條的差，再加上「最後一條轉到 180°、接回第一條」的那一段，一共 n 段，加起來恰好是 180°（轉 180° 回到同一條直線）。",
+          "若某一段小於 15°，這一段兩端的兩條直線轉不到 15° 就從一條轉到另一條，它們的夾角就小於 15°。",
+          "n = 13 時，13 段加起來 180°，若每段都至少 15°，總和至少 13 × 15° = 195° > 180°，不可能；所以一定有一段小於 15°，也就有兩條直線夾角小於 15°。",
+          "12 條不夠：方向角取 0°、15°、30°、⋯、165°，每隔 15° 一條。任兩條的方向角相差 15° 的倍數（15° 到 165°），夾角是這個差或 180° 減去它，最小也是 15°，沒有小於 15° 的。",
+          "所以最少要畫 13 條。"
+        ],
+        "zh-Hans": [
+          "过 O 画一条水平的参考线。每条直线和参考线（往右的方向）逆时针量起，都有一个 0° 以上、小于 180° 的方向角，不同的直线方向角不同。",
+          "把 n 条直线的方向角由小到大排好。相邻两条的差，再加上「最后一条转到 180°、接回第一条」的那一段，一共 n 段，加起来恰好是 180°（转 180° 回到同一条直线）。",
+          "若某一段小于 15°，这一段两端的两条直线转不到 15° 就从一条转到另一条，它们的夹角就小于 15°。",
+          "n = 13 时，13 段加起来 180°，若每段都至少 15°，总和至少 13 × 15° = 195° > 180°，不可能；所以一定有一段小于 15°，也就有两条直线夹角小于 15°。",
+          "12 条不够：方向角取 0°、15°、30°、⋯、165°，每隔 15° 一条。任两条的方向角相差 15° 的倍数（15° 到 165°），夹角是这个差或 180° 减去它，最小也是 15°，没有小于 15° 的。",
+          "所以最少要画 13 条。"
+        ],
+        "en": [
+          "Draw a horizontal reference line through O. Measured anticlockwise from its rightward direction, each line has a direction angle that is at least 0° and less than 180°, different lines having different angles.",
+          "Sort the n direction angles. The gaps between consecutive lines, together with the gap from the last line round to 180° and back to the first, form n gaps that add up to exactly 180° (turning 180° returns a line to itself).",
+          "If some gap is less than 15°, the two lines at its ends can be turned into each other by less than 15°, so their angle is less than 15°.",
+          "With n = 13, the 13 gaps add to 180°. If every gap were at least 15°, the total would be at least 13 × 15° = 195° > 180°, impossible. So some gap is below 15°, giving two lines at an angle less than 15°.",
+          "12 lines are not enough: take direction angles 0°, 15°, 30°, …, 165°. Any two differ by a multiple of 15° between 15° and 165°, and their angle is that difference or 180° minus it, which is at least 15°.",
+          "So the smallest number is 13."
+        ],
+        "ja": [
+          "O を通る水平な基準線をひきます。基準線の右向きから反時計回りに測ると、どの直線にも 0° 以上 180° 未満の向きの角があり、ちがう直線は向きの角もちがいます。",
+          "n 本の向きの角を小さい順に並べます。となり合う 2 本の差と、「最後の 1 本から 180° まで回って最初の 1 本にもどる」分を合わせた n 個の区間の和は、ちょうど 180° です（180° 回すと同じ直線にもどるため）。",
+          "ある区間が 15° より小さければ、その両はしの 2 本は 15° 未満の回転で重なるので、なす角は 15° より小さくなります。",
+          "n = 13 のとき、13 個の区間の和は 180° です。どの区間も 15° 以上なら和は 13 × 15° = 195° 以上で 180° をこえてしまうので不可能です。よってある区間は 15° 未満で、なす角が 15° より小さい 2 本があります。",
+          "12 本では足りません。向きの角を 0°、15°、30°、…、165° と 15° おきにとると、どの 2 本も向きの差は 15° から 165° の 15° の倍数で、なす角はその差か 180° からその差を引いたものなので、15° 以上です。",
+          "したがって最も少なくて 13 本です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "geometry-grade9-foundation",
+        "notes": "Pigeonhole (averaging) argument on directions of concurrent lines with an evenly spaced extremal example; written for this pack."
+      }
+    },
+    {
+      "id": "mixed_grade9_foundation_008",
+      "reviewStatus": "ok",
+      "topic": "geometry",
+      "subtopic": "pentagon_hexagon_polyhedron_euler_count",
+      "tags": [
+        "c:solid",
+        "c:polygon",
+        "c:linear_eq",
+        "m:direct"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade9",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "一個凸多面體的每一個面都是五邊形或六邊形，而且每一個頂點都恰好是 3 個面的交會點（也就是每個頂點恰好連出 3 條稜）。已知它有 60 個頂點。對凸多面體，「頂點數 − 稜數 + 面數 = 2」一定成立。這個多面體有幾個六邊形的面？",
+        "zh-Hans": "一个凸多面体的每一个面都是五边形或六边形，而且每一个顶点都恰好是 3 个面的交会点（也就是每个顶点恰好连出 3 条棱）。已知它有 60 个顶点。对凸多面体，「顶点数 − 棱数 + 面数 = 2」一定成立。这个多面体有几个六边形的面？",
+        "en": "Every face of a convex polyhedron is a pentagon or a hexagon, and exactly 3 faces meet at every vertex (so exactly 3 edges leave each vertex). It has 60 vertices. For a convex polyhedron, \"vertices − edges + faces = 2\" always holds. How many hexagonal faces does it have?",
+        "ja": "ある凸多面体の面はすべて五角形か六角形で、どの頂点にもちょうど 3 つの面が集まっています（つまり各頂点からちょうど 3 本の辺が出ています）。頂点は 60 個です。凸多面体では「頂点の数 − 辺の数 + 面の数 = 2」が必ず成り立ちます。この多面体の六角形の面はいくつありますか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "20"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 20 個。",
+        "zh-Hans": "答案是 20 个。",
+        "en": "The answer is 20.",
+        "ja": "答えは 20 個です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "數稜：每個頂點連出 3 條稜，60 個頂點共數到 60 × 3 = 180 次；每條稜有 2 個端點，被數了 2 次，所以稜數 E = 180 ÷ 2 = 90。",
+          "由公式：面數 = 2 − 頂點數 + 稜數 = 2 − 60 + 90 = 32。",
+          "設五邊形 p 個、六邊形 h 個，p + h = 32。",
+          "再從面數稜：每個五邊形有 5 條邊、六邊形有 6 條，加起來 5p + 6h；每條稜恰好是 2 個面的邊，被數 2 次，所以 5p + 6h = 2 × 90 = 180。",
+          "用 5p + 6h = 180 減去 5 × (p + h) = 160，得 h = 20，p = 12。",
+          "注意只用 5p + 6h = 180 會有好幾組解（例如 p = 24、h = 10），一定要配合面數 32 才能確定。所以六邊形的面有 20 個（這就是足球的形狀：12 個五邊形、20 個六邊形）。"
+        ],
+        "zh-Hans": [
+          "数棱：每个顶点连出 3 条棱，60 个顶点共数到 60 × 3 = 180 次；每条棱有 2 个端点，被数了 2 次，所以棱数 E = 180 ÷ 2 = 90。",
+          "由公式：面数 = 2 − 顶点数 + 棱数 = 2 − 60 + 90 = 32。",
+          "设五边形 p 个、六边形 h 个，p + h = 32。",
+          "再从面数棱：每个五边形有 5 条边、六边形有 6 条，加起来 5p + 6h；每条棱恰好是 2 个面的边，被数 2 次，所以 5p + 6h = 2 × 90 = 180。",
+          "用 5p + 6h = 180 减去 5 × (p + h) = 160，得 h = 20，p = 12。",
+          "注意只用 5p + 6h = 180 会有好几组解（例如 p = 24、h = 10），一定要配合面数 32 才能确定。所以六边形的面有 20 个（这就是足球的形状：12 个五边形、20 个六边形）。"
+        ],
+        "en": [
+          "Count edges: 3 edges leave each of the 60 vertices, 60 × 3 = 180 counts; each edge has 2 ends and is counted twice, so the number of edges is E = 180 ÷ 2 = 90.",
+          "By the formula, faces = 2 − vertices + edges = 2 − 60 + 90 = 32.",
+          "Let there be p pentagons and h hexagons, so p + h = 32.",
+          "Count edges from the faces: pentagons have 5 sides and hexagons 6, giving 5p + 6h; every edge is a side of exactly 2 faces and is counted twice, so 5p + 6h = 2 × 90 = 180.",
+          "Subtract 5 × (p + h) = 160 from 5p + 6h = 180 to get h = 20, and then p = 12.",
+          "Note that 5p + 6h = 180 alone has several solutions (e.g. p = 24, h = 10); the face count 32 is needed to decide. So there are 20 hexagonal faces (the shape of a football: 12 pentagons and 20 hexagons)."
+        ],
+        "ja": [
+          "辺を数えます。60 個の頂点からそれぞれ 3 本出るので 60 × 3 = 180 回数えますが、どの辺も両はしの 2 回数えられているので、辺の数は E = 180 ÷ 2 = 90 です。",
+          "公式より、面の数 = 2 − 頂点の数 + 辺の数 = 2 − 60 + 90 = 32 です。",
+          "五角形を p 個、六角形を h 個とすると、p + h = 32 です。",
+          "面から辺を数えると、五角形は 5 辺、六角形は 6 辺で合計 5p + 6h です。どの辺もちょうど 2 つの面の辺なので 2 回数えられ、5p + 6h = 2 × 90 = 180 です。",
+          "5p + 6h = 180 から 5 × (p + h) = 160 を引くと h = 20、p = 12 です。",
+          "5p + 6h = 180 だけでは解がいくつもあり（たとえば p = 24、h = 10）、面の数 32 と組み合わせてはじめて決まります。六角形の面は 20 個です（サッカーボールの形：五角形 12 個、六角形 20 個）。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "geometry-grade9-foundation",
+        "notes": "Truncated-icosahedron counting via double counting and the given Euler formula; the system was solved and the non-uniqueness without Euler checked by enumeration."
+      }
+    },
+    {
+      "id": "mixed_grade9_foundation_009",
+      "topic": "algebra",
+      "subtopic": "parabola_integer_x_triangle_area_factorization",
+      "tags": [
+        "c:quadratic",
+        "c:area",
+        "c:factor_multiple",
+        "m:estimate_bound"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade9",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "拋物線 y = x² 上有三點 A、B、C，它們的 x 坐標 a、b、c 都是整數，而且 a < b < c。三角形 ABC 的面積是 105。c − a 可能有好幾個不同的值，把所有可能的值加起來，和是多少？",
+        "zh-Hans": "抛物线 y = x² 上有三点 A、B、C，它们的 x 坐标 a、b、c 都是整数，而且 a < b < c。三角形 ABC 的面积是 105。c − a 可能有好几个不同的值，把所有可能的值加起来，和是多少？",
+        "en": "Three points A, B, C lie on the parabola y = x². Their x-coordinates a, b, c are integers with a < b < c. The area of triangle ABC is 105. The difference c − a can take several different values. What is the sum of all its possible values?",
+        "ja": "放物線 y = x² 上に 3 点 A、B、C があり、それらの x 座標 a、b、c はどれも整数で、a < b < c です。三角形 ABC の面積は 105 です。c − a はいくつかの異なる値をとりえます。考えられる値をすべてたすといくつですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "25"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 25。",
+        "zh-Hans": "答案是 25。",
+        "en": "The answer is 25.",
+        "ja": "答えは 25 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "從 A、B、C 往 x 軸作垂線。y = x² 的圖形開口向上，A 到 C 之間的圖形都在線段 AC 的下方，所以 B 在 AC 下方。於是三角形 ABC 的面積 = 梯形（A、C 和它們的垂足）− 梯形（A、B 和垂足）− 梯形（B、C 和垂足）。",
+          "以 a、c 為底的梯形面積是 (a² + c²)(c − a) ÷ 2，另外兩個同理。設 p = b − a、q = c − b（都是正整數），則 c − a = p + q。",
+          "2 × 面積 = (a² + c²)(p + q) − (a² + b²)p − (b² + c²)q = p(c² − b²) + q(a² − b²) = p(c − b)(c + b) − q(b − a)(b + a) = pq(c + b) − pq(b + a) = pq(c − a) = pq(p + q)。",
+          "所以面積 = pq(p + q) ÷ 2 = 105，即 pq(p + q) = 210。設 s = p + q（就是 c − a），它必須是 210 的因數。",
+          "估計 s 的範圍：p、q 都至少是 1，所以 pq ≥ p + q − 1 = s − 1（因為 (p − 1)(q − 1) ≥ 0），得 s(s − 1) ≤ 210，s ≤ 15。又 pq ≤ (s ÷ 2)²，得 s³ ÷ 4 ≥ 210，s³ ≥ 840，而 9³ = 729，所以 s ≥ 10。",
+          "210 在 10 到 15 之間的因數是 10、14、15。s = 10：pq = 21、p + q = 10，得 p、q 是 3 和 7，可以。s = 14：pq = 15、p + q = 14，15 = 1 × 15 = 3 × 5，和是 16 或 8，不行。s = 15：pq = 14、p + q = 15，得 1 和 14，可以。",
+          "例如 a = 0、b = 3、c = 10：面積 = 3 × 7 × 10 ÷ 2 = 105；a = 0、b = 1、c = 15：面積 = 1 × 14 × 15 ÷ 2 = 105。c − a 只能是 10 或 15，和是 25。答案是 25。"
+        ],
+        "zh-Hans": [
+          "从 A、B、C 往 x 轴作垂线。y = x² 的图像开口向上，A 到 C 之间的图像都在线段 AC 的下方，所以 B 在 AC 下方。于是三角形 ABC 的面积 = 梯形（A、C 和它们的垂足）− 梯形（A、B 和垂足）− 梯形（B、C 和垂足）。",
+          "以 a、c 为底的梯形面积是 (a² + c²)(c − a) ÷ 2，另外两个同理。设 p = b − a、q = c − b（都是正整数），则 c − a = p + q。",
+          "2 × 面积 = (a² + c²)(p + q) − (a² + b²)p − (b² + c²)q = p(c² − b²) + q(a² − b²) = p(c − b)(c + b) − q(b − a)(b + a) = pq(c + b) − pq(b + a) = pq(c − a) = pq(p + q)。",
+          "所以面积 = pq(p + q) ÷ 2 = 105，即 pq(p + q) = 210。设 s = p + q（就是 c − a），它必须是 210 的因数。",
+          "估计 s 的范围：p、q 都至少是 1，所以 pq ≥ p + q − 1 = s − 1（因为 (p − 1)(q − 1) ≥ 0），得 s(s − 1) ≤ 210，s ≤ 15。又 pq ≤ (s ÷ 2)²，得 s³ ÷ 4 ≥ 210，s³ ≥ 840，而 9³ = 729，所以 s ≥ 10。",
+          "210 在 10 到 15 之间的因数是 10、14、15。s = 10：pq = 21、p + q = 10，得 p、q 是 3 和 7，可以。s = 14：pq = 15、p + q = 14，15 = 1 × 15 = 3 × 5，和是 16 或 8，不行。s = 15：pq = 14、p + q = 15，得 1 和 14，可以。",
+          "例如 a = 0、b = 3、c = 10：面积 = 3 × 7 × 10 ÷ 2 = 105；a = 0、b = 1、c = 15：面积 = 1 × 14 × 15 ÷ 2 = 105。c − a 只能是 10 或 15，和是 25。答案是 25。"
+        ],
+        "en": [
+          "Drop perpendiculars from A, B, C to the x-axis. The graph of y = x² opens upward, so between A and C the graph lies below segment AC, and B is below AC. Hence area(ABC) = trapezoid(A, C and their feet) − trapezoid(A, B and feet) − trapezoid(B, C and feet).",
+          "The trapezoid over [a, c] has area (a² + c²)(c − a) ÷ 2, and similarly for the others. Let p = b − a and q = c − b (positive integers), so c − a = p + q.",
+          "2 × area = (a² + c²)(p + q) − (a² + b²)p − (b² + c²)q = p(c² − b²) + q(a² − b²) = p(c − b)(c + b) − q(b − a)(b + a) = pq(c + b) − pq(b + a) = pq(c − a) = pq(p + q).",
+          "So area = pq(p + q) ÷ 2 = 105, i.e. pq(p + q) = 210. Let s = p + q (which is c − a); it must divide 210.",
+          "Bound s: since p, q ≥ 1, (p − 1)(q − 1) ≥ 0 gives pq ≥ s − 1, so s(s − 1) ≤ 210 and s ≤ 15. Also pq ≤ (s ÷ 2)², so s³ ÷ 4 ≥ 210, s³ ≥ 840, and since 9³ = 729, s ≥ 10.",
+          "The divisors of 210 from 10 to 15 are 10, 14, 15. s = 10: pq = 21, p + q = 10 gives 3 and 7, which works. s = 14: pq = 15, p + q = 14; 15 = 1 × 15 = 3 × 5 with sums 16 or 8, so no. s = 15: pq = 14, p + q = 15 gives 1 and 14, which works.",
+          "For example a = 0, b = 3, c = 10 gives area 3 × 7 × 10 ÷ 2 = 105, and a = 0, b = 1, c = 15 gives 1 × 14 × 15 ÷ 2 = 105. So c − a is 10 or 15, and the sum is 25. The answer is 25."
+        ],
+        "ja": [
+          "A、B、C から x 軸に垂線を下ろします。y = x² のグラフは上に開いているので、A と C の間ではグラフは線分 AC の下にあり、B は AC の下にあります。よって三角形 ABC の面積 = 台形（A、C とその足）− 台形（A、B と足）− 台形（B、C と足）です。",
+          "a から c までの台形の面積は (a² + c²)(c − a) ÷ 2 で、ほかも同様です。p = b − a、q = c − b（どちらも正の整数）とおくと c − a = p + q です。",
+          "2 × 面積 = (a² + c²)(p + q) − (a² + b²)p − (b² + c²)q = p(c² − b²) + q(a² − b²) = p(c − b)(c + b) − q(b − a)(b + a) = pq(c + b) − pq(b + a) = pq(c − a) = pq(p + q) です。",
+          "よって面積 = pq(p + q) ÷ 2 = 105、つまり pq(p + q) = 210 です。s = p + q（これが c − a）とおくと、s は 210 の約数です。",
+          "s の範囲を見積もります。p、q ≥ 1 より (p − 1)(q − 1) ≥ 0 なので pq ≥ s − 1、よって s(s − 1) ≤ 210 で s ≤ 15 です。また pq ≤ (s ÷ 2)² なので s³ ÷ 4 ≥ 210、s³ ≥ 840 で、9³ = 729 なので s ≥ 10 です。",
+          "10〜15 にある 210 の約数は 10、14、15 です。s = 10：pq = 21、p + q = 10 から 3 と 7 で成り立ちます。s = 14：pq = 15、p + q = 14 ですが、15 = 1 × 15 = 3 × 5 の和は 16 か 8 なのでだめです。s = 15：pq = 14、p + q = 15 から 1 と 14 で成り立ちます。",
+          "たとえば a = 0、b = 3、c = 10 なら面積は 3 × 7 × 10 ÷ 2 = 105、a = 0、b = 1、c = 15 なら 1 × 14 × 15 ÷ 2 = 105 です。c − a は 10 か 15 で、和は 25 です。答えは 25 です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "algebra-grade9-foundation",
+        "notes": "Area of a triangle with vertices on y = x² factors as pq(p + q)/2, then a bounded divisor search; written for this bank."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "mixed_grade9_foundation_010",
+      "topic": "geometry",
+      "subtopic": "right_triangle_inradius_factor_pairs_count",
+      "tags": [
+        "c:circle",
+        "c:pythagoras",
+        "c:factor_multiple",
+        "m:enumeration"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade9",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "在直角三角形裡畫一個圓，讓它同時和三條邊相切（內切圓），量得半徑是 6。如果這個三角形的兩股和斜邊也都是整數，那麼兩股的長度 (a, b)（a ≤ b）有幾種可能？",
+        "zh-Hans": "在直角三角形里画一个圆，让它同时和三条边相切（内切圆），量得半径是 6。如果这个三角形的两条直角边和斜边也都是整数，那么两条直角边的长度 (a, b)（a ≤ b）有几种可能？",
+        "en": "Inside a right triangle, a circle is drawn tangent to all three sides (the incircle), and its radius is 6. If the two legs and the hypotenuse are all integers, how many possibilities are there for the leg lengths (a, b) with a ≤ b?",
+        "ja": "直角三角形の中に、3 辺すべてに接する円（内接円）をかくと、半径は 6 でした。直角をはさむ 2 辺と斜辺の長さがどれも整数のとき、直角をはさむ 2 辺の長さの組 (a, b)（a ≤ b）は何通りありますか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "6"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 1
+      },
+      "answer": {
+        "zh-Hant": "答案是 6。",
+        "zh-Hans": "答案是 6。",
+        "en": "The answer is 6.",
+        "ja": "答えは 6 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "設直角頂點為 C，兩股 CA = a、CB = b（a ≤ b），斜邊 AB = c。內切圓圓心 I 和它在兩股上的切點，與直角頂點 C 圍成一個四個角都是直角、相鄰兩邊都等於半徑的四邊形，也就是邊長 6 的正方形，所以從 C 到兩股上切點的距離都是 6。",
+          "從同一點到圓的兩條切線段等長。兩股上剩下的切線段分別是 a − 6（從 A 出發）和 b − 6（從 B 出發），斜邊正好由這兩段組成：c = (a − 6) + (b − 6) = a + b − 12。這裡 a − 6、b − 6 都是正數。",
+          "代入畢氏定理 a² + b² = c² = (a + b − 12)² = a² + b² + 2ab − 24a − 24b + 144，整理得 2ab − 24a − 24b + 144 = 0，即 ab − 12a − 12b + 72 = 0，也就是 (a − 12)(b − 12) = 72。",
+          "兩個括號同號。如果都是負的，則 6 < a < 12、6 < b < 12，於是 12 − a 和 12 − b 都小於 6，乘積小於 36，不可能等於 72。所以兩個括號都是正整數，且 a − 12 ≤ b − 12。",
+          "72 拆成兩個正整數相乘（小的在前）：1 × 72、2 × 36、3 × 24、4 × 18、6 × 12、8 × 9，共 6 種。對應 (a, b) = (13, 84)、(14, 48)、(15, 36)、(16, 30)、(18, 24)、(20, 21)，斜邊 c = a + b − 12 分別是 85、50、39、34、30、29。",
+          "驗算一組：20² + 21² = 400 + 441 = 841 = 29²，而 (20 + 21 − 29) ÷ 2 = 6，半徑確實是 6。6 組 (a, b) 各不相同，答案是 6。"
+        ],
+        "zh-Hans": [
+          "设直角顶点为 C，两条直角边 CA = a、CB = b（a ≤ b），斜边 AB = c。内切圆圆心 I 和它在两条直角边上的切点，与直角顶点 C 围成一个四个角都是直角、相邻两边都等于半径的四边形，也就是边长 6 的正方形，所以从 C 到两条直角边上切点的距离都是 6。",
+          "从同一点到圆的两条切线段等长。两条直角边上剩下的切线段分别是 a − 6（从 A 出发）和 b − 6（从 B 出发），斜边正好由这两段组成：c = (a − 6) + (b − 6) = a + b − 12。这里 a − 6、b − 6 都是正数。",
+          "代入勾股定理 a² + b² = c² = (a + b − 12)² = a² + b² + 2ab − 24a − 24b + 144，整理得 2ab − 24a − 24b + 144 = 0，即 ab − 12a − 12b + 72 = 0，也就是 (a − 12)(b − 12) = 72。",
+          "两个括号同号。如果都是负的，则 6 < a < 12、6 < b < 12，于是 12 − a 和 12 − b 都小于 6，乘积小于 36，不可能等于 72。所以两个括号都是正整数，且 a − 12 ≤ b − 12。",
+          "72 拆成两个正整数相乘（小的在前）：1 × 72、2 × 36、3 × 24、4 × 18、6 × 12、8 × 9，共 6 种。对应 (a, b) = (13, 84)、(14, 48)、(15, 36)、(16, 30)、(18, 24)、(20, 21)，斜边 c = a + b − 12 分别是 85、50、39、34、30、29。",
+          "验算一组：20² + 21² = 400 + 441 = 841 = 29²，而 (20 + 21 − 29) ÷ 2 = 6，半径确实是 6。6 组 (a, b) 各不相同，答案是 6。"
+        ],
+        "en": [
+          "Let C be the right-angle vertex, with legs CA = a and CB = b (a ≤ b) and hypotenuse AB = c. The incentre I, its two points of tangency on the legs, and the right-angle vertex C form a quadrilateral with four right angles and two adjacent sides equal to the radius, i.e. a square of side 6. So the distance from C to each tangency point on the legs is 6.",
+          "The two tangent segments from one point to a circle are equal. The remaining tangent segments on the legs are a − 6 (from A) and b − 6 (from B), and the hypotenuse is made of exactly these two: c = (a − 6) + (b − 6) = a + b − 12. Here a − 6 and b − 6 are positive.",
+          "Substitute into a² + b² = c² = (a + b − 12)² = a² + b² + 2ab − 24a − 24b + 144. This simplifies to 2ab − 24a − 24b + 144 = 0, i.e. ab − 12a − 12b + 72 = 0, which is (a − 12)(b − 12) = 72.",
+          "The two brackets have the same sign. If both were negative, then 6 < a < 12 and 6 < b < 12, so 12 − a and 12 − b are both less than 6 and their product is less than 36, not 72. So both brackets are positive integers, with a − 12 ≤ b − 12.",
+          "Write 72 as a product of two positive integers, smaller first: 1 × 72, 2 × 36, 3 × 24, 4 × 18, 6 × 12, 8 × 9, which is 6 ways. They give (a, b) = (13, 84), (14, 48), (15, 36), (16, 30), (18, 24), (20, 21), with hypotenuses c = a + b − 12 equal to 85, 50, 39, 34, 30, 29.",
+          "Check one: 20² + 21² = 400 + 441 = 841 = 29², and (20 + 21 − 29) ÷ 2 = 6, so the radius is indeed 6. The 6 pairs (a, b) are all different. The answer is 6."
+        ],
+        "ja": [
+          "直角の頂点を C とし、直角をはさむ辺を CA = a、CB = b（a ≤ b）、斜辺を AB = c とします。内心 I と、直角をはさむ 2 辺上の接点、直角の頂点 C の 4 点は、4 つの角がすべて直角で隣り合う 2 辺が半径に等しい四角形、つまり 1 辺 6 の正方形をつくります。よって C から 2 辺上の接点までの距離はどちらも 6 です。",
+          "1 点から円に引いた 2 本の接線の長さは等しいです。直角をはさむ辺の残りの部分は a − 6（A から）と b − 6（B から）で、斜辺はちょうどこの 2 つからなるので c = (a − 6) + (b − 6) = a + b − 12 です。ここで a − 6、b − 6 は正です。",
+          "a² + b² = c² = (a + b − 12)² = a² + b² + 2ab − 24a − 24b + 144 に代入して整理すると 2ab − 24a − 24b + 144 = 0、つまり ab − 12a − 12b + 72 = 0 で、(a − 12)(b − 12) = 72 となります。",
+          "2 つのかっこは同じ符号です。両方とも負なら 6 < a < 12、6 < b < 12 なので、12 − a と 12 − b はどちらも 6 より小さく、積は 36 より小さくなり 72 になれません。よって両方とも正の整数で、a − 12 ≤ b − 12 です。",
+          "72 を 2 つの正の整数の積に分けると（小さいほうを前に）1 × 72、2 × 36、3 × 24、4 × 18、6 × 12、8 × 9 の 6 通りです。(a, b) = (13, 84)、(14, 48)、(15, 36)、(16, 30)、(18, 24)、(20, 21) となり、斜辺 c = a + b − 12 はそれぞれ 85、50、39、34、30、29 です。",
+          "1 つ確かめると、20² + 21² = 400 + 441 = 841 = 29² で、(20 + 21 − 29) ÷ 2 = 6 なので半径はたしかに 6 です。6 組の (a, b) はすべてちがいます。答えは 6 です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "geometry-grade9-foundation",
+        "notes": "Integer right triangles with a given inradius, via tangent lengths and Simon's factoring; written for this bank."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "mixed_grade9_foundation_011",
+      "topic": "algebra",
+      "subtopic": "lattice_points_between_parabola_and_line",
+      "tags": [
+        "c:quadratic",
+        "c:coordinate",
+        "c:basic_counting",
+        "m:enumeration"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade9",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "拋物線 y = x² 和直線 y = 2x + 15 圍出一塊有限的區域。點 (x, y) 的兩個坐標 x、y 都是整數，而且它在這塊區域的內部，不落在拋物線或直線上。這樣的點有幾個？",
+        "zh-Hans": "抛物线 y = x² 和直线 y = 2x + 15 围出一块有限的区域。点 (x, y) 的两个坐标 x、y 都是整数，而且它在这块区域的内部，不落在抛物线或直线上。这样的点有几个？",
+        "en": "The parabola y = x² and the line y = 2x + 15 enclose a bounded region. How many points (x, y) with both coordinates integers lie inside this region, on neither the parabola nor the line?",
+        "ja": "放物線 y = x² と直線 y = 2x + 15 は、有限の領域を囲みます。x、y がどちらも整数である点 (x, y) のうち、この領域の内部にあって、放物線上にも直線上にもないものは何個ですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "77"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 77。",
+        "zh-Hans": "答案是 77。",
+        "en": "The answer is 77.",
+        "ja": "答えは 77 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "先找交點：x² = 2x + 15，x² − 2x − 15 = 0，(x − 5)(x + 3) = 0，x = −3 或 5。在 −3 < x < 5 時，x² − 2x − 15 = (x − 5)(x + 3) < 0，所以直線在拋物線上方，區域就是夾在兩者之間的部分。",
+          "一個點 (x, y) 嚴格在內部，等於 −3 < x < 5 而且 x² < y < 2x + 15。x 是整數，所以 x 只能是 −2、−1、0、1、2、3、4（x = −3 或 5 時上下界相同，沒有點嚴格在中間）。",
+          "對固定的整數 x，嚴格夾在 x² 和 2x + 15 之間的整數 y 有 (2x + 15) − x² − 1 個（兩端都是整數，去掉兩端）。",
+          "逐一計算：x = −2：11 − 4 − 1 = 6；x = −1：13 − 1 − 1 = 11；x = 0：15 − 0 − 1 = 14；x = 1：17 − 1 − 1 = 15；x = 2：19 − 4 − 1 = 14；x = 3：21 − 9 − 1 = 11；x = 4：23 − 16 − 1 = 6。",
+          "數字對稱於 x = 1（因為 (2x + 15) − x² = 16 − (x − 1)²），可以用來檢查。合計 6 + 11 + 14 + 15 + 14 + 11 + 6 = 77。答案是 77。"
+        ],
+        "zh-Hans": [
+          "先找交点：x² = 2x + 15，x² − 2x − 15 = 0，(x − 5)(x + 3) = 0，x = −3 或 5。在 −3 < x < 5 时，x² − 2x − 15 = (x − 5)(x + 3) < 0，所以直线在抛物线上方，区域就是夹在两者之间的部分。",
+          "一个点 (x, y) 严格在内部，等于 −3 < x < 5 而且 x² < y < 2x + 15。x 是整数，所以 x 只能是 −2、−1、0、1、2、3、4（x = −3 或 5 时上下界相同，没有点严格在中间）。",
+          "对固定的整数 x，严格夹在 x² 和 2x + 15 之间的整数 y 有 (2x + 15) − x² − 1 个（两端都是整数，去掉两端）。",
+          "逐一计算：x = −2：11 − 4 − 1 = 6；x = −1：13 − 1 − 1 = 11；x = 0：15 − 0 − 1 = 14；x = 1：17 − 1 − 1 = 15；x = 2：19 − 4 − 1 = 14；x = 3：21 − 9 − 1 = 11；x = 4：23 − 16 − 1 = 6。",
+          "数字对称于 x = 1（因为 (2x + 15) − x² = 16 − (x − 1)²），可以用来检查。合计 6 + 11 + 14 + 15 + 14 + 11 + 6 = 77。答案是 77。"
+        ],
+        "en": [
+          "Find the intersections: x² = 2x + 15, x² − 2x − 15 = 0, (x − 5)(x + 3) = 0, so x = −3 or 5. For −3 < x < 5, x² − 2x − 15 = (x − 5)(x + 3) < 0, so the line is above the parabola, and the region is the part between them.",
+          "A point (x, y) is strictly inside exactly when −3 < x < 5 and x² < y < 2x + 15. Since x is an integer, x can only be −2, −1, 0, 1, 2, 3, 4 (at x = −3 or 5 the two bounds are equal, so no point lies strictly between them).",
+          "For a fixed integer x, the number of integers y strictly between x² and 2x + 15 is (2x + 15) − x² − 1 (both ends are integers and are excluded).",
+          "Compute each: x = −2: 11 − 4 − 1 = 6; x = −1: 13 − 1 − 1 = 11; x = 0: 15 − 0 − 1 = 14; x = 1: 17 − 1 − 1 = 15; x = 2: 19 − 4 − 1 = 14; x = 3: 21 − 9 − 1 = 11; x = 4: 23 − 16 − 1 = 6.",
+          "The counts are symmetric about x = 1 (because (2x + 15) − x² = 16 − (x − 1)²), which is a useful check. The total is 6 + 11 + 14 + 15 + 14 + 11 + 6 = 77. The answer is 77."
+        ],
+        "ja": [
+          "まず交点を求めます。x² = 2x + 15、x² − 2x − 15 = 0、(x − 5)(x + 3) = 0 より x = −3 または 5 です。−3 < x < 5 では x² − 2x − 15 = (x − 5)(x + 3) < 0 なので直線が放物線の上にあり、領域はその間の部分です。",
+          "点 (x, y) が内部にあるのは、−3 < x < 5 かつ x² < y < 2x + 15 のときです。x は整数なので、x は −2、−1、0、1、2、3、4 のどれかです（x = −3、5 では上下の境界が同じなので、間にある点はありません）。",
+          "整数 x を 1 つ決めると、x² と 2x + 15 の間に（両端をふくまず）ある整数 y は (2x + 15) − x² − 1 個です（両端は整数で、除きます）。",
+          "順に計算すると、x = −2：11 − 4 − 1 = 6、x = −1：13 − 1 − 1 = 11、x = 0：15 − 0 − 1 = 14、x = 1：17 − 1 − 1 = 15、x = 2：19 − 4 − 1 = 14、x = 3：21 − 9 − 1 = 11、x = 4：23 − 16 − 1 = 6 です。",
+          "(2x + 15) − x² = 16 − (x − 1)² なので、個数は x = 1 について対称になっていて、確かめに使えます。合計は 6 + 11 + 14 + 15 + 14 + 11 + 6 = 77 です。答えは 77 です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "algebra-grade9-foundation",
+        "notes": "Counting lattice points strictly between a parabola and a line, column by column; written for this bank."
+      },
+      "reviewStatus": "ok"
+    }
+  ]
+}

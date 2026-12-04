@@ -315,7 +315,7 @@ void main() {
         BundledQuestionManifest.fromJson(decoded);
 
     expect(manifest.version, 1);
-    expect(manifest.packs, hasLength(50));
+    expect(manifest.packs, hasLength(60));
     expect(manifest.packs.first.topicCode, 'geometry');
     expect(manifest.packs.first.levelStage, 'grade4');
     expect(manifest.packs.first.questionCount, greaterThanOrEqualTo(10));
@@ -636,7 +636,7 @@ void main() {
         .map((pack) => pack.questionCount)
         .fold(0, (sum, count) => sum + count);
 
-    expect(packs, hasLength(50));
+    expect(packs, hasLength(60));
     expect(packs.first.questions, isNotEmpty);
     expect(packs.last.questions, isNotEmpty);
     final int totalQuestions = packs

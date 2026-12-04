@@ -1,0 +1,800 @@
+{
+  "version": 1,
+  "topic": "綜合",
+  "topicCode": "mixed",
+  "levelStage": "grade11",
+  "challengeTier": "foundation",
+  "languages": [
+    "zh-Hant",
+    "zh-Hans",
+    "en",
+    "ja"
+  ],
+  "questions": [
+    {
+      "id": "mixed_grade11_foundation_001",
+      "reviewStatus": "ok",
+      "topic": "geometry",
+      "subtopic": "lattice_points_on_circle_acute_triangle_count",
+      "tags": [
+        "c:circle",
+        "c:coordinate",
+        "c:triangle",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade11",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "把圓 x² + y² = 25 上橫、縱座標都是整數的點全部找出來，再以其中任意 3 點為頂點畫三角形。這些三角形之中，三個角都是銳角的一共有幾個？",
+        "zh-Hans": "把圆 x² + y² = 25 上横、纵坐标都是整数的点全部找出来，再以其中任意 3 点为顶点画三角形。这些三角形之中，三个角都是锐角的一共有几个？",
+        "en": "Find all points on the circle x² + y² = 25 whose x- and y-coordinates are both integers, and draw every triangle whose vertices are 3 of these points. How many of these triangles have all three angles acute?",
+        "ja": "円 x² + y² = 25 上で x 座標・y 座標がともに整数である点をすべて求め、そのうち 3 点を頂点とする三角形をすべて描きます。これらのうち、3 つの角がすべて鋭角であるものは何個ありますか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "40"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 40。",
+        "zh-Hans": "答案是 40。",
+        "en": "The answer is 40.",
+        "ja": "答えは 40 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "先找這些點。平方數 0、1、4、9、16、25 之中，兩個相加等於 25 的只有 0 + 25 與 9 + 16。所以整數點是 (±5, 0)、(0, ±5)、(±3, ±4)、(±4, ±3)，共 4 + 8 = 12 個。圓上任三點不共線，可作 C(12, 3) = 220 個三角形。",
+          "三個頂點都在圓上，這個圓就是三角形的外接圓。由圓周角定理：某個角是直角 ⇔ 它所對的邊是直徑；三角形是鈍角三角形 ⇔ 三個頂點都落在某個不含端點的半圓（開半圓）上；其餘是銳角三角形。",
+          "直角三角形：每個整數點 (x, y) 的對徑點 (−x, −y) 也是整數點，12 點配成 6 條直徑。選一條直徑當斜邊，第三點從其餘 10 點任選，共 6 × 10 = 60 個。",
+          "鈍角三角形：三點落在某個開半圓上時，取其中逆時針方向最前面的那一點 P，另外兩點都在「從 P 逆時針走不到 180°」的範圍內，而且 P 是唯一的。點集對原點對稱：除了 P 和它的對徑點，其餘 10 點兩兩成對 (Q, −Q)，每對恰有一點在這個範圍內，所以範圍內恰有 5 點。每個 P 對應 C(5, 2) = 10 個鈍角三角形，共 12 × 10 = 120 個。",
+          "銳角三角形有 220 − 60 − 120 = 40 個。"
+        ],
+        "zh-Hans": [
+          "先找这些点。平方数 0、1、4、9、16、25 之中，两个相加等于 25 的只有 0 + 25 与 9 + 16。所以整数点是 (±5, 0)、(0, ±5)、(±3, ±4)、(±4, ±3)，共 4 + 8 = 12 个。圆上任三点不共线，可作 C(12, 3) = 220 个三角形。",
+          "三个顶点都在圆上，这个圆就是三角形的外接圆。由圆周角定理：某个角是直角 ⇔ 它所对的边是直径；三角形是钝角三角形 ⇔ 三个顶点都落在某个不含端点的半圆（开半圆）上；其余是锐角三角形。",
+          "直角三角形：每个整数点 (x, y) 的对径点 (−x, −y) 也是整数点，12 点配成 6 条直径。选一条直径当斜边，第三点从其余 10 点任选，共 6 × 10 = 60 个。",
+          "钝角三角形：三点落在某个开半圆上时，取其中逆时针方向最前面的那一点 P，另外两点都在“从 P 逆时针走不到 180°”的范围内，而且 P 是唯一的。点集关于原点对称：除了 P 和它的对径点，其余 10 点两两成对 (Q, −Q)，每对恰有一点在这个范围内，所以范围内恰有 5 点。每个 P 对应 C(5, 2) = 10 个钝角三角形，共 12 × 10 = 120 个。",
+          "锐角三角形有 220 − 60 − 120 = 40 个。"
+        ],
+        "en": [
+          "Find the points first. Among the squares 0, 1, 4, 9, 16, 25, the only pairs adding to 25 are 0 + 25 and 9 + 16. So the integer points are (±5, 0), (0, ±5), (±3, ±4), (±4, ±3): 4 + 8 = 12 points. No three points of a circle are collinear, so there are C(12, 3) = 220 triangles.",
+          "All three vertices lie on the circle, so it is the circumcircle. By the inscribed angle theorem: an angle is right ⇔ its opposite side is a diameter; the triangle is obtuse ⇔ all three vertices lie on some semicircle without its endpoints (an open semicircle); the rest are acute.",
+          "Right triangles: the antipode (−x, −y) of each integer point (x, y) is also a integer point, so the 12 points form 6 diameters. Take a diameter as hypotenuse and any of the other 10 points as the third vertex: 6 × 10 = 60.",
+          "Obtuse triangles: when the three points lie on an open semicircle, let P be the one that comes first counterclockwise; the other two lie within \"less than 180° counterclockwise from P\", and P is unique. The point set is symmetric about the origin: apart from P and its antipode, the other 10 points form pairs (Q, −Q), and exactly one of each pair lies in that range, so the range holds exactly 5 points. Each P gives C(5, 2) = 10 obtuse triangles: 12 × 10 = 120.",
+          "Acute triangles: 220 − 60 − 120 = 40."
+        ],
+        "ja": [
+          "まずこれらの点を求めます。平方数 0、1、4、9、16、25 のうち 2 つの和が 25 になるのは 0 + 25 と 9 + 16 だけです。よって整数点は (±5, 0)、(0, ±5)、(±3, ±4)、(±4, ±3) の 4 + 8 = 12 個。円周上の 3 点は一直線上にないので、三角形は C(12, 3) = 220 個です。",
+          "3 頂点が円周上にあるので、この円は外接円です。円周角の定理より、ある角が直角 ⇔ その対辺が直径、三角形が鈍角三角形 ⇔ 3 頂点がある端点を含まない半円（開いた半円）の上にある、それ以外が鋭角三角形です。",
+          "直角三角形：各整数点 (x, y) の正反対の点 (−x, −y) も整数点なので、12 点は 6 本の直径に組になります。直径を斜辺に選び、残り 10 点から 3 つ目の頂点を選ぶので 6 × 10 = 60 個。",
+          "鈍角三角形：3 点が開いた半円上にあるとき、反時計回りで最も手前の点を P とすると、他の 2 点は「P から反時計回りに 180° 未満」の範囲にあり、P はただ 1 つに決まります。点の集合は原点に関して対称なので、P とその正反対の点以外の 10 点は (Q, −Q) の組になり、各組のちょうど 1 点がこの範囲に入るので、範囲内の点はちょうど 5 個。各 P につき C(5, 2) = 10 個、合計 12 × 10 = 120 個。",
+          "鋭角三角形は 220 − 60 − 120 = 40 個です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "mixed-grade11-foundation",
+        "notes": "Lattice points on x² + y² = 25 (sum of two squares) combined with inscribed-angle classification of right / obtuse / acute triangles; authored, count checked by computer."
+      }
+    },
+    {
+      "id": "mixed_grade11_foundation_002",
+      "reviewStatus": "ok",
+      "topic": "geometry",
+      "subtopic": "perpendicular_pairs_among_small_integer_space_vectors",
+      "tags": [
+        "c:vector",
+        "c:permutation_combination",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade11",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "空間中，三個分量都只取 −1、0、1，而且不是零向量的向量 (a, b, c) 一共有 26 個。從中選出兩個不同的向量（不計順序），使它們互相垂直（內積為 0）。一共有幾種選法？",
+        "zh-Hans": "空间中，三个分量都只取 −1、0、1，而且不是零向量的向量 (a, b, c) 一共有 26 个。从中选出两个不同的向量（不计顺序），使它们互相垂直（内积为 0）。一共有几种选法？",
+        "en": "In space there are 26 nonzero vectors (a, b, c) whose components are each −1, 0 or 1. How many ways are there to choose two different vectors from them (order not counted) that are perpendicular (dot product 0)?",
+        "ja": "空間で、3 つの成分がそれぞれ −1、0、1 のいずれかで、零ベクトルでないベクトル (a, b, c) は全部で 26 個あります。この中から異なる 2 つのベクトルを（順序を区別せずに）選び、互いに垂直（内積が 0）になるようにする選び方は何通りですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "96"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 96。",
+        "zh-Hans": "答案是 96。",
+        "en": "The answer is 96.",
+        "ja": "答えは 96 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "依非零分量的個數分三類：一類（如 (1, 0, 0)）有 3 × 2 = 6 個；二類（如 (1, −1, 0)）有 3 × 4 = 12 個；三類（如 (1, 1, −1)）有 8 個。6 + 12 + 8 = 26。",
+          "內積是三個分量乘積的和，每一項是 −1、0 或 1；只有在「兩個向量都不是 0」的位置才會出現 ±1。內積要是 0，這些 ±1 必須正負一樣多，所以兩向量「共同的非零位置」個數必須是偶數（0 或 2）。",
+          "一類配一類：共同非零位置要是 0 個，也就是在不同座標軸上：C(6, 2) = 15 對中扣掉同一軸上的 3 對，剩 12 對。一類配二類：二類的兩個非零位置必須正好是一類以外的兩個位置，每個一類向量配 4 個二類向量，共 6 × 4 = 24 對。一類配三類：共同位置恰 1 個，不可能。",
+          "二類配二類：兩個「兩位置」一定有共同位置；共同 2 個時要在同樣兩個位置上一正一負，例如 (0, 1, 1) 只配 (0, 1, −1) 與 (0, −1, 1)。每組位置 4 個向量，每個配 2 個，得 4 × 2 ÷ 2 = 4 對，三組位置共 12 對。",
+          "二類配三類：共同位置是二類的那 2 個位置，三類在這兩個位置上的符號有 2 種能一正一負抵消，第三個位置的符號任意 2 種，所以每個二類向量配 4 個，共 12 × 4 = 48 對。三類配三類：共同位置 3 個是奇數，不可能。",
+          "合計 12 + 24 + 12 + 48 = 96 種。"
+        ],
+        "zh-Hans": [
+          "依非零分量的个数分三类：一类（如 (1, 0, 0)）有 3 × 2 = 6 个；二类（如 (1, −1, 0)）有 3 × 4 = 12 个；三类（如 (1, 1, −1)）有 8 个。6 + 12 + 8 = 26。",
+          "内积是三个分量乘积的和，每一项是 −1、0 或 1；只有在“两个向量都不是 0”的位置才会出现 ±1。内积要是 0，这些 ±1 必须正负一样多，所以两向量“共同的非零位置”个数必须是偶数（0 或 2）。",
+          "一类配一类：共同非零位置要是 0 个，也就是在不同坐标轴上：C(6, 2) = 15 对中扣掉同一轴上的 3 对，剩 12 对。一类配二类：二类的两个非零位置必须正好是一类以外的两个位置，每个一类向量配 4 个二类向量，共 6 × 4 = 24 对。一类配三类：共同位置恰 1 个，不可能。",
+          "二类配二类：两个“两位置”一定有共同位置；共同 2 个时要在同样两个位置上一正一负，例如 (0, 1, 1) 只配 (0, 1, −1) 与 (0, −1, 1)。每组位置 4 个向量，每个配 2 个，得 4 × 2 ÷ 2 = 4 对，三组位置共 12 对。",
+          "二类配三类：共同位置是二类的那 2 个位置，三类在这两个位置上的符号有 2 种能一正一负抵消，第三个位置的符号任意 2 种，所以每个二类向量配 4 个，共 12 × 4 = 48 对。三类配三类：共同位置 3 个是奇数，不可能。",
+          "合计 12 + 24 + 12 + 48 = 96 种。"
+        ],
+        "en": [
+          "Sort by the number of nonzero components: type 1 (like (1, 0, 0)) has 3 × 2 = 6 vectors; type 2 (like (1, −1, 0)) has 3 × 4 = 12; type 3 (like (1, 1, −1)) has 8. 6 + 12 + 8 = 26.",
+          "The dot product is the sum of the three componentwise products, each −1, 0 or 1; a ±1 appears only in positions where both vectors are nonzero. For the sum to be 0 these ±1 terms must split evenly into + and −, so the number of shared nonzero positions must be even (0 or 2).",
+          "Type 1 with type 1: they must share 0 positions, i.e. lie on different axes: of the C(6, 2) = 15 pairs remove the 3 pairs on the same axis, leaving 12. Type 1 with type 2: the two nonzero positions of the type-2 vector must be exactly the two positions other than the type-1 vector's; each type-1 vector pairs with 4 type-2 vectors: 6 × 4 = 24. Type 1 with type 3: they share exactly 1 position, impossible.",
+          "Type 2 with type 2: two 2-position sets always overlap; sharing both positions, they need one + and one − product there, e.g. (0, 1, 1) pairs only with (0, 1, −1) and (0, −1, 1). Each position set has 4 vectors, each pairing with 2, giving 4 × 2 ÷ 2 = 4 pairs; three position sets give 12.",
+          "Type 2 with type 3: they share the type-2 vector's 2 positions; the type-3 signs there can cancel in 2 ways, and its third sign is free (2 ways), so each type-2 vector pairs with 4 type-3 vectors: 12 × 4 = 48. Type 3 with type 3: they share 3 positions, an odd number, impossible.",
+          "Total: 12 + 24 + 12 + 48 = 96."
+        ],
+        "ja": [
+          "0 でない成分の個数で 3 種類に分けます。1 型（例 (1, 0, 0)）は 3 × 2 = 6 個、2 型（例 (1, −1, 0)）は 3 × 4 = 12 個、3 型（例 (1, 1, −1)）は 8 個で、6 + 12 + 8 = 26。",
+          "内積は成分ごとの積の和で、各項は −1、0、1 のいずれかです。±1 が出るのは両方のベクトルが 0 でない位置だけです。和が 0 になるにはこれらの ±1 が正と負で同数必要なので、「共通の非零位置」の個数は偶数（0 か 2）でなければなりません。",
+          "1 型どうし：共通位置が 0 個、つまり別の座標軸上にある必要があります。C(6, 2) = 15 組から同じ軸上の 3 組を除いて 12 組。1 型と 2 型：2 型の 2 つの非零位置が 1 型以外のちょうど 2 つの位置である必要があり、1 型 1 つにつき 2 型 4 つで 6 × 4 = 24 組。1 型と 3 型：共通位置がちょうど 1 個なので不可能。",
+          "2 型どうし：2 位置の組は必ず重なります。2 位置とも共通のときは、その位置で積が 1 つ正・1 つ負である必要があり、例えば (0, 1, 1) の相手は (0, 1, −1) と (0, −1, 1) だけです。各位置の組に 4 つのベクトルがあり、それぞれ相手が 2 つなので 4 × 2 ÷ 2 = 4 組、3 つの位置の組で 12 組。",
+          "2 型と 3 型：共通位置は 2 型の 2 つの位置で、そこで打ち消し合う 3 型の符号は 2 通り、3 つ目の位置の符号は自由に 2 通りなので、2 型 1 つにつき 3 型 4 つで 12 × 4 = 48 組。3 型どうし：共通位置 3 個は奇数なので不可能。",
+          "合計 12 + 24 + 12 + 48 = 96 通りです。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "mixed-grade11-foundation",
+        "notes": "Counting perpendicular pairs among the 26 nonzero vectors with entries in {−1, 0, 1}; parity of shared nonzero positions organizes the casework. Authored; total checked by computer."
+      }
+    },
+    {
+      "id": "mixed_grade11_foundation_003",
+      "reviewStatus": "ok",
+      "topic": "algebra",
+      "subtopic": "one_false_statement_about_quadratic_roots",
+      "tags": [
+        "c:quadratic",
+        "c:logic_deduction",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade11",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "方程式 x² + bx + c = 0（b、c 是實數）有兩個實根。甲、乙、丙、丁四人各說了一句關於這兩個根的話。甲：「兩根的和是 7。」乙：「兩根的積是 12。」丙：「其中一根是 2。」丁：「兩根的平方和是 29。」已知四句話中恰好有一句是錯的。求 c。",
+        "zh-Hans": "方程 x² + bx + c = 0（b、c 是实数）有两个实根。甲、乙、丙、丁四人各说了一句关于这两个根的话。甲：“两根的和是 7。”乙：“两根的积是 12。”丙：“其中一根是 2。”丁：“两根的平方和是 29。”已知四句话中恰好有一句是错的。求 c。",
+        "en": "The equation x² + bx + c = 0 (b, c real) has two real roots. Four people each make one claim about the roots. Ann: \"The sum of the roots is 7.\" Ben: \"The product of the roots is 12.\" Cal: \"One of the roots is 2.\" Dee: \"The sum of the squares of the roots is 29.\" Exactly one of the four claims is false. Find c.",
+        "ja": "方程式 x² + bx + c = 0（b、c は実数）は 2 つの実数解をもちます。甲・乙・丙・丁の 4 人がこの 2 つの解について 1 つずつ発言しました。甲「2 つの解の和は 7」、乙「2 つの解の積は 12」、丙「一方の解は 2」、丁「2 つの解の 2 乗の和は 29」。4 つの発言のうちちょうど 1 つが誤りです。c を求めなさい。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "10"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 10。",
+        "zh-Hans": "答案是 10。",
+        "en": "The answer is 10.",
+        "ja": "答えは 10 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "依「錯的是誰」分四種情形。每種情形用其餘三句求出兩根，再檢查是否真的恰好只有一句錯。",
+          "甲錯：乙、丙對，一根是 2、積是 12，另一根是 6。平方和 4 + 36 = 40 ≠ 29，丁也錯，變成兩句錯，不合。",
+          "乙錯：甲、丙對，一根是 2、和是 7，兩根是 2 和 5。平方和 4 + 25 = 29，丁對；積 10 ≠ 12，乙確實錯。恰好一句錯，符合。",
+          "丙錯：甲、乙對，兩根的和 7、積 12，是 3 和 4。平方和 9 + 16 = 25 ≠ 29，丁也錯，不合。",
+          "丁錯：甲、乙對，兩根是 3 和 4，其中沒有 2，丙也錯，不合。",
+          "唯一符合的是兩根 2 和 5。由根與係數的關係，c 等於兩根之積，c = 2 × 5 = 10。（直覺上先相信「和 7、積 12」會得到 3 和 4，卻會讓兩句同時錯。）"
+        ],
+        "zh-Hans": [
+          "依“错的是谁”分四种情形。每种情形用其余三句求出两根，再检查是否真的恰好只有一句错。",
+          "甲错：乙、丙对，一根是 2、积是 12，另一根是 6。平方和 4 + 36 = 40 ≠ 29，丁也错，变成两句错，不合。",
+          "乙错：甲、丙对，一根是 2、和是 7，两根是 2 和 5。平方和 4 + 25 = 29，丁对；积 10 ≠ 12，乙确实错。恰好一句错，符合。",
+          "丙错：甲、乙对，两根的和 7、积 12，是 3 和 4。平方和 9 + 16 = 25 ≠ 29，丁也错，不合。",
+          "丁错：甲、乙对，两根是 3 和 4，其中没有 2，丙也错，不合。",
+          "唯一符合的是两根 2 和 5。由根与系数的关系，c 等于两根之积，c = 2 × 5 = 10。（直觉上先相信“和 7、积 12”会得到 3 和 4，却会让两句同时错。）"
+        ],
+        "en": [
+          "Split into four cases by who is wrong. In each case use the other three claims to find the roots, then check that exactly one claim really is false.",
+          "Ann wrong: Ben and Cal are right, so one root is 2 and the product is 12, making the other root 6. Sum of squares 4 + 36 = 40 ≠ 29, so Dee is wrong too: two false claims, rejected.",
+          "Ben wrong: Ann and Cal are right, so one root is 2 and the sum is 7: roots 2 and 5. Sum of squares 4 + 25 = 29, so Dee is right; the product 10 ≠ 12, so Ben is indeed wrong. Exactly one false claim: this works.",
+          "Cal wrong: Ann and Ben are right: sum 7, product 12, roots 3 and 4. Sum of squares 9 + 16 = 25 ≠ 29, so Dee is wrong too: rejected.",
+          "Dee wrong: Ann and Ben are right, roots 3 and 4, and neither is 2, so Cal is wrong too: rejected.",
+          "The only consistent case has roots 2 and 5. By the relation between roots and coefficients, c is the product of the roots: c = 2 × 5 = 10. (Trusting \"sum 7, product 12\" first gives 3 and 4, which makes two claims false.)"
+        ],
+        "ja": [
+          "「誰が誤りか」で 4 つの場合に分けます。各場合で残り 3 つの発言から解を求め、誤りが本当にちょうど 1 つかを確かめます。",
+          "甲が誤り：乙・丙が正しいので、一方の解が 2 で積が 12、もう一方は 6。2 乗の和は 4 + 36 = 40 ≠ 29 で丁も誤りとなり、誤りが 2 つなので不適。",
+          "乙が誤り：甲・丙が正しいので、一方が 2 で和が 7、解は 2 と 5。2 乗の和は 4 + 25 = 29 で丁は正しく、積は 10 ≠ 12 で乙はたしかに誤り。誤りがちょうど 1 つで適する。",
+          "丙が誤り：甲・乙が正しいので和 7、積 12 で解は 3 と 4。2 乗の和は 9 + 16 = 25 ≠ 29 で丁も誤り、不適。",
+          "丁が誤り：甲・乙が正しいので解は 3 と 4 で、2 を含まないので丙も誤り、不適。",
+          "適するのは解が 2 と 5 の場合だけです。解と係数の関係より c は 2 解の積なので c = 2 × 5 = 10。（直感で「和 7、積 12」を信じると 3 と 4 になり、誤りが 2 つになってしまいます。）"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "mixed-grade11-foundation",
+        "notes": "Exactly-one-false casework where each case is solved with Vieta relations and the sum of squares; authored."
+      }
+    },
+    {
+      "id": "mixed_grade11_foundation_004",
+      "reviewStatus": "ok",
+      "topic": "geometry",
+      "subtopic": "distinct_vectors_between_hexagon_vertices_and_center",
+      "tags": [
+        "c:vector",
+        "c:polygon",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade11",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "正六邊形 ABCDEF 的中心是 O。在 A、B、C、D、E、F、O 這 7 個點中任選兩個不同的點 P、Q，作向量 PQ（從 P 指向 Q）。這樣一共可以作出幾個不同的向量？（兩個向量大小相同、方向也相同，就算同一個。）",
+        "zh-Hans": "正六边形 ABCDEF 的中心是 O。在 A、B、C、D、E、F、O 这 7 个点中任选两个不同的点 P、Q，作向量 PQ（从 P 指向 Q）。这样一共可以作出几个不同的向量？（两个向量大小相同、方向也相同，就算同一个。）",
+        "en": "O is the centre of the regular hexagon ABCDEF. Choose two different points P, Q among the 7 points A, B, C, D, E, F, O and form the vector PQ (from P to Q). How many different vectors can be formed this way? (Two vectors with the same length and the same direction count as one.)",
+        "ja": "正六角形 ABCDEF の中心を O とします。A、B、C、D、E、F、O の 7 点から異なる 2 点 P、Q を選び、ベクトル PQ（P から Q へ向かう）を作ります。異なるベクトルは全部で何個作れますか。（大きさも向きも同じ 2 つのベクトルは同じものとみなします。）"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "18"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 18。",
+        "zh-Hans": "答案是 18。",
+        "en": "The answer is 18.",
+        "ja": "答えは 18 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "設邊長是 1。正六邊形可以切成 6 個以 O 為頂點、邊長 1 的正三角形，所以 O 到每個頂點的距離都是 1。7 個點中兩點的距離只有 1、√3、2 三種，依長度分類。",
+          "長度 1：包括 6 條邊與 O 到 6 個頂點的線段。OA、OB、⋯、OF 是 6 個方向（每隔 60°）的長度 1 向量。每條邊都和其中一個平行，例如 OABC 是菱形，所以 CB = OA、AB = OC。因此長度 1 的向量（含邊的兩個方向與 O 和頂點之間的兩個方向）都等於這 6 個之一，共 6 個。",
+          "長度 √3：6 條短對角線，每條兩個方向，共 12 個有序點對。ACDF 是長方形，所以 AC = FD；同理每個短對角線向量都恰好和另一條短對角線的向量相等，12 個只有 6 個不同（AC、CE、EA 與它們的反向）。",
+          "長度 2：長對角線 AD、BE、CF，各兩個方向，共 6 個，方向兩兩不同（相差 60° 的倍數），6 個不同。",
+          "共 6 + 6 + 6 = 18 個。加入中心 O 多了 12 個有序點對，卻沒有產生任何新的向量。"
+        ],
+        "zh-Hans": [
+          "设边长是 1。正六边形可以切成 6 个以 O 为顶点、边长 1 的正三角形，所以 O 到每个顶点的距离都是 1。7 个点中两点的距离只有 1、√3、2 三种，依长度分类。",
+          "长度 1：包括 6 条边与 O 到 6 个顶点的线段。OA、OB、⋯、OF 是 6 个方向（每隔 60°）的长度 1 向量。每条边都和其中一个平行，例如 OABC 是菱形，所以 CB = OA、AB = OC。因此长度 1 的向量（含边的两个方向与 O 和顶点之间的两个方向）都等于这 6 个之一，共 6 个。",
+          "长度 √3：6 条短对角线，每条两个方向，共 12 个有序点对。ACDF 是长方形，所以 AC = FD；同理每个短对角线向量都恰好和另一条短对角线的向量相等，12 个只有 6 个不同（AC、CE、EA 与它们的反向）。",
+          "长度 2：长对角线 AD、BE、CF，各两个方向，共 6 个，方向两两不同（相差 60° 的倍数），6 个不同。",
+          "共 6 + 6 + 6 = 18 个。加入中心 O 多了 12 个有序点对，却没有产生任何新的向量。"
+        ],
+        "en": [
+          "Let the side be 1. The hexagon splits into 6 equilateral triangles of side 1 with common vertex O, so O is at distance 1 from every vertex. Distances between two of the 7 points are only 1, √3 or 2, so sort by length.",
+          "Length 1: the 6 sides and the segments from O to the 6 vertices. OA, OB, …, OF are length-1 vectors in 6 directions, 60° apart. Every side is parallel to one of them; e.g. OABC is a rhombus, so CB = OA and AB = OC. Hence every length-1 vector (both directions along a side, and both directions between O and a vertex) equals one of these 6: 6 vectors.",
+          "Length √3: the 6 short diagonals, each in two directions: 12 ordered pairs. ACDF is a rectangle, so AC = FD; likewise each short-diagonal vector equals exactly one vector along another short diagonal, so the 12 give only 6 different vectors (AC, CE, EA and their reverses).",
+          "Length 2: the long diagonals AD, BE, CF in two directions each: 6 vectors, all in different directions (differing by multiples of 60°): 6 different.",
+          "Total: 6 + 6 + 6 = 18. Adding the centre O gives 12 more ordered pairs but no new vector."
+        ],
+        "ja": [
+          "1 辺を 1 とします。正六角形は O を頂点とする 1 辺 1 の正三角形 6 個に分けられるので、O から各頂点までの距離は 1 です。7 点のうち 2 点間の距離は 1、√3、2 の 3 種類だけなので、長さで分類します。",
+          "長さ 1：6 本の辺と、O から 6 頂点への線分です。OA、OB、⋯、OF は 60° ずつ向きの違う長さ 1 のベクトルです。各辺はそのどれかと平行で、例えば OABC はひし形なので CB = OA、AB = OC。よって長さ 1 のベクトル（辺の両向き、O と頂点の間の両向き）はすべてこの 6 つのどれかに等しく、6 個です。",
+          "長さ √3：短い対角線 6 本で、それぞれ 2 方向、順序つきの点の組は 12 個です。ACDF は長方形なので AC = FD。同様に、短い対角線のベクトルはどれもちょうど別の短い対角線のベクトルと等しいので、12 個のうち異なるのは 6 個（AC、CE、EA とその逆向き）です。",
+          "長さ 2：長い対角線 AD、BE、CF の両向きで 6 個、向きはすべて異なる（60° の倍数ずつずれる）ので 6 個。",
+          "合計 6 + 6 + 6 = 18 個。中心 O を加えると順序つきの点の組は 12 個増えますが、新しいベクトルは 1 つも生まれません。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "mixed-grade11-foundation",
+        "notes": "Counting distinct free vectors between the vertices and centre of a regular hexagon; equal vectors come from rhombi and rectangles, and the centre adds none. Authored; count checked by computer."
+      }
+    },
+    {
+      "id": "mixed_grade11_foundation_005",
+      "reviewStatus": "ok",
+      "topic": "combinatorics",
+      "subtopic": "lines_through_three_points_of_3x3x3_grid",
+      "tags": [
+        "c:coordinate",
+        "c:solid",
+        "c:permutation_combination",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade11",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "空間中，x、y、z 都只取 0、1、2 的點一共有 27 個。有些直線會通過其中 3 個點，例如通過 (0, 0, 0)、(1, 1, 1)、(2, 2, 2) 的直線。通過其中 3 個點的直線一共有幾條？",
+        "zh-Hans": "空间中，x、y、z 都只取 0、1、2 的点一共有 27 个。有些直线会通过其中 3 个点，例如通过 (0, 0, 0)、(1, 1, 1)、(2, 2, 2) 的直线。通过其中 3 个点的直线一共有几条？",
+        "en": "In space there are 27 points whose coordinates x, y, z are each 0, 1 or 2. Some lines pass through 3 of these points, for example the line through (0, 0, 0), (1, 1, 1), (2, 2, 2). How many lines pass through 3 of the points?",
+        "ja": "空間で、x、y、z がそれぞれ 0、1、2 のいずれかである点は 27 個あります。このうち 3 点を通る直線があります。例えば (0, 0, 0)、(1, 1, 1)、(2, 2, 2) を通る直線です。このような 3 点を通る直線は全部で何本ありますか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "49"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 49。",
+        "zh-Hans": "答案是 49。",
+        "en": "The answer is 49.",
+        "ja": "答えは 49 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "設直線上三點依序是 P、Q、R，直線可寫成 P + t·d。看每一個座標：若 d 在這個方向的分量是 0，三點的這個座標都相同（固定）；若不是 0，三點的這個座標兩兩不同，而它們都在 {0, 1, 2} 裡，所以恰好是 0、1、2（中間那點是 1）。",
+          "所以這樣的直線由三件事決定：哪些座標「跑 0 到 2」（至少一個，否則三點重合）、其餘座標固定成多少、以及跑動的座標彼此同向還是反向。依跑動座標的個數分類，並規定第一個跑動座標由 0 跑到 2，避免同一條線算兩次。",
+          "1 個座標跑動：選哪一個（3 種），另外兩個座標各固定成 0、1、2 之一（3 × 3 種），共 3 × 9 = 27 條。",
+          "2 個座標跑動：選哪兩個（3 種），第三個座標固定（3 種），第二個跑動座標和第一個同向或反向（2 種），共 3 × 3 × 2 = 18 條。",
+          "3 個座標都跑動：y、z 各自和 x 同向或反向，2 × 2 = 4 條（四條體對角線）。",
+          "共 27 + 18 + 4 = 49 條。"
+        ],
+        "zh-Hans": [
+          "设直线上三点依序是 P、Q、R，直线可写成 P + t·d。看每一个坐标：若 d 在这个方向的分量是 0，三点的这个坐标都相同（固定）；若不是 0，三点的这个坐标两两不同，而它们都在 {0, 1, 2} 里，所以恰好是 0、1、2（中间那点是 1）。",
+          "所以这样的直线由三件事决定：哪些坐标“跑 0 到 2”（至少一个，否则三点重合）、其余坐标固定成多少、以及跑动的坐标彼此同向还是反向。依跑动坐标的个数分类，并规定第一个跑动坐标由 0 跑到 2，避免同一条线算两次。",
+          "1 个坐标跑动：选哪一个（3 种），另外两个坐标各固定成 0、1、2 之一（3 × 3 种），共 3 × 9 = 27 条。",
+          "2 个坐标跑动：选哪两个（3 种），第三个坐标固定（3 种），第二个跑动坐标和第一个同向或反向（2 种），共 3 × 3 × 2 = 18 条。",
+          "3 个坐标都跑动：y、z 各自和 x 同向或反向，2 × 2 = 4 条（四条体对角线）。",
+          "共 27 + 18 + 4 = 49 条。"
+        ],
+        "en": [
+          "Let the three points on the line be P, Q, R in order, and write the line as P + t·d. Look at each coordinate: if d has component 0 in that direction, the three points share that coordinate (it is fixed); otherwise the three values are all different, and since they lie in {0, 1, 2} they are exactly 0, 1, 2 (the middle point has 1).",
+          "So such a line is determined by: which coordinates \"run from 0 to 2\" (at least one, or the points coincide), the fixed values of the others, and whether the running coordinates run the same way or opposite ways. Classify by the number of running coordinates, and let the first running coordinate go from 0 to 2 so no line is counted twice.",
+          "1 running coordinate: choose it (3 ways); each of the other two is fixed at 0, 1 or 2 (3 × 3 ways): 3 × 9 = 27 lines.",
+          "2 running coordinates: choose them (3 ways), fix the third (3 ways), and the second runs with or against the first (2 ways): 3 × 3 × 2 = 18 lines.",
+          "3 running coordinates: y and z each run with or against x: 2 × 2 = 4 lines (the four space diagonals).",
+          "Total: 27 + 18 + 4 = 49 lines."
+        ],
+        "ja": [
+          "直線上の 3 点を順に P、Q、R とし、直線を P + t·d と書きます。各座標を見ると、d のその方向の成分が 0 なら 3 点のその座標はすべて同じ（固定）、0 でなければ 3 つの値はすべて異なり、{0, 1, 2} の中にあるのでちょうど 0、1、2（真ん中の点が 1）です。",
+          "よってこのような直線は、どの座標が「0 から 2 へ動く」か（少なくとも 1 つ。そうでないと 3 点が一致）、残りの座標の固定値、動く座標どうしが同じ向きか逆向きか、で決まります。動く座標の個数で分類し、同じ直線を二重に数えないよう、最初の動く座標は 0 から 2 へ動くものとします。",
+          "動く座標が 1 つ：どれか（3 通り）、他の 2 座標はそれぞれ 0、1、2 のどれかに固定（3 × 3 通り）で 3 × 9 = 27 本。",
+          "動く座標が 2 つ：どの 2 つか（3 通り）、3 つ目の固定値（3 通り）、2 つ目が 1 つ目と同じ向きか逆向きか（2 通り）で 3 × 3 × 2 = 18 本。",
+          "3 つとも動く：y、z がそれぞれ x と同じ向きか逆向きかで 2 × 2 = 4 本（4 本の空間対角線）。",
+          "合計 27 + 18 + 4 = 49 本です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "mixed-grade11-foundation",
+        "notes": "Counting lines through three points of the 3 × 3 × 3 grid (3-D tic-tac-toe lines) by classifying which coordinates vary; authored, count checked by computer."
+      }
+    },
+    {
+      "id": "mixed_grade11_foundation_006",
+      "reviewStatus": "ok",
+      "topic": "algebra",
+      "subtopic": "determinant_filling_game_minimax",
+      "tags": [
+        "c:matrix",
+        "c:game_theory",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade11",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "甲、乙兩人輪流在一個 2 × 2 方陣的空格中填數，甲先。可以用的數是 1、2、3、4，每個數恰好用一次；每一步由輪到的人自己選一個空格和一個還沒用過的數。四格填滿後，左上、右上、左下、右下的數分別是 a、b、c、d，計算行列式 ad − bc。甲希望行列式越大越好，乙希望越小越好。兩人都採取最佳策略時，行列式的值是多少？",
+        "zh-Hans": "甲、乙两人轮流在一个 2 × 2 方阵的空格中填数，甲先。可以用的数是 1、2、3、4，每个数恰好用一次；每一步由轮到的人自己选一个空格和一个还没用过的数。四格填满后，左上、右上、左下、右下的数分别是 a、b、c、d，计算行列式 ad − bc。甲希望行列式越大越好，乙希望越小越好。两人都采取最佳策略时，行列式的值是多少？",
+        "en": "Players A and B take turns filling the empty cells of a 2 × 2 matrix, A first. The numbers 1, 2, 3, 4 are each used exactly once; on each turn the player chooses an empty cell and an unused number. When all four cells are filled, the top-left, top-right, bottom-left and bottom-right entries are a, b, c, d, and the determinant ad − bc is computed. A wants it as large as possible, B as small as possible. With best play from both, what is the determinant?",
+        "ja": "甲と乙が交互に 2 × 2 行列の空いているマスに数を書き込みます。甲が先手です。使える数は 1、2、3、4 で、それぞれちょうど 1 回使います。各手番で、空いているマスとまだ使っていない数を自分で選びます。4 マスが埋まったら、左上・右上・左下・右下の数を a、b、c、d として行列式 ad − bc を計算します。甲はできるだけ大きく、乙はできるだけ小さくしたいと考えます。両者が最善を尽くすとき、行列式の値はいくつですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "2"
+      },
+      "inputConstraints": {
+        "allowNegative": true,
+        "maxDigits": 1
+      },
+      "answer": {
+        "zh-Hant": "答案是 2。",
+        "zh-Hans": "答案是 2。",
+        "en": "The answer is 2.",
+        "ja": "答えは 2 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "1、2、3、4 被分成「對角線 a、d」與「另一對 b、c」兩組，行列式 =（a、d 的積）−（b、c 的積）。分法只有三種：{1, 2} 與 {3, 4}（積 2 與 12）、{1, 3} 與 {2, 4}（3 與 8）、{1, 4} 與 {2, 3}（4 與 6）。所以行列式只可能是 ±10、±5、±2。",
+          "第 4 步只剩一個空格和一個數，沒有選擇。真正做選擇的只有：甲的第 1 步、乙的第 2 步、甲的第 3 步。",
+          "甲能保證至少 2：第 1 步把 1 填在 b（或 c）。之後和 1 同在 b、c 的是某個數 x，b、c 的積就是 x，對角線是另外兩數：x = 2 時行列式 12 − 2 = 10，x = 3 時 8 − 3 = 5，x = 4 時 6 − 4 = 2。不論怎麼填都至少 2。",
+          "乙能讓結果不超過 2：若甲第 1 步把 1 放在 b 或 c，乙把 4 放在另一格，行列式 = 2 × 3 − 1 × 4 = 2。若甲把某個數 k 放在 a 或 d，乙把 1 放進另一個對角線格（k = 1 時放 2），對角線積是 2、2、3、4（k = 1、2、3、4），行列式分別是 −10、−10、−5、−2。若甲把 2、3、4 中的 k 放在 b 或 c，乙把剩下最大的數放進另一格：k = 2 配 4 得 3 − 8 = −5，k = 3 配 4 得 2 − 12 = −10，k = 4 配 3 得 −10。",
+          "所以甲最多保證 2，乙也能壓到 2，行列式的值是 2。甲的第一步要把最小的 1 放在非對角線，和「先把大數放對角線」的直覺相反。"
+        ],
+        "zh-Hans": [
+          "1、2、3、4 被分成“对角线 a、d”与“另一对 b、c”两组，行列式 =（a、d 的积）−（b、c 的积）。分法只有三种：{1, 2} 与 {3, 4}（积 2 与 12）、{1, 3} 与 {2, 4}（3 与 8）、{1, 4} 与 {2, 3}（4 与 6）。所以行列式只可能是 ±10、±5、±2。",
+          "第 4 步只剩一个空格和一个数，没有选择。真正做选择的只有：甲的第 1 步、乙的第 2 步、甲的第 3 步。",
+          "甲能保证至少 2：第 1 步把 1 填在 b（或 c）。之后和 1 同在 b、c 的是某个数 x，b、c 的积就是 x，对角线是另外两数：x = 2 时行列式 12 − 2 = 10，x = 3 时 8 − 3 = 5，x = 4 时 6 − 4 = 2。不论怎么填都至少 2。",
+          "乙能让结果不超过 2：若甲第 1 步把 1 放在 b 或 c，乙把 4 放在另一格，行列式 = 2 × 3 − 1 × 4 = 2。若甲把某个数 k 放在 a 或 d，乙把 1 放进另一个对角线格（k = 1 时放 2），对角线积是 2、2、3、4（k = 1、2、3、4），行列式分别是 −10、−10、−5、−2。若甲把 2、3、4 中的 k 放在 b 或 c，乙把剩下最大的数放进另一格：k = 2 配 4 得 3 − 8 = −5，k = 3 配 4 得 2 − 12 = −10，k = 4 配 3 得 −10。",
+          "所以甲最多保证 2，乙也能压到 2，行列式的值是 2。甲的第一步要把最小的 1 放在非对角线，和“先把大数放对角线”的直觉相反。"
+        ],
+        "en": [
+          "The numbers split into the diagonal pair a, d and the other pair b, c, and the determinant is (product of a, d) − (product of b, c). There are only three splits: {1, 2} and {3, 4} (products 2 and 12), {1, 3} and {2, 4} (3 and 8), {1, 4} and {2, 3} (4 and 6). So the determinant can only be ±10, ±5 or ±2.",
+          "On move 4 only one cell and one number remain, so there is no choice. The real choices are A's move 1, B's move 2 and A's move 3.",
+          "A can guarantee at least 2: on move 1 put 1 in b (or c). Whatever number x later joins 1 in b, c, the product of b, c is x and the diagonal holds the other two: x = 2 gives 12 − 2 = 10, x = 3 gives 8 − 3 = 5, x = 4 gives 6 − 4 = 2. It is at least 2 either way.",
+          "B can keep it at most 2: if A puts 1 in b or c, B puts 4 in the other of b, c, giving 2 × 3 − 1 × 4 = 2. If A puts some k in a or d, B puts 1 in the other diagonal cell (2 if k = 1); the diagonal product is 2, 2, 3, 4 for k = 1, 2, 3, 4, and the determinant is −10, −10, −5, −2. If A puts k = 2, 3 or 4 in b or c, B puts the largest remaining number in the other: k = 2 with 4 gives 3 − 8 = −5, k = 3 with 4 gives 2 − 12 = −10, k = 4 with 3 gives −10.",
+          "So A can guarantee 2 and B can hold it to 2: the determinant is 2. A's first move puts the smallest number 1 off the diagonal, against the instinct to put big numbers on the diagonal first."
+        ],
+        "ja": [
+          "1、2、3、4 は「対角線 a、d」と「残りの b、c」の 2 組に分かれ、行列式 =（a、d の積）−（b、c の積）です。分け方は 3 通りだけ：{1, 2} と {3, 4}（積 2 と 12）、{1, 3} と {2, 4}（3 と 8）、{1, 4} と {2, 3}（4 と 6）。よって行列式は ±10、±5、±2 のどれかです。",
+          "4 手目は空きマスも残りの数も 1 つずつで選択肢がありません。実際に選ぶのは甲の 1 手目、乙の 2 手目、甲の 3 手目だけです。",
+          "甲は 2 以上を保証できます：1 手目で 1 を b（または c）に書きます。その後 b、c で 1 と組になる数を x とすると b、c の積は x、対角線は残りの 2 数なので、x = 2 なら 12 − 2 = 10、x = 3 なら 8 − 3 = 5、x = 4 なら 6 − 4 = 2。どうなっても 2 以上です。",
+          "乙は 2 以下に抑えられます：甲が 1 を b か c に書いたら、乙はもう一方に 4 を書き、2 × 3 − 1 × 4 = 2。甲が k を a か d に書いたら、乙はもう一方の対角線のマスに 1（k = 1 なら 2）を書き、対角線の積は k = 1、2、3、4 に対して 2、2、3、4、行列式は −10、−10、−5、−2。甲が 2、3、4 のどれか k を b か c に書いたら、乙は残りで最大の数をもう一方に書き、k = 2 と 4 で 3 − 8 = −5、k = 3 と 4 で 2 − 12 = −10、k = 4 と 3 で −10。",
+          "よって甲は 2 を保証でき、乙も 2 に抑えられるので、行列式の値は 2 です。甲の 1 手目は最小の 1 を対角線の外に置くことで、「大きい数を先に対角線へ」という直感とは逆です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "mixed-grade11-foundation",
+        "notes": "Two-player game filling a 2 × 2 matrix with 1 to 4; the determinant takes only six values, and minimax casework gives 2 (first move: 1 off the diagonal). Authored; value checked by full game-tree search."
+      }
+    },
+    {
+      "id": "mixed_grade11_foundation_007",
+      "reviewStatus": "ok",
+      "topic": "geometry",
+      "subtopic": "obtuse_integer_triangles_fixed_perimeter",
+      "tags": [
+        "c:triangle",
+        "c:trigonometry",
+        "c:inequality",
+        "m:estimate_bound",
+        "m:enumeration"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade11",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "三邊長都是正整數、周長是 24 的三角形中（三邊長的組合相同算同一個），鈍角三角形一共有幾個？",
+        "zh-Hans": "三边长都是正整数、周长是 24 的三角形中（三边长的组合相同算同一个），钝角三角形一共有几个？",
+        "en": "Among triangles with positive integer side lengths and perimeter 24 (triangles with the same set of side lengths count as one), how many are obtuse?",
+        "ja": "3 辺の長さがすべて正の整数で周の長さが 24 の三角形（3 辺の長さの組が同じものは 1 つと数える）のうち、鈍角三角形は何個ありますか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "5"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 1
+      },
+      "answer": {
+        "zh-Hant": "答案是 5。",
+        "zh-Hans": "答案是 5。",
+        "en": "The answer is 5.",
+        "ja": "答えは 5 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "設三邊 a ≤ b ≤ c，a + b + c = 24。三角形不等式 a + b > c，即 24 − c > c，c < 12，所以 c ≤ 11；c 是最大邊，c ≥ 24 ÷ 3 = 8。",
+          "最大角是邊 c 所對的角。由餘弦定理 cos C = (a² + b² − c²)/(2ab)，三角形是鈍角三角形 ⇔ c² > a² + b²。",
+          "先縮小 c 的範圍：(a − b)² ≥ 0 推得 a² + b² ≥ (a + b)²/2 = (24 − c)²/2。鈍角需要 c² > (24 − c)²/2。c = 8：64 > 128 不成立；c = 9：81 > 112.5 不成立；c = 10：100 > 98 成立；c = 11：121 > 84.5 成立。所以只要檢查 c = 10、11。",
+          "c = 11：a + b = 13，a ≤ b ≤ 11，有 (2, 11)、(3, 10)、(4, 9)、(5, 8)、(6, 7)。a² + b² 依序是 125、109、97、89、85，小於 121 的有後 4 組。",
+          "c = 10：a + b = 14，a ≤ b ≤ 10，有 (4, 10)、(5, 9)、(6, 8)、(7, 7)。a² + b² 依序是 116、106、100、98，小於 100 的只有 (7, 7)（(6, 8, 10) 是直角三角形）。",
+          "鈍角三角形共 4 + 1 = 5 個。"
+        ],
+        "zh-Hans": [
+          "设三边 a ≤ b ≤ c，a + b + c = 24。三角形不等式 a + b > c，即 24 − c > c，c < 12，所以 c ≤ 11；c 是最大边，c ≥ 24 ÷ 3 = 8。",
+          "最大角是边 c 所对的角。由余弦定理 cos C = (a² + b² − c²)/(2ab)，三角形是钝角三角形 ⇔ c² > a² + b²。",
+          "先缩小 c 的范围：(a − b)² ≥ 0 推得 a² + b² ≥ (a + b)²/2 = (24 − c)²/2。钝角需要 c² > (24 − c)²/2。c = 8：64 > 128 不成立；c = 9：81 > 112.5 不成立；c = 10：100 > 98 成立；c = 11：121 > 84.5 成立。所以只要检查 c = 10、11。",
+          "c = 11：a + b = 13，a ≤ b ≤ 11，有 (2, 11)、(3, 10)、(4, 9)、(5, 8)、(6, 7)。a² + b² 依序是 125、109、97、89、85，小于 121 的有后 4 组。",
+          "c = 10：a + b = 14，a ≤ b ≤ 10，有 (4, 10)、(5, 9)、(6, 8)、(7, 7)。a² + b² 依序是 116、106、100、98，小于 100 的只有 (7, 7)（(6, 8, 10) 是直角三角形）。",
+          "钝角三角形共 4 + 1 = 5 个。"
+        ],
+        "en": [
+          "Let the sides be a ≤ b ≤ c with a + b + c = 24. The triangle inequality a + b > c gives 24 − c > c, so c < 12 and c ≤ 11; as the largest side, c ≥ 24 ÷ 3 = 8.",
+          "The largest angle is opposite c. By the law of cosines cos C = (a² + b² − c²)/(2ab), so the triangle is obtuse ⇔ c² > a² + b².",
+          "Narrow down c: (a − b)² ≥ 0 gives a² + b² ≥ (a + b)²/2 = (24 − c)²/2, so an obtuse triangle needs c² > (24 − c)²/2. c = 8: 64 > 128 fails; c = 9: 81 > 112.5 fails; c = 10: 100 > 98 holds; c = 11: 121 > 84.5 holds. Only c = 10 and 11 need checking.",
+          "c = 11: a + b = 13 with a ≤ b ≤ 11: (2, 11), (3, 10), (4, 9), (5, 8), (6, 7). Their a² + b² are 125, 109, 97, 89, 85; the last 4 are below 121.",
+          "c = 10: a + b = 14 with a ≤ b ≤ 10: (4, 10), (5, 9), (6, 8), (7, 7). Their a² + b² are 116, 106, 100, 98; only (7, 7) is below 100 ((6, 8, 10) is a right triangle).",
+          "Obtuse triangles: 4 + 1 = 5."
+        ],
+        "ja": [
+          "3 辺を a ≤ b ≤ c、a + b + c = 24 とします。三角不等式 a + b > c より 24 − c > c、c < 12 なので c ≤ 11。c は最大辺なので c ≥ 24 ÷ 3 = 8。",
+          "最大の角は辺 c の対角です。余弦定理 cos C = (a² + b² − c²)/(2ab) より、鈍角三角形 ⇔ c² > a² + b²。",
+          "まず c の範囲を絞ります。(a − b)² ≥ 0 より a² + b² ≥ (a + b)²/2 = (24 − c)²/2 なので、鈍角には c² > (24 − c)²/2 が必要です。c = 8：64 > 128 は不成立、c = 9：81 > 112.5 は不成立、c = 10：100 > 98 は成立、c = 11：121 > 84.5 は成立。よって c = 10、11 だけ調べればよい。",
+          "c = 11：a + b = 13、a ≤ b ≤ 11 で (2, 11)、(3, 10)、(4, 9)、(5, 8)、(6, 7)。a² + b² は順に 125、109、97、89、85 で、121 未満は後ろの 4 組。",
+          "c = 10：a + b = 14、a ≤ b ≤ 10 で (4, 10)、(5, 9)、(6, 8)、(7, 7)。a² + b² は順に 116、106、100、98 で、100 未満は (7, 7) だけ（(6, 8, 10) は直角三角形）。",
+          "鈍角三角形は 4 + 1 = 5 個です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "mixed-grade11-foundation",
+        "notes": "Obtuse integer triangles with perimeter 24: the law-of-cosines criterion plus the bound a² + b² ≥ (a + b)²/2 limits the longest side to 10 or 11; authored, count checked by computer."
+      }
+    },
+    {
+      "id": "mixed_grade11_foundation_008",
+      "reviewStatus": "ok",
+      "topic": "number_theory",
+      "subtopic": "distinct_distances_in_square_lattice_grid",
+      "tags": [
+        "c:pythagoras",
+        "c:coordinate",
+        "m:enumeration"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade11",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "座標平面上，x、y 都是 0、1、2、3、4、5 之一的點一共有 36 個。任取其中兩個不同的點，兩點之間的距離一共可能有幾種不同的值？",
+        "zh-Hans": "坐标平面上，x、y 都是 0、1、2、3、4、5 之一的点一共有 36 个。任取其中两个不同的点，两点之间的距离一共可能有几种不同的值？",
+        "en": "In the coordinate plane there are 36 points whose coordinates x and y are each one of 0, 1, 2, 3, 4, 5. Taking any two different points among them, how many different values can the distance between them have?",
+        "ja": "座標平面上で、x、y がそれぞれ 0、1、2、3、4、5 のいずれかである点は 36 個あります。このうち異なる 2 点をとるとき、2 点間の距離として考えられる異なる値は何通りありますか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "19"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 19。",
+        "zh-Hans": "答案是 19。",
+        "en": "The answer is 19.",
+        "ja": "答えは 19 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "兩點的距離是 √(m² + n²)，其中 m、n 是兩點橫座標差與縱座標差的絕對值，都是 0 到 5 的整數、不同時為 0。距離不同 ⇔ m² + n² 不同，所以只要數 m² + n² 有幾種值；不妨設 m ≤ n。",
+          "這樣的 (m, n) 有：n = 1 時 2 組、n = 2 時 3 組、n = 3 時 4 組、n = 4 時 5 組、n = 5 時 6 組，共 20 組；每一組都真的出現（例如 (0, 0) 與 (m, n) 兩點）。",
+          "列出 m² + n²：n = 1：1、2；n = 2：4、5、8；n = 3：9、10、13、18；n = 4：16、17、20、25、32；n = 5：25、26、29、34、41、50。",
+          "這 20 個數中只有 25 出現兩次：25 = 3² + 4² = 0² + 5²，其他都不相同。",
+          "所以不同的距離有 20 − 1 = 19 種。"
+        ],
+        "zh-Hans": [
+          "两点的距离是 √(m² + n²)，其中 m、n 是两点横坐标差与纵坐标差的绝对值，都是 0 到 5 的整数、不同时为 0。距离不同 ⇔ m² + n² 不同，所以只要数 m² + n² 有几种值；不妨设 m ≤ n。",
+          "这样的 (m, n) 有：n = 1 时 2 组、n = 2 时 3 组、n = 3 时 4 组、n = 4 时 5 组、n = 5 时 6 组，共 20 组；每一组都真的出现（例如 (0, 0) 与 (m, n) 两点）。",
+          "列出 m² + n²：n = 1：1、2；n = 2：4、5、8；n = 3：9、10、13、18；n = 4：16、17、20、25、32；n = 5：25、26、29、34、41、50。",
+          "这 20 个数中只有 25 出现两次：25 = 3² + 4² = 0² + 5²，其他都不相同。",
+          "所以不同的距离有 20 − 1 = 19 种。"
+        ],
+        "en": [
+          "The distance between two points is √(m² + n²), where m and n are the absolute differences of the x- and y-coordinates, integers from 0 to 5, not both 0. Different distances ⇔ different m² + n², so we count the values of m² + n²; assume m ≤ n.",
+          "The pairs (m, n): 2 with n = 1, 3 with n = 2, 4 with n = 3, 5 with n = 4, 6 with n = 5: 20 pairs, and each really occurs (e.g. the points (0, 0) and (m, n)).",
+          "List m² + n²: n = 1: 1, 2; n = 2: 4, 5, 8; n = 3: 9, 10, 13, 18; n = 4: 16, 17, 20, 25, 32; n = 5: 25, 26, 29, 34, 41, 50.",
+          "Of these 20 numbers only 25 appears twice: 25 = 3² + 4² = 0² + 5²; all the others are different.",
+          "So there are 20 − 1 = 19 different distances."
+        ],
+        "ja": [
+          "2 点間の距離は √(m² + n²) で、m、n は x 座標の差と y 座標の差の絶対値、どちらも 0 から 5 の整数で同時に 0 にはなりません。距離が異なる ⇔ m² + n² が異なるので、m² + n² の値の個数を数えます。m ≤ n としてよい。",
+          "(m, n) は n = 1 で 2 組、n = 2 で 3 組、n = 3 で 4 組、n = 4 で 5 組、n = 5 で 6 組、合計 20 組で、どれも実際に現れます（例：(0, 0) と (m, n)）。",
+          "m² + n² を並べると、n = 1：1、2、n = 2：4、5、8、n = 3：9、10、13、18、n = 4：16、17、20、25、32、n = 5：25、26、29、34、41、50。",
+          "この 20 個のうち 2 回現れるのは 25 = 3² + 4² = 0² + 5² だけで、他はすべて異なります。",
+          "よって異なる距離は 20 − 1 = 19 通りです。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "mixed-grade11-foundation",
+        "notes": "Number of distinct distances in a 6 × 6 lattice: distances correspond to values m² + n², and the single coincidence 25 = 3² + 4² = 0² + 5² must be spotted. Authored; checked by computer."
+      }
+    },
+    {
+      "id": "mixed_grade11_foundation_009",
+      "reviewStatus": "ok",
+      "topic": "combinatorics",
+      "subtopic": "two_colourings_of_k5_without_monochromatic_triangle",
+      "tags": [
+        "c:graph_theory",
+        "c:permutation_combination",
+        "m:pigeonhole",
+        "m:contradiction"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade11",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "平面上有 5 個編了號的點，任三點不共線，每兩點之間都連一條線段，共 10 條。現在把每條線段塗成紅色或藍色，要求圖中沒有「三條邊同色的三角形」（三個頂點都是這 5 點之一、三條邊顏色都相同）。符合要求的塗法一共有幾種？（只要有一條線段的顏色不同，就算不同的塗法。）",
+        "zh-Hans": "平面上有 5 个编了号的点，任三点不共线，每两点之间都连一条线段，共 10 条。现在把每条线段涂成红色或蓝色，要求图中没有“三条边同色的三角形”（三个顶点都是这 5 点之一、三条边颜色都相同）。符合要求的涂法一共有几种？（只要有一条线段的颜色不同，就算不同的涂法。）",
+        "en": "Five numbered points lie in the plane with no three collinear, and every two are joined by a segment: 10 segments. Each segment is coloured red or blue so that there is no \"single-coloured triangle\" (three of the points whose three connecting segments all have the same colour). How many colourings meet this requirement? (Colourings differing in the colour of any one segment are different.)",
+        "ja": "平面上に番号のついた 5 点があり、どの 3 点も一直線上になく、どの 2 点も線分で結ばれています（全 10 本）。各線分を赤か青に塗り、「3 辺が同じ色の三角形」（5 点のうち 3 点で、それらを結ぶ 3 本がすべて同色）ができないようにします。条件を満たす塗り方は何通りありますか。（どれか 1 本でも色が違えば別の塗り方とします。）"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "12"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 12。",
+        "zh-Hans": "答案是 12。",
+        "en": "The answer is 12.",
+        "ja": "答えは 12 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "看任一點 P，它連出 4 條線段。若其中至少 3 條是紅的，設連到 Q、R、S。Q、R、S 之間的 3 條線段若有一條是紅的（例如 QR），P、Q、R 就是紅三角形；若都是藍的，Q、R、S 就是藍三角形。兩種都不行，所以紅線不能有 3 條，同理藍線也不能有 3 條。",
+          "因此每一點恰好連出 2 條紅線、2 條藍線。紅線共 5 × 2 ÷ 2 = 5 條，每點恰好碰到 2 條紅線，這樣的紅線會連成一個或幾個「圈」。",
+          "每個圈至少要 3 個點，而 3 個點的紅圈就是紅三角形，不允許；5 個點也不可能分成兩個都至少 4 點的圈。所以紅線恰好連成一個經過全部 5 點的五邊形圈。",
+          "反過來，紅線是一個 5 點圈時，藍線是剩下的 5 條，每點也恰好 2 條，同樣連成一個 5 點圈（五角星形）。5 點圈中任三點不會兩兩相鄰，所以紅、藍都沒有三角形，這種塗法合格。",
+          "所以合格塗法和「5 個編號點排成一個圈」一一對應。排成一列有 5! = 120 種，同一個圈有 5 個起點、2 個方向，被算了 10 次，所以有 120 ÷ 10 = 12 種。答案是 12。"
+        ],
+        "zh-Hans": [
+          "看任一点 P，它连出 4 条线段。若其中至少 3 条是红的，设连到 Q、R、S。Q、R、S 之间的 3 条线段若有一条是红的（例如 QR），P、Q、R 就是红三角形；若都是蓝的，Q、R、S 就是蓝三角形。两种都不行，所以红线不能有 3 条，同理蓝线也不能有 3 条。",
+          "因此每一点恰好连出 2 条红线、2 条蓝线。红线共 5 × 2 ÷ 2 = 5 条，每点恰好碰到 2 条红线，这样的红线会连成一个或几个“圈”。",
+          "每个圈至少要 3 个点，而 3 个点的红圈就是红三角形，不允许；5 个点也不可能分成两个都至少 4 点的圈。所以红线恰好连成一个经过全部 5 点的五边形圈。",
+          "反过来，红线是一个 5 点圈时，蓝线是剩下的 5 条，每点也恰好 2 条，同样连成一个 5 点圈（五角星形）。5 点圈中任三点不会两两相邻，所以红、蓝都没有三角形，这种涂法合格。",
+          "所以合格涂法和“5 个编号点排成一个圈”一一对应。排成一列有 5! = 120 种，同一个圈有 5 个起点、2 个方向，被算了 10 次，所以有 120 ÷ 10 = 12 种。答案是 12。"
+        ],
+        "en": [
+          "Look at any point P; 4 segments leave it. If at least 3 are red, say to Q, R, S: if any of the 3 segments among Q, R, S is red (say QR), then P, Q, R form a red triangle; if all are blue, Q, R, S form a blue triangle. Both are forbidden, so P has at most 2 red segments, and likewise at most 2 blue.",
+          "So every point has exactly 2 red and 2 blue segments. There are 5 × 2 ÷ 2 = 5 red segments and each point meets exactly 2 of them, so the red segments form one or more closed loops.",
+          "A loop needs at least 3 points, and a red loop on 3 points is a red triangle, which is forbidden; 5 points cannot be split into two loops of at least 4 points each. So the red segments form a single pentagon loop through all 5 points.",
+          "Conversely, if the red segments form a 5-point loop, the 5 blue segments also give each point exactly 2 and form a 5-point loop (a pentagram). In a 5-point loop no three points are pairwise adjacent, so neither colour has a triangle, and the colouring is valid.",
+          "So valid colourings correspond exactly to arrangements of the 5 numbered points in a loop. Lining them up gives 5! = 120 orders, and each loop is counted 10 times (5 starting points, 2 directions), so there are 120 ÷ 10 = 12. The answer is 12."
+        ],
+        "ja": [
+          "任意の点 P から 4 本の線分が出ています。そのうち 3 本以上が赤で、Q、R、S につながっているとします。Q、R、S の間の 3 本のうち 1 本でも赤（例えば QR）なら P、Q、R が赤い三角形、すべて青なら Q、R、S が青い三角形になり、どちらも許されません。よって赤は 3 本以上にならず、同様に青も 3 本以上になりません。",
+          "したがって各点からちょうど赤 2 本、青 2 本が出ています。赤は全部で 5 × 2 ÷ 2 = 5 本、各点にちょうど 2 本ずつなので、赤の線分は 1 つまたはいくつかの「輪」になります。",
+          "輪には少なくとも 3 点が必要で、3 点の赤い輪は赤い三角形なので許されません。5 点を 4 点以上の輪 2 つに分けることもできません。よって赤は 5 点すべてを通る 1 つの五角形の輪になります。",
+          "逆に赤が 5 点の輪なら、残り 5 本の青も各点にちょうど 2 本ずつで、やはり 5 点の輪（星形）になります。5 点の輪ではどの 3 点も互いに隣り合うことはないので、赤にも青にも三角形はなく、条件を満たします。",
+          "よって条件を満たす塗り方は「番号つきの 5 点を輪に並べる方法」と 1 対 1 に対応します。1 列に並べると 5! = 120 通りで、同じ輪は始点 5 通り・向き 2 通りの 10 回ずつ数えられるので、120 ÷ 10 = 12 通り。答えは 12。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "mixed-grade11-foundation",
+        "notes": "Counting red/blue colourings of the complete graph on 5 labelled points with no monochromatic triangle: the Ramsey argument forces a red 5-cycle, and labelled 5-cycles number 12. Authored; checked by exhaustive search."
+      }
+    },
+    {
+      "id": "mixed_grade11_foundation_010",
+      "topic": "geometry",
+      "subtopic": "integer_space_vectors_length_three_acute_by_symmetry",
+      "tags": [
+        "c:vector",
+        "c:basic_counting",
+        "m:bijection"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade11",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "空間中，三個分量都是整數、長度恰好是 3 的向量 v = (a, b, c) 有好幾個。其中與向量 u = (1, 2, 2) 的夾角小於 90°（夾角 0° 也算）的一共有幾個？",
+        "zh-Hans": "空间中，三个分量都是整数、长度恰好是 3 的向量 v = (a, b, c) 有好几个。其中与向量 u = (1, 2, 2) 的夹角小于 90°（夹角 0° 也算）的一共有几个？",
+        "en": "In space, there are several vectors v = (a, b, c) whose three components are integers and whose length is exactly 3. How many of them make an angle of less than 90° with the vector u = (1, 2, 2) (an angle of 0° counts)?",
+        "ja": "空間で、3 つの成分がすべて整数で、長さがちょうど 3 のベクトル v = (a, b, c) はいくつかあります。そのうち、ベクトル u = (1, 2, 2) とのなす角が 90° より小さい（0° もふくむ）ものは全部で何個ですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "13"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 13。",
+        "zh-Hans": "答案是 13。",
+        "en": "The answer is 13.",
+        "ja": "答えは 13 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "長度是 3，就是 a² + b² + c² = 9。整數的平方只能是 0、1、4、9（再大就超過 9），三個加起來是 9 的組合只有 9 + 0 + 0 和 4 + 4 + 1 兩種（例如 1 + 1 + 7、0 + 4 + 5 都不行）。",
+          "9 + 0 + 0：±3 可以放在三個位置之一，有 3 × 2 = 6 個。4 + 4 + 1：「1」那個分量的位置有 3 種，三個分量各有正負 2 種，有 3 × 8 = 24 個。一共 30 個向量。",
+          "夾角小於 90° 等價於內積 u · v > 0，夾角等於 90° 等價於 u · v = 0。u · v = a + 2b + 2c。",
+          "如果 v 在這 30 個之中，−v 也在，而且 u · (−v) = −(u · v)。所以內積不為 0 的向量兩兩配對，每一對恰好一個是正的、一個是負的：正的和負的一樣多。",
+          "找內積為 0 的：a + 2b + 2c = 0，a 必須是偶數，只能是 0 或 ±2。a = 0：b = −c，b² + c² = 2b² = 9 不可能。a = 2：b + c = −1、b² + c² = 5，得 (b, c) = (−2, 1) 或 (1, −2)。a = −2：b + c = 1、b² + c² = 5，得 (2, −1) 或 (−1, 2)。共 4 個。",
+          "內積大於 0 的有 (30 − 4) ÷ 2 = 13 個（其中包含 u 自己，夾角 0°）。答案是 13。"
+        ],
+        "zh-Hans": [
+          "长度是 3，就是 a² + b² + c² = 9。整数的平方只能是 0、1、4、9（再大就超过 9），三个加起来是 9 的组合只有 9 + 0 + 0 和 4 + 4 + 1 两种（例如 1 + 1 + 7、0 + 4 + 5 都不行）。",
+          "9 + 0 + 0：±3 可以放在三个位置之一，有 3 × 2 = 6 个。4 + 4 + 1：「1」那个分量的位置有 3 种，三个分量各有正负 2 种，有 3 × 8 = 24 个。一共 30 个向量。",
+          "夹角小于 90° 等价于数量积 u · v > 0，夹角等于 90° 等价于 u · v = 0。u · v = a + 2b + 2c。",
+          "如果 v 在这 30 个之中，−v 也在，而且 u · (−v) = −(u · v)。所以数量积不为 0 的向量两两配对，每一对恰好一个是正的、一个是负的：正的和负的一样多。",
+          "找数量积为 0 的：a + 2b + 2c = 0，a 必须是偶数，只能是 0 或 ±2。a = 0：b = −c，b² + c² = 2b² = 9 不可能。a = 2：b + c = −1、b² + c² = 5，得 (b, c) = (−2, 1) 或 (1, −2)。a = −2：b + c = 1、b² + c² = 5，得 (2, −1) 或 (−1, 2)。共 4 个。",
+          "数量积大于 0 的有 (30 − 4) ÷ 2 = 13 个（其中包含 u 自己，夹角 0°）。答案是 13。"
+        ],
+        "en": [
+          "Length 3 means a² + b² + c² = 9. A square of an integer can only be 0, 1, 4 or 9 here (anything larger exceeds 9), and the only ways three of them add to 9 are 9 + 0 + 0 and 4 + 4 + 1 (for example 1 + 1 + 7 and 0 + 4 + 5 are impossible).",
+          "9 + 0 + 0: ±3 can be in any of the three positions, giving 3 × 2 = 6 vectors. 4 + 4 + 1: the component equal to ±1 has 3 possible positions, and each of the three components has 2 signs, giving 3 × 8 = 24 vectors. In total there are 30 vectors.",
+          "An angle less than 90° means the dot product u · v > 0, and an angle of exactly 90° means u · v = 0. Here u · v = a + 2b + 2c.",
+          "If v is one of the 30 vectors, so is −v, and u · (−v) = −(u · v). So the vectors with nonzero dot product pair up, and in each pair exactly one is positive and one is negative: there are as many positive ones as negative ones.",
+          "Find those with dot product 0: a + 2b + 2c = 0 forces a to be even, so a is 0 or ±2. a = 0: b = −c, and b² + c² = 2b² = 9 is impossible. a = 2: b + c = −1 and b² + c² = 5 give (b, c) = (−2, 1) or (1, −2). a = −2: b + c = 1 and b² + c² = 5 give (2, −1) or (−1, 2). That is 4 vectors.",
+          "So (30 − 4) ÷ 2 = 13 vectors have a positive dot product (including u itself, at angle 0°). The answer is 13."
+        ],
+        "ja": [
+          "長さが 3 なので a² + b² + c² = 9 です。整数の 2 乗はここでは 0、1、4、9 しかなく（それより大きいと 9 をこえる）、3 つの和が 9 になるのは 9 + 0 + 0 と 4 + 4 + 1 だけです（たとえば 1 + 1 + 7、0 + 4 + 5 は不可能）。",
+          "9 + 0 + 0：±3 を 3 つの位置のどれかに置くので 3 × 2 = 6 個です。4 + 4 + 1：±1 になる成分の位置が 3 通り、3 つの成分それぞれの符号が 2 通りで 3 × 8 = 24 個です。全部で 30 個です。",
+          "なす角が 90° より小さいことは内積 u · v > 0 と同じで、ちょうど 90° は u · v = 0 と同じです。u · v = a + 2b + 2c です。",
+          "v がこの 30 個の中にあれば −v もあり、u · (−v) = −(u · v) です。よって内積が 0 でないベクトルは 2 つずつ組になり、各組でちょうど一方が正、もう一方が負です。正のものと負のものは同じ個数です。",
+          "内積が 0 のものを探します。a + 2b + 2c = 0 より a は偶数で、0 か ±2 です。a = 0 なら b = −c で b² + c² = 2b² = 9 は不可能。a = 2 なら b + c = −1、b² + c² = 5 から (b, c) = (−2, 1) か (1, −2)。a = −2 なら b + c = 1、b² + c² = 5 から (2, −1) か (−1, 2)。全部で 4 個です。",
+          "内積が正のものは (30 − 4) ÷ 2 = 13 個です（u 自身、なす角 0° もふくむ）。答えは 13 です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "geometry-grade11-foundation",
+        "notes": "Integer vectors of length 3 classified by sign of a dot product, using the v and −v pairing; written for this bank."
+      },
+      "reviewStatus": "ok"
+    }
+  ]
+}

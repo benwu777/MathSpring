@@ -7639,6 +7639,977 @@
         "subtopicCode": "logic_circuit_count_true_inputs"
       },
       "reviewStatus": "ok"
+    },
+    {
+      "id": "logic_grade12_foundation_074",
+      "topic": "logic",
+      "subtopic": "calculus_implications_true_label_sum",
+      "tags": [
+        "c:calculus",
+        "c:logic_deduction",
+        "m:construction"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade12",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "下面 6 句是關於函數 f 的敘述（f 定義在所有實數上，a 是某個實數）：\n① 若 f 在 x = a 可微分，則 f 在 x = a 連續。\n② 若 f 在 x = a 連續，則 f 在 x = a 可微分。\n③ 若 f′(a) = 0，則 f 在 x = a 有局部極值。\n④ 若 f 在 x = a 可微分，而且在 x = a 有局部極值，則 f′(a) = 0。\n⑤ 若對所有實數 x 都有 f′(x) > 0，則 f 在整條數線上嚴格遞增。\n⑥ 若 f 在所有實數都可微分而且嚴格遞增，則對所有實數 x 都有 f′(x) > 0。\n把所有「對每一個這樣的函數都一定正確」的敘述的編號加起來，和是多少？",
+        "zh-Hans": "下面 6 句是关于函数 f 的叙述（f 定义在全体实数上，a 是某个实数）：\n① 若 f 在 x = a 处可导，则 f 在 x = a 处连续。\n② 若 f 在 x = a 处连续，则 f 在 x = a 处可导。\n③ 若 f′(a) = 0，则 f 在 x = a 处取得极值。\n④ 若 f 在 x = a 处可导，并且在 x = a 处取得极值，则 f′(a) = 0。\n⑤ 若对所有实数 x 都有 f′(x) > 0，则 f 在整个数轴上严格单调递增。\n⑥ 若 f 在所有实数处都可导并且严格单调递增，则对所有实数 x 都有 f′(x) > 0。\n把所有「对每一个这样的函数都一定正确」的叙述的编号加起来，和是多少？",
+        "en": "Here are 6 statements about a function f defined on all real numbers (a is some real number):\n(1) If f is differentiable at x = a, then f is continuous at x = a.\n(2) If f is continuous at x = a, then f is differentiable at x = a.\n(3) If f′(a) = 0, then f has a local extremum at x = a.\n(4) If f is differentiable at x = a and has a local extremum at x = a, then f′(a) = 0.\n(5) If f′(x) > 0 for every real x, then f is strictly increasing on the whole real line.\n(6) If f is differentiable everywhere and strictly increasing, then f′(x) > 0 for every real x.\nAdd up the numbers of all the statements that are true for every such function. What is the sum?",
+        "ja": "実数全体で定義された関数 f について、次の 6 つの命題があります（a はある実数）。\n① f が x = a で微分可能ならば、f は x = a で連続である。\n② f が x = a で連続ならば、f は x = a で微分可能である。\n③ f′(a) = 0 ならば、f は x = a で極値をとる。\n④ f が x = a で微分可能で、かつ x = a で極値をとるならば、f′(a) = 0 である。\n⑤ すべての実数 x で f′(x) > 0 ならば、f は数直線全体で狭義単調増加である。\n⑥ f がすべての実数で微分可能かつ狭義単調増加ならば、すべての実数 x で f′(x) > 0 である。\n「どんな関数についても必ず正しい」命題の番号をすべて足すと、いくつになりますか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "10"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 10。",
+        "zh-Hans": "答案是 10。",
+        "en": "The answer is 10.",
+        "ja": "答えは 10 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "「若 P 則 Q」要判定為錯，只需要找到一個 P 成立、Q 卻不成立的例子（反例）；要判定為對，則需要一個對所有情形都成立的理由。",
+          "① 對：f(a + h) − f(a) = [f(a + h) − f(a)] ÷ h × h。h → 0 時，前一個因子趨近 f′(a)，後一個因子趨近 0，所以 f(a + h) − f(a) → 0，也就是 f 在 a 連續。",
+          "② 錯：f(x) = |x| 在 x = 0 連續；但從右邊算的差商是 1、從左邊算的是 −1，極限不存在，所以在 0 不可微分。（②是①的逆敘述，逆敘述不一定對。）",
+          "③ 錯：f(x) = x³ 有 f′(0) = 0，但 x < 0 時 f(x) < 0、x > 0 時 f(x) > 0，f(0) = 0 既不是局部極大也不是局部極小。",
+          "④ 對：設 x = a 是局部極大，h 很小時 f(a + h) − f(a) ≤ 0。h > 0 時差商 [f(a + h) − f(a)] ÷ h ≤ 0，h < 0 時差商 ≥ 0；兩邊的極限都是 f′(a)，所以 f′(a) ≤ 0 且 f′(a) ≥ 0，得 f′(a) = 0。局部極小同理。（③是④的逆敘述，所以③錯不影響④對。）",
+          "⑤ 對：任取 x₁ < x₂，由均值定理，存在介於兩者之間的 c 使 f(x₂) − f(x₁) = f′(c)(x₂ − x₁)。f′(c) > 0、x₂ − x₁ > 0，所以 f(x₂) > f(x₁)。",
+          "⑥ 錯：f(x) = x³ 在整條數線上嚴格遞增（x₁ < x₂ 時 x₁³ < x₂³），但 f′(0) = 0，不是大於 0。（⑥是⑤的逆敘述。）",
+          "一定正確的是 ①、④、⑤，編號和是 1 + 4 + 5 = 10。"
+        ],
+        "zh-Hans": [
+          "「若 P 则 Q」要判定为错，只需要找到一个 P 成立而 Q 不成立的例子（反例）；要判定为对，则需要一个对所有情形都成立的理由。",
+          "① 对：f(a + h) − f(a) = [f(a + h) − f(a)] ÷ h × h。h → 0 时，前一个因子趋于 f′(a)，后一个因子趋于 0，所以 f(a + h) − f(a) → 0，即 f 在 a 处连续。",
+          "② 错：f(x) = |x| 在 x = 0 处连续；但从右边算的差商是 1、从左边算的是 −1，极限不存在，所以在 0 处不可导。（②是①的逆命题，逆命题不一定成立。）",
+          "③ 错：f(x) = x³ 满足 f′(0) = 0，但 x < 0 时 f(x) < 0、x > 0 时 f(x) > 0，f(0) = 0 既不是极大值也不是极小值。",
+          "④ 对：设 x = a 是极大值点，h 很小时 f(a + h) − f(a) ≤ 0。h > 0 时差商 [f(a + h) − f(a)] ÷ h ≤ 0，h < 0 时差商 ≥ 0；两边的极限都是 f′(a)，所以 f′(a) ≤ 0 且 f′(a) ≥ 0，得 f′(a) = 0。极小值点同理。（③是④的逆命题，所以③错不影响④对。）",
+          "⑤ 对：任取 x₁ < x₂，由拉格朗日中值定理，存在介于两者之间的 c 使 f(x₂) − f(x₁) = f′(c)(x₂ − x₁)。f′(c) > 0、x₂ − x₁ > 0，所以 f(x₂) > f(x₁)。",
+          "⑥ 错：f(x) = x³ 在整个数轴上严格单调递增（x₁ < x₂ 时 x₁³ < x₂³），但 f′(0) = 0，不大于 0。（⑥是⑤的逆命题。）",
+          "一定正确的是 ①、④、⑤，编号和是 1 + 4 + 5 = 10。"
+        ],
+        "en": [
+          "To show 'if P then Q' is false, one example where P holds but Q fails (a counterexample) is enough; to show it is true, we need a reason that works in every case.",
+          "(1) True: f(a + h) − f(a) = [f(a + h) − f(a)] ÷ h × h. As h → 0 the first factor tends to f′(a) and the second to 0, so f(a + h) − f(a) → 0, i.e. f is continuous at a.",
+          "(2) False: f(x) = |x| is continuous at 0, but the difference quotient is 1 from the right and −1 from the left, so the limit does not exist and f is not differentiable at 0. ((2) is the converse of (1); a converse need not be true.)",
+          "(3) False: f(x) = x³ has f′(0) = 0, yet f(x) < 0 for x < 0 and f(x) > 0 for x > 0, so f(0) = 0 is neither a local maximum nor a local minimum.",
+          "(4) True: suppose x = a is a local maximum, so f(a + h) − f(a) ≤ 0 for small h. For h > 0 the difference quotient is ≤ 0, and for h < 0 it is ≥ 0. Both one-sided limits equal f′(a), so f′(a) ≤ 0 and f′(a) ≥ 0, giving f′(a) = 0. A local minimum works the same way. ((3) is the converse of (4), so (3) being false does not affect (4).)",
+          "(5) True: take any x₁ < x₂. By the mean value theorem there is c between them with f(x₂) − f(x₁) = f′(c)(x₂ − x₁). Since f′(c) > 0 and x₂ − x₁ > 0, f(x₂) > f(x₁).",
+          "(6) False: f(x) = x³ is strictly increasing on the whole line (x₁ < x₂ gives x₁³ < x₂³), but f′(0) = 0, which is not greater than 0. ((6) is the converse of (5).)",
+          "The statements that are always true are (1), (4) and (5), so the sum is 1 + 4 + 5 = 10."
+        ],
+        "ja": [
+          "「P ならば Q」が偽であることを示すには、P が成り立つのに Q が成り立たない例（反例）を 1 つ挙げれば十分です。真であることを示すには、すべての場合に通用する理由が必要です。",
+          "① 真：f(a + h) − f(a) = [f(a + h) − f(a)] ÷ h × h。h → 0 のとき前の因数は f′(a) に、後ろの因数は 0 に近づくので、f(a + h) − f(a) → 0、つまり f は a で連続です。",
+          "② 偽：f(x) = |x| は x = 0 で連続ですが、右側からの差分商は 1、左側からは −1 で、極限が存在しないので 0 で微分可能ではありません。（②は①の逆で、逆は正しいとは限りません。）",
+          "③ 偽：f(x) = x³ は f′(0) = 0 ですが、x < 0 で f(x) < 0、x > 0 で f(x) > 0 なので、f(0) = 0 は極大値でも極小値でもありません。",
+          "④ 真：x = a で極大とすると、h が小さいとき f(a + h) − f(a) ≤ 0 です。h > 0 なら差分商は ≤ 0、h < 0 なら ≥ 0 です。どちらの極限も f′(a) なので、f′(a) ≤ 0 かつ f′(a) ≥ 0 となり f′(a) = 0 です。極小も同様です。（③は④の逆なので、③が偽でも④には影響しません。）",
+          "⑤ 真：x₁ < x₂ を任意にとると、平均値の定理より両者の間の c で f(x₂) − f(x₁) = f′(c)(x₂ − x₁) となるものがあります。f′(c) > 0、x₂ − x₁ > 0 なので f(x₂) > f(x₁) です。",
+          "⑥ 偽：f(x) = x³ は数直線全体で狭義単調増加です（x₁ < x₂ なら x₁³ < x₂³）が、f′(0) = 0 で正ではありません。（⑥は⑤の逆です。）",
+          "必ず正しいのは ①、④、⑤ で、番号の和は 1 + 4 + 5 = 10 です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "logic-grade12-foundation",
+        "notes": "Standard calculus converse pairs (differentiable vs continuous, critical point vs extremum, positive derivative vs increasing) rewritten as a true-statement label-sum item."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "logic_grade12_foundation_075",
+      "topic": "logic",
+      "subtopic": "universal_chord_window_lengths_are_divisors",
+      "tags": [
+        "c:function",
+        "c:rate_speed",
+        "c:factor_multiple",
+        "m:construction",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade12",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "小安參加一場 10 公里的路跑，從起點出發，恰好 60 分鐘跑到終點。途中速度可以忽快忽慢，也可以停下來，但不會往回跑，已跑的距離隨時間連續變化。對 1 到 60 之間的整數 T，如果「不論小安怎麼跑，都一定找得到一段長度恰好 T 分鐘的時間，在這段時間內他恰好跑了 10T/60 公里（也就是這段時間的平均速度剛好等於全程的平均速度）」，就說 T 是「保證的」。1 到 60 的整數之中，有幾個 T 是保證的？",
+        "zh-Hans": "小安参加一场 10 公里的路跑，从起点出发，恰好 60 分钟跑到终点。途中速度可以忽快忽慢，也可以停下来，但不会往回跑，已跑的距离随时间连续变化。对 1 到 60 之间的整数 T，如果「不论小安怎么跑，都一定找得到一段长度恰好 T 分钟的时间，在这段时间内他恰好跑了 10T/60 公里（也就是这段时间的平均速度刚好等于全程的平均速度）」，就说 T 是「有保证的」。1 到 60 的整数中，有几个 T 是有保证的？",
+        "en": "Annie runs a 10 km race and reaches the finish exactly 60 minutes after the start. Her speed may vary, and she may stop, but she never runs backwards, and the distance covered changes continuously with time. For an integer T from 1 to 60, call T 'guaranteed' if, however she runs, there is always some time interval of exactly T minutes during which she covers exactly 10T/60 km (that is, her average speed over that interval equals her average speed for the whole race). How many integers T from 1 to 60 are guaranteed?",
+        "ja": "アンさんは 10 km のロードレースに出て、スタートからちょうど 60 分でゴールしました。途中の速さは速くなったり遅くなったりしてよく、止まってもかまいませんが、後戻りはせず、走った距離は時間とともに連続的に変わります。1 から 60 までの整数 T について、「どんな走り方をしても、ちょうど T 分間の区間で、その間にちょうど 10T/60 km 走っている（その区間の平均の速さが全体の平均の速さに等しい）ものが必ず見つかる」とき、T は「保証される」と呼びます。1 から 60 までの整数のうち、保証される T はいくつありますか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "12"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 12。",
+        "zh-Hans": "答案是 12。",
+        "en": "The answer is 12.",
+        "ja": "答えは 12 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "設 d(t) 是出發後 t 分鐘時已跑的距離（公里），d(0) = 0、d(60) = 10，d 連續而且不會減少。令 g(t) = d(t + T) − d(t) − 10T/60（0 ≤ t ≤ 60 − T）。題目問的是：g 是否一定有一個零點。",
+          "若 T 整除 60，設 60 = nT。把全程切成 n 段相加：g(0) + g(T) + g(2T) + ⋯ + g((n − 1)T) = d(60) − d(0) − n × 10T/60 = 10 − 10 = 0。n 個數的和是 0，要嘛其中有 0，要嘛有一個正、一個負；g 連續，由中間值定理（勘根定理），兩點之間 g 一定有零點。所以 60 的每一個正因數都是保證的。",
+          "若 T 不整除 60，寫成 60 = qT + r（q ≥ 1，0 < r < T）。讓小安以 T 分鐘為一個週期重複同樣的跑法：每個週期的前 r 分鐘慢跑，每分鐘 0.1 公里；其餘 T − r 分鐘快跑，每分鐘 w 公里。任何一段長 T 分鐘的時間，都恰好包含 r 分鐘慢跑與 T − r 分鐘快跑，所以跑的距離全都相同，記為 D。",
+          "全程是 q 個完整週期再加上 r 分鐘慢跑，所以 qD + 0.1r = 10。如果 D = 10T/60，代入得 0.1r = 10 − q × 10T/60 = 10(60 − qT)/60 = r/6，也就是 0.1 = 1/6，矛盾。所以每一段 T 分鐘跑的都是 D ≠ 10T/60，找不到符合的時段。",
+          "還要確認這種跑法真的存在（w > 0）：w = (D − 0.1r)/(T − r)。因為 r < T，r(q + 1) = rq + r < Tq + r = 60，所以 0.1r(q + 1) < 10，即 qD = 10 − 0.1r > 0.1rq，D > 0.1r，w > 0。例如 T = 24：60 = 2 × 24 + 12，每 24 分鐘先以時速 6 公里跑 12 分鐘、再以時速 16 公里跑 12 分鐘，全程 1.2 + 3.2 + 1.2 + 3.2 + 1.2 = 10 公里，但任何 24 分鐘都跑 4.4 公里，不是 4 公里。所以 T 不是保證的。",
+          "保證的 T 恰好是 60 的正因數：1、2、3、4、5、6、10、12、15、20、30、60，共 12 個。"
+        ],
+        "zh-Hans": [
+          "设 d(t) 是出发后 t 分钟时已跑的距离（公里），d(0) = 0、d(60) = 10，d 连续而且不会减少。令 g(t) = d(t + T) − d(t) − 10T/60（0 ≤ t ≤ 60 − T）。题目问的是：g 是否一定有零点。",
+          "若 T 整除 60，设 60 = nT。把全程切成 n 段相加：g(0) + g(T) + g(2T) + ⋯ + g((n − 1)T) = d(60) − d(0) − n × 10T/60 = 10 − 10 = 0。n 个数的和是 0，要么其中有 0，要么有一个正、一个负；g 连续，由零点存在定理（介值定理），两点之间 g 一定有零点。所以 60 的每一个正因数都是有保证的。",
+          "若 T 不整除 60，写成 60 = qT + r（q ≥ 1，0 < r < T）。让小安以 T 分钟为一个周期重复同样的跑法：每个周期的前 r 分钟慢跑，每分钟 0.1 公里；其余 T − r 分钟快跑，每分钟 w 公里。任何一段长 T 分钟的时间，都恰好包含 r 分钟慢跑与 T − r 分钟快跑，所以跑的距离全都相同，记为 D。",
+          "全程是 q 个完整周期再加上 r 分钟慢跑，所以 qD + 0.1r = 10。如果 D = 10T/60，代入得 0.1r = 10 − q × 10T/60 = 10(60 − qT)/60 = r/6，即 0.1 = 1/6，矛盾。所以每一段 T 分钟跑的都是 D ≠ 10T/60，找不到符合的时段。",
+          "还要确认这种跑法确实存在（w > 0）：w = (D − 0.1r)/(T − r)。因为 r < T，r(q + 1) = rq + r < Tq + r = 60，所以 0.1r(q + 1) < 10，即 qD = 10 − 0.1r > 0.1rq，D > 0.1r，w > 0。例如 T = 24：60 = 2 × 24 + 12，每 24 分钟先以每小时 6 公里跑 12 分钟、再以每小时 16 公里跑 12 分钟，全程 1.2 + 3.2 + 1.2 + 3.2 + 1.2 = 10 公里，但任何 24 分钟都跑 4.4 公里，不是 4 公里。所以 T 不是有保证的。",
+          "有保证的 T 恰好是 60 的正因数：1、2、3、4、5、6、10、12、15、20、30、60，共 12 个。"
+        ],
+        "en": [
+          "Let d(t) be the distance (km) covered t minutes after the start, so d(0) = 0, d(60) = 10, and d is continuous and never decreases. Put g(t) = d(t + T) − d(t) − 10T/60 for 0 ≤ t ≤ 60 − T. The question is whether g must have a zero.",
+          "If T divides 60, write 60 = nT and add up the n consecutive blocks: g(0) + g(T) + g(2T) + ⋯ + g((n − 1)T) = d(60) − d(0) − n × 10T/60 = 10 − 10 = 0. If n numbers add to 0, either one of them is 0 or one is positive and another negative; since g is continuous, the intermediate value theorem gives a zero between those two points. So every positive divisor of 60 is guaranteed.",
+          "If T does not divide 60, write 60 = qT + r with q ≥ 1 and 0 < r < T. Let Annie repeat the same pattern every T minutes: in each period she jogs slowly at 0.1 km per minute for the first r minutes and runs at w km per minute for the remaining T − r minutes. Every interval of length T contains exactly r slow minutes and T − r fast minutes, so every such interval covers the same distance D.",
+          "The race is q full periods plus r slow minutes, so qD + 0.1r = 10. If D were 10T/60, then 0.1r = 10 − q × 10T/60 = 10(60 − qT)/60 = r/6, i.e. 0.1 = 1/6, which is false. So every T-minute interval covers D ≠ 10T/60, and no suitable interval exists.",
+          "We must also check this pattern is possible (w > 0): w = (D − 0.1r)/(T − r). Since r < T, r(q + 1) = rq + r < Tq + r = 60, so 0.1r(q + 1) < 10, i.e. qD = 10 − 0.1r > 0.1rq, so D > 0.1r and w > 0. For example, T = 24: 60 = 2 × 24 + 12; in each 24 minutes she runs 12 minutes at 6 km/h and then 12 minutes at 16 km/h. The total is 1.2 + 3.2 + 1.2 + 3.2 + 1.2 = 10 km, yet every 24-minute interval covers 4.4 km, not 4 km. So T is not guaranteed.",
+          "The guaranteed values are exactly the positive divisors of 60: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60, which is 12 values."
+        ],
+        "ja": [
+          "スタートから t 分後までに走った距離（km）を d(t) とすると、d(0) = 0、d(60) = 10 で、d は連続かつ減少しません。0 ≤ t ≤ 60 − T で g(t) = d(t + T) − d(t) − 10T/60 とおくと、問題は「g が必ず 0 になる点をもつか」です。",
+          "T が 60 を割り切るとき、60 = nT として n 個の区間を足すと、g(0) + g(T) + g(2T) + ⋯ + g((n − 1)T) = d(60) − d(0) − n × 10T/60 = 10 − 10 = 0 です。n 個の数の和が 0 なら、どれかが 0 であるか、正のものと負のものがあります。g は連続なので、中間値の定理によりその 2 点の間で g は 0 になります。したがって 60 の正の約数はすべて保証されます。",
+          "T が 60 を割り切らないとき、60 = qT + r（q ≥ 1、0 < r < T）と書きます。T 分を 1 周期として同じ走り方を繰り返させます。各周期の最初の r 分は毎分 0.1 km でゆっくり走り、残りの T − r 分は毎分 w km で速く走ります。長さ T 分のどの区間も、ゆっくり r 分と速く T − r 分をちょうど含むので、走る距離はすべて同じ値 D になります。",
+          "全体は q 周期と、ゆっくり走る r 分なので、qD + 0.1r = 10 です。もし D = 10T/60 なら 0.1r = 10 − q × 10T/60 = 10(60 − qT)/60 = r/6、すなわち 0.1 = 1/6 となり矛盾します。よってどの T 分間も D ≠ 10T/60 で、条件を満たす区間はありません。",
+          "この走り方が実際に可能（w > 0）なことも確かめます。w = (D − 0.1r)/(T − r) で、r < T より r(q + 1) = rq + r < Tq + r = 60、よって 0.1r(q + 1) < 10、つまり qD = 10 − 0.1r > 0.1rq なので D > 0.1r、w > 0 です。たとえば T = 24 なら 60 = 2 × 24 + 12 で、24 分ごとに時速 6 km で 12 分、時速 16 km で 12 分走ると、合計 1.2 + 3.2 + 1.2 + 3.2 + 1.2 = 10 km ですが、どの 24 分間も 4.4 km 走っていて 4 km ではありません。よって T は保証されません。",
+          "保証される T はちょうど 60 の正の約数 1、2、3、4、5、6、10、12、15、20、30、60 で、12 個です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "logic-grade12-foundation",
+        "notes": "Universal chord theorem (Levy) phrased as a race-pace problem; divisor case by intermediate value theorem, non-divisor case by an explicit periodic pace counterexample."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "logic_grade12_foundation_076",
+      "topic": "logic",
+      "subtopic": "fallacy_differentiating_x_copies_of_x",
+      "tags": [
+        "c:calculus",
+        "c:logic_deduction",
+        "m:contradiction"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade12",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "有人寫了一段「證明」：\n(1) 對正整數 x，x² = x + x + ⋯ + x（共 x 個 x 相加）。\n(2) 兩邊對 x 微分：左邊得 2x；右邊每一項 x 的導數都是 1，所以得 1 + 1 + ⋯ + 1（共 x 個 1），也就是 x。\n(3) 於是 2x = x，兩邊除以 x 得 2 = 1。\n下列哪一個說法正確地指出了錯誤所在？",
+        "zh-Hans": "有人写了一段「证明」：\n(1) 对正整数 x，x² = x + x + ⋯ + x（共 x 个 x 相加）。\n(2) 两边对 x 求导：左边得 2x；右边每一项 x 的导数都是 1，所以得 1 + 1 + ⋯ + 1（共 x 个 1），也就是 x。\n(3) 于是 2x = x，两边除以 x 得 2 = 1。\n下列哪一个说法正确地指出了错误所在？",
+        "en": "Someone wrote this 'proof':\n(1) For a positive integer x, x² = x + x + ⋯ + x (x copies of x added).\n(2) Differentiate both sides with respect to x: the left side gives 2x; on the right, each term x has derivative 1, giving 1 + 1 + ⋯ + 1 (x ones), which is x.\n(3) So 2x = x, and dividing by x gives 2 = 1.\nWhich statement correctly identifies the error?",
+        "ja": "ある人が次のような「証明」を書きました。\n(1) 正の整数 x について、x² = x + x + ⋯ + x（x を x 個足したもの）。\n(2) 両辺を x で微分すると、左辺は 2x。右辺は各項 x の導関数が 1 なので 1 + 1 + ⋯ + 1（1 が x 個）、つまり x。\n(3) よって 2x = x、両辺を x で割って 2 = 1。\n誤りの場所を正しく指摘しているものはどれですか。"
+      },
+      "answerMode": "multiple_choice",
+      "options": {
+        "A": {
+          "zh-Hant": "第 (1) 步錯：x 個 x 相加應該等於 2x 而不是 x²，所以一開始寫的等式對正整數 x 並不成立",
+          "zh-Hans": "第 (1) 步错：x 个 x 相加应该等于 2x 而不是 x²，所以一开始写的等式对正整数 x 并不成立",
+          "en": "Step (1) is wrong: x copies of x add up to 2x, not x², so the starting equation is false for positive integers x",
+          "ja": "(1) が誤り：x を x 個足すと x² ではなく 2x になるので、最初の等式は正の整数 x で成り立たない"
+        },
+        "B": {
+          "zh-Hant": "第 (2) 步錯：x² 的導數應該是 x 而不是 2x，左邊算錯了，改正後兩邊都是 x，就沒有矛盾",
+          "zh-Hans": "第 (2) 步错：x² 的导数应该是 x 而不是 2x，左边算错了，改正后两边都是 x，就没有矛盾",
+          "en": "Step (2) is wrong: the derivative of x² is x, not 2x; the left side was miscalculated, and once corrected both sides are x with no contradiction",
+          "ja": "(2) が誤り：x² の導関数は 2x ではなく x で、左辺の計算ミスである。直せば両辺とも x で矛盾はない"
+        },
+        "C": {
+          "zh-Hant": "第 (2) 步錯：等式只在正整數上成立，不能兩邊微分；何況右邊的項數 x 也隨 x 改變",
+          "zh-Hans": "第 (2) 步错：等式只在正整数上成立，不能两边求导；何况右边的项数 x 也随 x 改变",
+          "en": "Step (2) is wrong: the equation holds only at positive integers, so it cannot be differentiated; besides, the number of terms x also changes with x",
+          "ja": "(2) が誤り：等式は正の整数でしか成り立たないので微分できない。しかも右辺の項数 x も x とともに変わる"
+        },
+        "D": {
+          "zh-Hant": "第 (3) 步錯：x 有可能是 0，而兩邊同除以 0 是不允許的，所以推不出 2 = 1",
+          "zh-Hans": "第 (3) 步错：x 有可能是 0，而两边同除以 0 是不允许的，所以推不出 2 = 1",
+          "en": "Step (3) is wrong: x could be 0, and dividing both sides by 0 is not allowed, so 2 = 1 does not follow",
+          "ja": "(3) が誤り：x が 0 の可能性があり、両辺を 0 で割ることは許されないので 2 = 1 は導けない"
+        }
+      },
+      "correctAnswer": {
+        "type": "choice",
+        "value": "C"
+      },
+      "answer": {
+        "zh-Hant": "答案是 C：第 (2) 步錯：等式只在正整數上成立，不能兩邊微分；何況右邊的項數 x 也隨 x 改變。",
+        "zh-Hans": "答案是 C：第 (2) 步错：等式只在正整数上成立，不能两边求导；何况右边的项数 x 也随 x 改变。",
+        "en": "The answer is C: Step (2) is wrong: the equation holds only at positive integers, so it cannot be differentiated; besides, the number of terms x also changes with x.",
+        "ja": "答えは C：(2) が誤り：等式は正の整数でしか成り立たないので微分できない。しかも右辺の項数 x も x とともに変わる。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "檢查 (1)：例如 x = 3 時 3 + 3 + 3 = 9 = 3²；對每個正整數 x，x 個 x 相加就是 x × x，所以 (1) 沒錯，A 錯。",
+          "x² 的導數確實是 2x，B 錯。x 只取正整數，不可能是 0，除以 x 沒有問題，D 錯。",
+          "問題出在 (2)。「兩邊微分後仍然相等」的前提是：兩邊在某個區間上是同一個函數。這個等式只在 x = 1、2、3、⋯ 這些分散的點成立；右邊「x 個 x 相加」在 x = 2.5 時根本沒有意義，它不是區間上的函數等式。只在分散的點上相等的兩個式子，導數不一定相等。",
+          "再看「逐項微分」漏掉了什麼：導數衡量的是 x 稍微改變時總和怎麼變。右邊不只每一項 x 在變大，連「有幾項」也跟著 x 變多；逐項微分只算到「每項變大」的效果，漏掉「項數變多」的效果（項數每多 1，總和就多一個 x）。漏掉的正好是另一個 x，所以才得到 x 而不是 2x。",
+          "答案是 C。"
+        ],
+        "zh-Hans": [
+          "检查 (1)：例如 x = 3 时 3 + 3 + 3 = 9 = 3²；对每个正整数 x，x 个 x 相加就是 x × x，所以 (1) 没错，A 错。",
+          "x² 的导数确实是 2x，B 错。x 只取正整数，不可能是 0，除以 x 没有问题，D 错。",
+          "问题出在 (2)。「两边求导后仍然相等」的前提是：两边在某个区间上是同一个函数。这个等式只在 x = 1、2、3、⋯ 这些离散的点成立；右边「x 个 x 相加」在 x = 2.5 时根本没有意义，它不是区间上的函数等式。只在离散点上相等的两个式子，导数不一定相等。",
+          "再看「逐项求导」漏掉了什么：导数衡量的是 x 稍微改变时总和怎么变。右边不只每一项 x 在变大，连「有几项」也跟着 x 变多；逐项求导只算到「每项变大」的效果，漏掉「项数变多」的效果（项数每多 1，总和就多一个 x）。漏掉的正好是另一个 x，所以才得到 x 而不是 2x。",
+          "答案是 C。"
+        ],
+        "en": [
+          "Check (1): for example, 3 + 3 + 3 = 9 = 3². For any positive integer x, x copies of x add to x × x, so (1) is fine and A is wrong.",
+          "The derivative of x² really is 2x, so B is wrong. x is a positive integer, never 0, so dividing by x is fine, and D is wrong.",
+          "The flaw is in (2). Differentiating both sides of an equation is only valid when the two sides are the same function on an interval. This equation holds only at the separate points x = 1, 2, 3, …; the right side, 'x copies of x', has no meaning at x = 2.5. Two expressions that agree only at separate points need not have equal derivatives.",
+          "Also see what term-by-term differentiation misses: the derivative measures how the total changes when x changes slightly. On the right, not only does each term grow, the number of terms grows with x as well. Differentiating term by term counts only the growth of each term and misses the extra terms (each additional term adds another x). The missing part is exactly another x, which is why it produced x instead of 2x.",
+          "The answer is C."
+        ],
+        "ja": [
+          "(1) を確かめます。たとえば x = 3 なら 3 + 3 + 3 = 9 = 3² です。どの正の整数 x でも x を x 個足すと x × x なので (1) は正しく、A は誤りです。",
+          "x² の導関数は確かに 2x なので B は誤りです。x は正の整数で 0 にはならず、x で割ってよいので D も誤りです。",
+          "誤りは (2) にあります。「両辺を微分しても等しい」と言えるのは、両辺がある区間で同じ関数であるときです。この等式は x = 1、2、3、⋯ というとびとびの点でしか成り立たず、右辺の「x を x 個足す」は x = 2.5 では意味をもちません。とびとびの点で一致するだけの 2 つの式の導関数が等しいとは限りません。",
+          "項別に微分すると何が抜け落ちるかも見ておきます。導関数は x が少し変わったとき和がどう変わるかを表します。右辺では各項 x が大きくなるだけでなく、「項の個数」も x とともに増えます。項別の微分は「各項が大きくなる」効果しか数えず、「項が増える」効果（項が 1 つ増えるごとに和が x 増える）を落としています。落ちたのはちょうどもう 1 つの x で、だから 2x ではなく x になったのです。",
+          "答えは C です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "logic-grade12-foundation",
+        "notes": "Classic calculus fallacy (x² as x copies of x) presented as error-location multiple choice."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "logic_grade12_foundation_077",
+      "topic": "logic",
+      "subtopic": "discriminant_invariant_under_shift_and_reversal",
+      "tags": [
+        "c:quadratic",
+        "m:invariant"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade12",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "黑板上寫著二次式 x² + 4x + 3。每一次可以做下面兩種操作之一：\n(甲) 把黑板上的二次式 f(x) 換成 f(x + 1)，再展開整理；\n(乙) 把二次式 ax² + bx + c 換成 cx² + bx + a（x² 項與常數項的係數對調；只有 c ≠ 0 時才可以做）。\n操作可以做任意多次、任意順序。下列哪一個二次式可能出現在黑板上？",
+        "zh-Hans": "黑板上写着二次多项式 x² + 4x + 3。每一次可以做下面两种操作之一：\n(甲) 把黑板上的二次多项式 f(x) 换成 f(x + 1)，再展开整理；\n(乙) 把二次多项式 ax² + bx + c 换成 cx² + bx + a（x² 项与常数项的系数对调；只有 c ≠ 0 时才可以做）。\n操作可以做任意多次、任意顺序。下列哪一个二次多项式可能出现在黑板上？",
+        "en": "The quadratic x² + 4x + 3 is written on the board. Each move is one of the following:\n(I) replace the quadratic f(x) on the board by f(x + 1), expanded;\n(II) replace ax² + bx + c by cx² + bx + a (swap the x² coefficient and the constant term; allowed only when c ≠ 0).\nMoves may be made any number of times in any order. Which quadratic could appear on the board?",
+        "ja": "黒板に 2 次式 x² + 4x + 3 が書かれています。1 回の操作では次のどちらかを行います。\n(甲) 黒板の 2 次式 f(x) を f(x + 1) に書きかえ、展開して整理する。\n(乙) 2 次式 ax² + bx + c を cx² + bx + a に書きかえる（x² の係数と定数項を入れかえる。c ≠ 0 のときだけ行える）。\n操作は何回でも、どんな順番でも行えます。黒板に現れる可能性がある 2 次式はどれですか。"
+      },
+      "answerMode": "multiple_choice",
+      "options": {
+        "A": {
+          "zh-Hant": "8x² + 6x + 1",
+          "zh-Hans": "8x² + 6x + 1",
+          "en": "8x² + 6x + 1",
+          "ja": "8x² + 6x + 1"
+        },
+        "B": {
+          "zh-Hant": "x² + 5x + 6",
+          "zh-Hans": "x² + 5x + 6",
+          "en": "x² + 5x + 6",
+          "ja": "x² + 5x + 6"
+        },
+        "C": {
+          "zh-Hant": "2x² + 6x + 3",
+          "zh-Hans": "2x² + 6x + 3",
+          "en": "2x² + 6x + 3",
+          "ja": "2x² + 6x + 3"
+        },
+        "D": {
+          "zh-Hant": "x² + 2x + 3",
+          "zh-Hans": "x² + 2x + 3",
+          "en": "x² + 2x + 3",
+          "ja": "x² + 2x + 3"
+        }
+      },
+      "correctAnswer": {
+        "type": "choice",
+        "value": "A"
+      },
+      "answer": {
+        "zh-Hant": "答案是 A：8x² + 6x + 1。",
+        "zh-Hans": "答案是 A：8x² + 6x + 1。",
+        "en": "The answer is A: 8x² + 6x + 1.",
+        "ja": "答えは A：8x² + 6x + 1。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "找一個操作前後都不變的量。對 ax² + bx + c 試試判別式 b² − 4ac。",
+          "操作(乙)：cx² + bx + a 的判別式是 b² − 4ca，和原來的 b² − 4ac 一樣。",
+          "操作(甲)：f(x + 1) = a(x + 1)² + b(x + 1) + c = ax² + (2a + b)x + (a + b + c)。新的判別式是 (2a + b)² − 4a(a + b + c) = 4a² + 4ab + b² − 4a² − 4ab − 4ac = b² − 4ac，也不變。",
+          "一開始 x² + 4x + 3 的判別式是 4² − 4 × 1 × 3 = 4，所以黑板上永遠是判別式等於 4 的二次式。B：5² − 4 × 6 = 1；C：6² − 4 × 2 × 3 = 12；D：2² − 4 × 3 = −8。這三個都不可能出現。",
+          "A 的判別式是 6² − 4 × 8 × 1 = 4，而且真的做得到：先做(甲)，(x + 1)² + 4(x + 1) + 3 = x² + 6x + 8；再做(乙)，得到 8x² + 6x + 1。",
+          "答案是 A。"
+        ],
+        "zh-Hans": [
+          "找一个操作前后都不变的量。对 ax² + bx + c 试试判别式 b² − 4ac。",
+          "操作(乙)：cx² + bx + a 的判别式是 b² − 4ca，和原来的 b² − 4ac 一样。",
+          "操作(甲)：f(x + 1) = a(x + 1)² + b(x + 1) + c = ax² + (2a + b)x + (a + b + c)。新的判别式是 (2a + b)² − 4a(a + b + c) = 4a² + 4ab + b² − 4a² − 4ab − 4ac = b² − 4ac，也不变。",
+          "一开始 x² + 4x + 3 的判别式是 4² − 4 × 1 × 3 = 4，所以黑板上永远是判别式等于 4 的二次多项式。B：5² − 4 × 6 = 1；C：6² − 4 × 2 × 3 = 12；D：2² − 4 × 3 = −8。这三个都不可能出现。",
+          "A 的判别式是 6² − 4 × 8 × 1 = 4，而且确实做得到：先做(甲)，(x + 1)² + 4(x + 1) + 3 = x² + 6x + 8；再做(乙)，得到 8x² + 6x + 1。",
+          "答案是 A。"
+        ],
+        "en": [
+          "Look for a quantity that no move changes. For ax² + bx + c, try the discriminant b² − 4ac.",
+          "Move (II): cx² + bx + a has discriminant b² − 4ca, the same as b² − 4ac.",
+          "Move (I): f(x + 1) = a(x + 1)² + b(x + 1) + c = ax² + (2a + b)x + (a + b + c). Its discriminant is (2a + b)² − 4a(a + b + c) = 4a² + 4ab + b² − 4a² − 4ab − 4ac = b² − 4ac, also unchanged.",
+          "At the start, x² + 4x + 3 has discriminant 4² − 4 × 1 × 3 = 4, so every quadratic on the board has discriminant 4. B: 5² − 4 × 6 = 1; C: 6² − 4 × 2 × 3 = 12; D: 2² − 4 × 3 = −8. None of these can appear.",
+          "A has discriminant 6² − 4 × 8 × 1 = 4, and it really can be reached: move (I) gives (x + 1)² + 4(x + 1) + 3 = x² + 6x + 8, and then move (II) gives 8x² + 6x + 1.",
+          "The answer is A."
+        ],
+        "ja": [
+          "どの操作でも変わらない量を探します。ax² + bx + c について判別式 b² − 4ac を調べます。",
+          "操作(乙)：cx² + bx + a の判別式は b² − 4ca で、もとの b² − 4ac と同じです。",
+          "操作(甲)：f(x + 1) = a(x + 1)² + b(x + 1) + c = ax² + (2a + b)x + (a + b + c)。新しい判別式は (2a + b)² − 4a(a + b + c) = 4a² + 4ab + b² − 4a² − 4ab − 4ac = b² − 4ac で、これも変わりません。",
+          "最初の x² + 4x + 3 の判別式は 4² − 4 × 1 × 3 = 4 なので、黒板の 2 次式の判別式はいつも 4 です。B は 5² − 4 × 6 = 1、C は 6² − 4 × 2 × 3 = 12、D は 2² − 4 × 3 = −8 で、どれも現れません。",
+          "A の判別式は 6² − 4 × 8 × 1 = 4 で、実際に作れます。まず(甲)で (x + 1)² + 4(x + 1) + 3 = x² + 6x + 8、次に(乙)で 8x² + 6x + 1 になります。",
+          "答えは A です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "logic-grade12-foundation",
+        "notes": "Invariant-of-operations puzzle on quadratics (shift and coefficient reversal preserve the discriminant); rewritten with original numbers and options."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "logic_grade12_foundation_078",
+      "topic": "logic",
+      "subtopic": "cycle_following_box_strategy_success_count",
+      "tags": [
+        "c:permutation_combination",
+        "c:probability",
+        "m:construction",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade12",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "6 位同學編號 1～6。教室裡有 6 個盒子，也編號 1～6；老師把寫著 1～6 的 6 張號碼卡隨機放進盒子，每盒一張。同學一個一個單獨進教室，每人最多打開 3 個盒子，目標是找到寫著自己號碼的卡；看完要把盒子恢復原狀，出來後也不能和還沒進去的人交談。6 人都找到才算成功。他們事先約定：每個人先打開和自己號碼相同的盒子，看到卡上寫 k，下一個就打開 k 號盒子，如此繼續。在 6! = 720 種放卡方式中，這個約定會成功的有幾種？",
+        "zh-Hans": "6 位同学编号 1～6。教室里有 6 个盒子，也编号 1～6；老师把写着 1～6 的 6 张号码卡随机放进盒子，每盒一张。同学一个一个单独进教室，每人最多打开 3 个盒子，目标是找到写着自己号码的卡；看完要把盒子恢复原状，出来后也不能和还没进去的人交谈。6 人都找到才算成功。他们事先约定：每个人先打开和自己号码相同的盒子，看到卡上写 k，下一个就打开 k 号盒子，如此继续。在 6! = 720 种放卡方式中，这个约定会成功的有几种？",
+        "en": "Six students are numbered 1 to 6. A classroom has 6 boxes, also numbered 1 to 6, and the teacher places 6 cards numbered 1 to 6 into the boxes at random, one per box. The students enter one at a time; each may open at most 3 boxes, trying to find the card with their own number, must leave the boxes as they were, and may not talk to those who have not yet entered. They succeed only if all 6 find their cards. They agree beforehand: each student first opens the box with their own number; on seeing card k, they next open box k, and so on. Of the 6! = 720 ways to place the cards, in how many does this plan succeed?",
+        "ja": "1～6 の番号がついた 6 人の生徒がいます。教室には同じく 1～6 の番号がついた 6 個の箱があり、先生は 1～6 と書かれた 6 枚のカードを無作為に 1 枚ずつ箱に入れます。生徒は 1 人ずつ教室に入り、それぞれ最大 3 個の箱を開けて自分の番号のカードを探します。見終わったら箱は元に戻し、出てきた後もまだ入っていない人とは話せません。6 人全員が見つけたときだけ成功です。事前の約束は「まず自分と同じ番号の箱を開け、カードに k と書いてあれば次は k 番の箱を開ける、を繰り返す」です。6! = 720 通りのカードの入れ方のうち、この約束で成功するのは何通りですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "276"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 3
+      },
+      "answer": {
+        "zh-Hant": "答案是 276。",
+        "zh-Hans": "答案是 276。",
+        "en": "The answer is 276.",
+        "ja": "答えは 276 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "把 i 號盒子裡的卡號記為 σ(i)。i 號同學依序打開 i、σ(i)、σ(σ(i))、⋯ 號盒子，這是沿著 i 所在的「循環」走：因為每個號碼只出現一次，這樣走下去一定會回到 i，而看到卡號 i 的那一刻，正好走完整個循環。",
+          "所以 i 號同學需要打開的盒子數，就等於他所在循環的長度。他找得到 ⇔ 這個循環長度 ≤ 3。6 人全部找到 ⇔ 放卡方式的每一個循環長度都 ≤ 3。",
+          "接著數「把 1～6 拆成長度都不超過 3 的循環」的放法。選定 k 個號碼組成一個循環，排法有 (k − 1)! 種：長度 1、2 各 1 種，長度 3 有 2 種。",
+          "依循環長度分類：六個 1：1 種；一個 2＋四個 1：C(6,2) = 15；兩個 2＋兩個 1：C(6,2) × C(4,2) ÷ 2 = 45；三個 2：C(6,2) × C(4,2) × C(2,2) ÷ 3! = 15；一個 3＋三個 1：C(6,3) × 2 = 40；一個 3＋一個 2＋一個 1：C(6,3) × 2 × C(3,2) = 120；兩個 3：C(6,3) × 2 × 2 ÷ 2 = 40。（除以 2 或 3! 是因為長度相同的循環沒有先後之分。）",
+          "合計 1 + 15 + 45 + 15 + 40 + 120 + 40 = 276 種，成功機率 276/720 = 23/60，約 38%。對照：若每人隨便開 3 盒，每人只有 1/2 的機會，6 人全成功的機會遠小得多（各人互不相關時只有 (1/2)⁶ ≈ 1.6%）。這個約定把大家的成敗綁在同一個循環結構上。",
+          "答案是 276。"
+        ],
+        "zh-Hans": [
+          "把 i 号盒子里的卡号记为 σ(i)。i 号同学依次打开 i、σ(i)、σ(σ(i))、⋯ 号盒子，这是沿着 i 所在的「循环」走：因为每个号码只出现一次，这样走下去一定会回到 i，而看到卡号 i 的那一刻，正好走完整个循环。",
+          "所以 i 号同学需要打开的盒子数，就等于他所在循环的长度。他找得到 ⇔ 这个循环长度 ≤ 3。6 人全部找到 ⇔ 放卡方式的每一个循环长度都 ≤ 3。",
+          "接着数「把 1～6 拆成长度都不超过 3 的循环」的放法。选定 k 个号码组成一个循环，排法有 (k − 1)! 种：长度 1、2 各 1 种，长度 3 有 2 种。",
+          "按循环长度分类：六个 1：1 种；一个 2＋四个 1：C(6,2) = 15；两个 2＋两个 1：C(6,2) × C(4,2) ÷ 2 = 45；三个 2：C(6,2) × C(4,2) × C(2,2) ÷ 3! = 15；一个 3＋三个 1：C(6,3) × 2 = 40；一个 3＋一个 2＋一个 1：C(6,3) × 2 × C(3,2) = 120；两个 3：C(6,3) × 2 × 2 ÷ 2 = 40。（除以 2 或 3! 是因为长度相同的循环没有先后之分。）",
+          "合计 1 + 15 + 45 + 15 + 40 + 120 + 40 = 276 种，成功概率 276/720 = 23/60，约 38%。对照：若每人随便开 3 盒，每人只有 1/2 的机会，6 人全成功的机会小得多（各人互不相关时只有 (1/2)⁶ ≈ 1.6%）。这个约定把大家的成败绑在同一个循环结构上。",
+          "答案是 276。"
+        ],
+        "en": [
+          "Write σ(i) for the card in box i. Student i opens boxes i, σ(i), σ(σ(i)), … in turn, which walks around the cycle containing i. Since each number appears exactly once, the walk must return to i, and the moment card i is seen is exactly when the whole cycle has been walked.",
+          "So the number of boxes student i opens equals the length of the cycle containing i. Student i succeeds exactly when that cycle has length ≤ 3, and all 6 succeed exactly when every cycle of the arrangement has length ≤ 3.",
+          "Now count arrangements whose cycles all have length at most 3. Once k numbers are chosen for one cycle, there are (k − 1)! ways to arrange them: 1 way for length 1 or 2, and 2 ways for length 3.",
+          "By cycle type: six 1s: 1; one 2 and four 1s: C(6,2) = 15; two 2s and two 1s: C(6,2) × C(4,2) ÷ 2 = 45; three 2s: C(6,2) × C(4,2) × C(2,2) ÷ 3! = 15; one 3 and three 1s: C(6,3) × 2 = 40; one 3, one 2, one 1: C(6,3) × 2 × C(3,2) = 120; two 3s: C(6,3) × 2 × 2 ÷ 2 = 40. (We divide by 2 or 3! because cycles of the same length are not ordered.)",
+          "Total: 1 + 15 + 45 + 15 + 40 + 120 + 40 = 276, a success probability of 276/720 = 23/60, about 38%. For comparison, if each opens 3 boxes at random, each has only a 1/2 chance, and if the results were unrelated all six would succeed with probability (1/2)⁶ ≈ 1.6%. The plan ties everyone's success to the same cycle structure.",
+          "The answer is 276."
+        ],
+        "ja": [
+          "i 番の箱に入っているカードの番号を σ(i) とします。i 番の生徒は i、σ(i)、σ(σ(i))、⋯ 番の箱を順に開けるので、i を含む「巡回」をたどることになります。各番号は 1 回ずつしか現れないので必ず i に戻り、カード i を見た瞬間がちょうど巡回を 1 周したときです。",
+          "よって i 番の生徒が開ける箱の数は、i を含む巡回の長さに等しく、見つけられるのはその長さが 3 以下のときです。6 人全員が成功するのは、入れ方のすべての巡回の長さが 3 以下のときです。",
+          "次に、1～6 を長さ 3 以下の巡回に分ける入れ方を数えます。k 個の番号で 1 つの巡回を作る並べ方は (k − 1)! 通りで、長さ 1、2 は 1 通り、長さ 3 は 2 通りです。",
+          "巡回の長さで場合分けすると、1 が 6 つ：1 通り。2 が 1 つと 1 が 4 つ：C(6,2) = 15。2 が 2 つと 1 が 2 つ：C(6,2) × C(4,2) ÷ 2 = 45。2 が 3 つ：C(6,2) × C(4,2) × C(2,2) ÷ 3! = 15。3 が 1 つと 1 が 3 つ：C(6,3) × 2 = 40。3、2、1 が 1 つずつ：C(6,3) × 2 × C(3,2) = 120。3 が 2 つ：C(6,3) × 2 × 2 ÷ 2 = 40。（2 や 3! で割るのは、同じ長さの巡回には順番がないからです。）",
+          "合計 1 + 15 + 45 + 15 + 40 + 120 + 40 = 276 通りで、成功確率は 276/720 = 23/60、約 38% です。比較すると、各自が無作為に 3 箱開ければ 1 人あたり 1/2 で、結果が互いに無関係なら 6 人全員の成功は (1/2)⁶ ≈ 1.6% しかありません。この約束は全員の成否を同じ巡回の構造に結びつけています。",
+          "答えは 276 です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "logic-grade12-foundation",
+        "notes": "Small version of the 100-prisoners cycle-following strategy; success reduced to all cycles of length at most 3 and counted by cycle type."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "logic_grade12_foundation_079",
+      "topic": "logic",
+      "subtopic": "polynomial_sign_changes_minimum_real_roots",
+      "tags": [
+        "c:polynomial",
+        "c:function",
+        "m:estimate_bound",
+        "m:construction"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade12",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "f(x) 是一個 6 次實係數多項式，最高次項係數是正數。已知 f(0) < 0、f(1) > 0、f(2) < 0、f(3) > 0。只根據這些條件，方程式 f(x) = 0 的實根（重根按重數計算）一定至少有幾個？",
+        "zh-Hans": "f(x) 是一个 6 次实系数多项式，最高次项系数是正数。已知 f(0) < 0、f(1) > 0、f(2) < 0、f(3) > 0。只根据这些条件，方程 f(x) = 0 的实根（重根按重数计算）一定至少有几个？",
+        "en": "f(x) is a polynomial of degree 6 with real coefficients and a positive leading coefficient. It is known that f(0) < 0, f(1) > 0, f(2) < 0 and f(3) > 0. Based only on this, at least how many real roots (counted with multiplicity) must f(x) = 0 have?",
+        "ja": "f(x) は最高次の係数が正の、実数係数の 6 次多項式です。f(0) < 0、f(1) > 0、f(2) < 0、f(3) > 0 がわかっています。これだけから、方程式 f(x) = 0 の実数解（重解は重複度だけ数える）は少なくとも何個あると言えますか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "4"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 1
+      },
+      "answer": {
+        "zh-Hant": "答案是 4。",
+        "zh-Hans": "答案是 4。",
+        "en": "The answer is 4.",
+        "ja": "答えは 4 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "多項式是連續函數。相鄰兩點的函數值一正一負時，由勘根定理，兩點之間至少有一個實根：(0, 1)、(1, 2)、(2, 3) 各至少一個，共至少 3 個。",
+          "再看最左邊：次數 6 是偶數、最高次項係數為正，x 往負方向越來越小時 f(x) 會變得非常大（正的），而 f(0) < 0，所以在 0 的左邊還有一次由正變負，(−∞, 0) 也至少有一個實根。至少 4 個。",
+          "右邊 f(3) > 0 而 x 很大時 f(x) 也是正的，沒有被迫的變號。另外，實係數多項式的虛根成對（共軛）出現，6 個根（按重數）中虛根個數是偶數，所以實根個數也是偶數：可能是 4 或 6。",
+          "4 個真的可能發生：取 f(x) = (x + 1)(x − ½)(x − 3/2)(x − 5/2)(x² + 1)，它是 6 次、最高次項係數 1。f(0) = 1 × (−½) × (−3/2) × (−5/2) × 1 = −15/8 < 0；f(1) = 2 × ½ × (−½) × (−3/2) × 2 = 3/2 > 0；f(2) = 3 × 3/2 × ½ × (−½) × 5 = −45/8 < 0；f(3) = 4 × 5/2 × 3/2 × ½ × 10 = 75 > 0。條件全部符合，而 x² + 1 = 0 沒有實根，所以它恰好有 4 個實根。",
+          "所以實根一定至少有 4 個（而且不能保證更多），答案是 4。"
+        ],
+        "zh-Hans": [
+          "多项式是连续函数。相邻两点的函数值一正一负时，由零点存在定理，两点之间至少有一个实根：(0, 1)、(1, 2)、(2, 3) 各至少一个，共至少 3 个。",
+          "再看最左边：次数 6 是偶数、最高次项系数为正，x 往负方向越来越小时 f(x) 会变得非常大（正的），而 f(0) < 0，所以在 0 的左边还有一次由正变负，(−∞, 0) 也至少有一个实根。至少 4 个。",
+          "右边 f(3) > 0 而 x 很大时 f(x) 也是正的，没有被迫的变号。另外，实系数多项式的虚根成对（共轭）出现，6 个根（按重数）中虚根个数是偶数，所以实根个数也是偶数：可能是 4 或 6。",
+          "4 个确实可能发生：取 f(x) = (x + 1)(x − ½)(x − 3/2)(x − 5/2)(x² + 1)，它是 6 次、最高次项系数 1。f(0) = 1 × (−½) × (−3/2) × (−5/2) × 1 = −15/8 < 0；f(1) = 2 × ½ × (−½) × (−3/2) × 2 = 3/2 > 0；f(2) = 3 × 3/2 × ½ × (−½) × 5 = −45/8 < 0；f(3) = 4 × 5/2 × 3/2 × ½ × 10 = 75 > 0。条件全部符合，而 x² + 1 = 0 没有实根，所以它恰好有 4 个实根。",
+          "所以实根一定至少有 4 个（而且不能保证更多），答案是 4。"
+        ],
+        "en": [
+          "A polynomial is continuous. When the values at two neighbouring points have opposite signs, the intermediate value theorem gives at least one real root between them: one each in (0, 1), (1, 2) and (2, 3), so at least 3.",
+          "Now look far to the left: the degree 6 is even and the leading coefficient is positive, so f(x) becomes very large and positive as x goes far in the negative direction, while f(0) < 0. So there is another sign change and at least one root in (−∞, 0). That makes at least 4.",
+          "On the right, f(3) > 0 and f(x) is positive for large x, so no sign change is forced. Also, non-real roots of a real polynomial come in conjugate pairs, so among the 6 roots (with multiplicity) the number of non-real ones is even, and the number of real roots is even too: 4 or 6.",
+          "Exactly 4 really can happen: take f(x) = (x + 1)(x − ½)(x − 3/2)(x − 5/2)(x² + 1), of degree 6 with leading coefficient 1. f(0) = 1 × (−½) × (−3/2) × (−5/2) × 1 = −15/8 < 0; f(1) = 2 × ½ × (−½) × (−3/2) × 2 = 3/2 > 0; f(2) = 3 × 3/2 × ½ × (−½) × 5 = −45/8 < 0; f(3) = 4 × 5/2 × 3/2 × ½ × 10 = 75 > 0. All conditions hold, and x² + 1 = 0 has no real roots, so this f has exactly 4 real roots.",
+          "So there must be at least 4 real roots, and no more can be guaranteed. The answer is 4."
+        ],
+        "ja": [
+          "多項式は連続関数です。となり合う 2 点で値の符号が異なれば、中間値の定理によりその間に少なくとも 1 つ実数解があります。(0, 1)、(1, 2)、(2, 3) に 1 つずつで、少なくとも 3 個です。",
+          "左端を見ます。次数 6 は偶数で最高次の係数は正なので、x を負の方向に大きくすると f(x) は非常に大きな正の値になります。一方 f(0) < 0 なので、0 の左側にもう 1 回符号の変化があり、(−∞, 0) にも少なくとも 1 つ解があります。少なくとも 4 個です。",
+          "右側は f(3) > 0 で、x が大きいときも f(x) は正なので、符号の変化は強制されません。また実数係数多項式の虚数解は共役の組で現れるので、6 個の解（重複度込み）のうち虚数解の個数は偶数で、実数解の個数も偶数、つまり 4 か 6 です。",
+          "4 個の場合が実際にあります。f(x) = (x + 1)(x − ½)(x − 3/2)(x − 5/2)(x² + 1) は最高次の係数 1 の 6 次式で、f(0) = 1 × (−½) × (−3/2) × (−5/2) × 1 = −15/8 < 0、f(1) = 2 × ½ × (−½) × (−3/2) × 2 = 3/2 > 0、f(2) = 3 × 3/2 × ½ × (−½) × 5 = −45/8 < 0、f(3) = 4 × 5/2 × 3/2 × ½ × 10 = 75 > 0 と条件をすべて満たし、x² + 1 = 0 は実数解をもたないので、実数解はちょうど 4 個です。",
+          "よって実数解は必ず少なくとも 4 個あり、それ以上は保証できません。答えは 4 です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "logic-grade12-foundation",
+        "notes": "Lower bound on real roots from sign data, end behaviour and conjugate pairing, with an explicit construction attaining the bound."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "logic_grade12_foundation_080",
+      "topic": "logic",
+      "subtopic": "three_way_duel_weakest_should_miss",
+      "tags": [
+        "c:probability",
+        "c:game_theory",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade12",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "甲、乙、丙三人玩水球對決，被水球打中就出局。依甲、乙、丙的順序輪流丟（出局的人跳過），一直循環到只剩一人為止。輪到的人可以瞄準一位還沒出局的對手，或故意丟向空中（不會打中任何人）。甲每次命中的機率是 1/3，乙是 2/3，丙一定命中，各次互相獨立。乙、丙的作法固定：只要另外兩人都還在，就瞄準其中命中率較高的那一位；只剩兩人時就瞄準對方。甲知道這一切，並採取讓自己成為最後唯一留下的人的機率最大的作法。這個最大機率寫成最簡分數 p/q，求 p + q。",
+        "zh-Hans": "甲、乙、丙三人玩水球对决，被水球打中就出局。按甲、乙、丙的顺序轮流丢（出局的人跳过），一直循环到只剩一人为止。轮到的人可以瞄准一位还没出局的对手，或故意丢向空中（不会打中任何人）。甲每次命中的概率是 1/3，乙是 2/3，丙一定命中，各次相互独立。乙、丙的做法固定：只要另外两人都还在，就瞄准其中命中率较高的那一位；只剩两人时就瞄准对方。甲知道这一切，并采取让自己成为最后唯一留下的人的概率最大的做法。这个最大概率写成最简分数 p/q，求 p + q。",
+        "en": "A, B and C hold a water-balloon duel; anyone hit is out. They throw in the order A, B, C (skipping anyone who is out), round and round until one person is left. On a turn a player may aim at any opponent still in, or deliberately throw into the air (hitting no one). A hits with probability 1/3, B with probability 2/3, and C always hits; all throws are independent. B and C follow fixed rules: while both others are in, aim at the one with the higher hit rate; with only two left, aim at the other. A knows all this and plays to maximise the probability of being the last one left. Write this maximum probability in lowest terms as p/q. Find p + q.",
+        "ja": "甲、乙、丙の 3 人が水風船で対決し、当たった人は脱落します。甲、乙、丙の順に（脱落者はとばして）1 人になるまで繰り返し投げます。手番の人はまだ残っている相手 1 人をねらうか、わざと空に投げる（だれにも当たらない）ことができます。甲が当てる確率は 1/3、乙は 2/3、丙は必ず当て、各回は独立です。乙と丙のやり方は決まっていて、ほかの 2 人が残っている間は命中率の高いほうをねらい、2 人になったら相手をねらいます。甲はすべてを知っていて、自分が最後の 1 人になる確率が最大になるように行動します。その最大の確率を既約分数 p/q で表すとき、p + q を求めなさい。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "88"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 88。",
+        "zh-Hans": "答案是 88。",
+        "en": "The answer is 88.",
+        "ja": "答えは 88 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "先算兩人對決。甲對乙、甲先丟：甲勝的機率 x 滿足「甲先命中」或「甲沒中、乙也沒中後回到原狀」，x = 1/3 + (2/3)(1/3)x，得 x = 3/7。甲對乙、乙先丟：甲要先熬過乙那一球（機率 1/3）才變成甲先丟，甲勝 (1/3)(3/7) = 1/7。甲對丙、甲先丟：甲沒中就會被丙打中，甲勝 1/3。（兩人對決時，甲若丟向空中，只是讓對方多丟一球，甲之後的處境不會變好，所以對決時甲一定瞄準對方。）",
+          "甲第一球丟向空中：乙會瞄準丙（命中率較高）。乙命中（2/3）→ 甲乙對決、輪到甲先丟，甲勝 3/7；乙沒中（1/3）→ 丙瞄準乙並打中，變成甲對丙、輪到甲，甲勝 1/3。合計 (2/3)(3/7) + (1/3)(1/3) = 2/7 + 1/9 = 25/63。",
+          "甲瞄準丙：命中（1/3）→ 剩甲乙、輪到乙先丟，甲勝 1/7；沒中（2/3）→ 接下來和丟向空中一樣，25/63。合計 (1/3)(1/7) + (2/3)(25/63) = 9/189 + 50/189 = 59/189。",
+          "甲瞄準乙：命中（1/3）→ 剩甲丙、輪到丙，丙一定打中甲，甲勝 0；沒中（2/3）→ 25/63。合計 (2/3)(25/63) = 50/189。",
+          "比較：25/63 = 75/189，大於 59/189 和 50/189。命中率最低的甲反而應該故意丟空：只要乙、丙都還在，他們會先互相瞄準，甲不會成為目標；如果甲打倒其中一人，自己就成了剩下那人的唯一目標，而且還得讓對方先丟。",
+          "最大機率是 25/63，p + q = 25 + 63 = 88。"
+        ],
+        "zh-Hans": [
+          "先算两人对决。甲对乙、甲先丢：甲胜的概率 x 满足「甲先命中」或「甲没中、乙也没中后回到原状」，x = 1/3 + (2/3)(1/3)x，得 x = 3/7。甲对乙、乙先丢：甲要先熬过乙那一球（概率 1/3）才变成甲先丢，甲胜 (1/3)(3/7) = 1/7。甲对丙、甲先丢：甲没中就会被丙打中，甲胜 1/3。（两人对决时，甲若丢向空中，只是让对方多丢一球，甲之后的处境不会变好，所以对决时甲一定瞄准对方。）",
+          "甲第一球丢向空中：乙会瞄准丙（命中率较高）。乙命中（2/3）→ 甲乙对决、轮到甲先丢，甲胜 3/7；乙没中（1/3）→ 丙瞄准乙并打中，变成甲对丙、轮到甲，甲胜 1/3。合计 (2/3)(3/7) + (1/3)(1/3) = 2/7 + 1/9 = 25/63。",
+          "甲瞄准丙：命中（1/3）→ 剩甲乙、轮到乙先丢，甲胜 1/7；没中（2/3）→ 接下来和丢向空中一样，25/63。合计 (1/3)(1/7) + (2/3)(25/63) = 9/189 + 50/189 = 59/189。",
+          "甲瞄准乙：命中（1/3）→ 剩甲丙、轮到丙，丙一定打中甲，甲胜 0；没中（2/3）→ 25/63。合计 (2/3)(25/63) = 50/189。",
+          "比较：25/63 = 75/189，大于 59/189 和 50/189。命中率最低的甲反而应该故意丢空：只要乙、丙都还在，他们会先互相瞄准，甲不会成为目标；如果甲打倒其中一人，自己就成了剩下那人的唯一目标，而且还得让对方先丢。",
+          "最大概率是 25/63，p + q = 25 + 63 = 88。"
+        ],
+        "en": [
+          "First the two-person duels. A vs B with A first: A's winning probability x satisfies 'A hits first' or 'A misses, B misses, and we are back where we started', so x = 1/3 + (2/3)(1/3)x, giving x = 3/7. A vs B with B first: A must survive B's throw (probability 1/3) and then throws first, so A wins with (1/3)(3/7) = 1/7. A vs C with A first: if A misses, C hits him, so A wins with 1/3. (In a two-person duel, throwing into the air only gives the opponent an extra throw and never improves A's position, so A always aims at the opponent.)",
+          "A throws into the air: B aims at C (the higher hit rate). If B hits (2/3), it is A vs B with A to throw, and A wins with 3/7; if B misses (1/3), C aims at B and hits, leaving A vs C with A to throw, and A wins with 1/3. Total (2/3)(3/7) + (1/3)(1/3) = 2/7 + 1/9 = 25/63.",
+          "A aims at C: if he hits (1/3), it is A vs B with B to throw, and A wins with 1/7; if he misses (2/3), things continue as after throwing into the air: 25/63. Total (1/3)(1/7) + (2/3)(25/63) = 9/189 + 50/189 = 59/189.",
+          "A aims at B: if he hits (1/3), it is A vs C with C to throw, and C surely hits A: 0; if he misses (2/3): 25/63. Total (2/3)(25/63) = 50/189.",
+          "Compare: 25/63 = 75/189 beats 59/189 and 50/189. The weakest player should deliberately miss: while B and C are both in they aim at each other, not at A; if A knocks one of them out, he becomes the only target of the other, who also gets to throw first.",
+          "The maximum probability is 25/63, so p + q = 25 + 63 = 88."
+        ],
+        "ja": [
+          "まず 2 人の対決を計算します。甲対乙で甲が先なら、甲の勝つ確率 x は「甲が先に当てる」か「甲も乙も外して元に戻る」なので x = 1/3 + (2/3)(1/3)x、よって x = 3/7 です。甲対乙で乙が先なら、乙の 1 球を生き残って（確率 1/3）から甲が先になるので (1/3)(3/7) = 1/7。甲対丙で甲が先なら、外せば丙に当てられるので 1/3 です。（2 人の対決で甲が空に投げても、相手に 1 球多く投げさせるだけで甲の状況はよくならないので、対決では甲は必ず相手をねらいます。）",
+          "甲が最初に空へ投げる場合：乙は丙（命中率が高いほう）をねらいます。乙が当てれば（2/3）甲対乙で甲が先、甲の勝ちは 3/7。乙が外せば（1/3）丙が乙をねらって当て、甲対丙で甲の手番、甲の勝ちは 1/3。合計 (2/3)(3/7) + (1/3)(1/3) = 2/7 + 1/9 = 25/63 です。",
+          "甲が丙をねらう場合：当てれば（1/3）甲と乙が残り乙が先なので 1/7、外せば（2/3）空に投げたのと同じで 25/63。合計 (1/3)(1/7) + (2/3)(25/63) = 9/189 + 50/189 = 59/189 です。",
+          "甲が乙をねらう場合：当てれば（1/3）甲と丙が残り丙の手番で、丙は必ず甲に当てるので 0、外せば（2/3）25/63。合計 (2/3)(25/63) = 50/189 です。",
+          "比べると 25/63 = 75/189 が 59/189、50/189 より大きいです。命中率が最も低い甲は、わざと外すのが最善です。乙と丙が両方残っている間は 2 人が互いをねらい、甲は標的になりません。甲がどちらかを倒すと、自分が残った人の唯一の標的になり、しかも相手が先に投げます。",
+          "最大の確率は 25/63 で、p + q = 25 + 63 = 88 です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "logic-grade12-foundation",
+        "notes": "Classic truel (three-way duel) recast as a water-balloon game with fixed opponent rules; exact probabilities computed for each first move."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "logic_grade12_foundation_081",
+      "topic": "logic",
+      "subtopic": "iterated_strict_dominance_three_by_three",
+      "tags": [
+        "c:game_theory",
+        "c:logic_deduction",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade12",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "甲、乙兩家店各自同時從三種促銷方案中選一種，只選一次。結果用（甲的獲利, 乙的獲利）表示，單位是萬元：\n甲選 X 時，乙選 P、Q、R 分別是 (3, 5)、(6, 1)、(7, 3)；\n甲選 Y 時，乙選 P、Q、R 分別是 (5, 4)、(4, 2)、(6, 3)；\n甲選 Z 時，乙選 P、Q、R 分別是 (4, 1)、(9, 5)、(2, 7)。\n兩家都知道這張表，都只在乎自己的獲利，都絕不選「不論對方怎麼選，都比自己另一個方案賺得少」的方案；而且彼此都知道對方也這樣想，對方也知道自己知道，一直下去。最後兩家的獲利合計是幾萬元？",
+        "zh-Hans": "甲、乙两家店各自同时从三种促销方案中选一种，只选一次。结果用（甲的获利, 乙的获利）表示，单位是万元：\n甲选 X 时，乙选 P、Q、R 分别是 (3, 5)、(6, 1)、(7, 3)；\n甲选 Y 时，乙选 P、Q、R 分别是 (5, 4)、(4, 2)、(6, 3)；\n甲选 Z 时，乙选 P、Q、R 分别是 (4, 1)、(9, 5)、(2, 7)。\n两家都知道这张表，都只在乎自己的获利，都绝不选「不论对方怎么选，都比自己另一个方案赚得少」的方案；而且彼此都知道对方也这样想，对方也知道自己知道，一直下去。最后两家的获利合计是几万元？",
+        "en": "Two shops, A and B, each simultaneously choose one of three promotions, once. Outcomes are written as (A's profit, B's profit) in units of 10,000 dollars:\nif A chooses X and B chooses P, Q, R: (3, 5), (6, 1), (7, 3);\nif A chooses Y: (5, 4), (4, 2), (6, 3);\nif A chooses Z: (4, 1), (9, 5), (2, 7).\nBoth know this table, care only about their own profit, and never choose an option that earns less than one of their other options whatever the rival does; moreover each knows the other reasons this way, knows that the other knows, and so on. What is the total profit of the two shops in the end?",
+        "ja": "甲と乙の 2 店が、3 つの販促案から同時に 1 つずつ、1 回だけ選びます。結果を（甲の利益, 乙の利益）で表します（単位は万元）。\n甲が X のとき、乙が P、Q、R なら (3, 5)、(6, 1)、(7, 3)。\n甲が Y のとき、乙が P、Q、R なら (5, 4)、(4, 2)、(6, 3)。\n甲が Z のとき、乙が P、Q、R なら (4, 1)、(9, 5)、(2, 7)。\n両店ともこの表を知っていて、自分の利益だけを気にし、「相手がどれを選んでも自分の別の案より利益が少ない」案は決して選びません。さらに互いに相手もそう考えることを知っており、相手が知っていることも知っている、というように続きます。最終的に 2 店の利益の合計は何万元ですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "9"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 1
+      },
+      "answer": {
+        "zh-Hant": "答案是 9。",
+        "zh-Hans": "答案是 9。",
+        "en": "The answer is 9.",
+        "ja": "答えは 9 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "若一個方案「不論對方選什麼，都比自己另一個方案賺得少」，就說它被壓制，理性的店不會選。先逐一檢查誰被壓制。",
+          "甲一開始：依乙選 P、Q、R，X 給甲 (3, 6, 7)、Y 給 (5, 4, 6)、Z 給 (4, 9, 2)。兩兩比較都各有輸贏，甲沒有被壓制的方案。乙一開始：依甲選 X、Y、Z，R 給乙 (3, 3, 7)，Q 給乙 (1, 2, 5)，R 每一種情形都比 Q 多，所以乙不會選 Q。（P 給乙 (5, 4, 1)，和 R 互有輸贏。）",
+          "甲知道乙不選 Q，只要比較 P、R 兩欄：X 給甲 (3, 7)、Y 給 (5, 6)、Z 給 (4, 2)。Y 對 Z 是 5 > 4、6 > 2，所以甲不會選 Z。（X 與 Y 仍互有輸贏。）",
+          "乙知道甲只會選 X 或 Y：P 給乙 (5, 4)，R 給乙 (3, 3)，P 兩種情形都比較多，乙選 P。",
+          "甲知道乙選 P：X 得 3、Y 得 5，甲選 Y。結果是（Y, P），獲利 (5, 4)。",
+          "檢查：甲選 Y 時，乙改選 Q 或 R 只得 2 或 3，少於 4；乙選 P 時，甲改選 X 或 Z 只得 3 或 4，少於 5。兩家都不想單方面改變。合計 5 + 4 = 9 萬元。"
+        ],
+        "zh-Hans": [
+          "若一个方案「不论对方选什么，都比自己另一个方案赚得少」，就说它被压制（严格劣势），理性的店不会选。先逐一检查谁被压制。",
+          "甲一开始：按乙选 P、Q、R，X 给甲 (3, 6, 7)、Y 给 (5, 4, 6)、Z 给 (4, 9, 2)。两两比较都各有输赢，甲没有被压制的方案。乙一开始：按甲选 X、Y、Z，R 给乙 (3, 3, 7)，Q 给乙 (1, 2, 5)，R 每一种情形都比 Q 多，所以乙不会选 Q。（P 给乙 (5, 4, 1)，和 R 互有输赢。）",
+          "甲知道乙不选 Q，只要比较 P、R 两栏：X 给甲 (3, 7)、Y 给 (5, 6)、Z 给 (4, 2)。Y 对 Z 是 5 > 4、6 > 2，所以甲不会选 Z。（X 与 Y 仍互有输赢。）",
+          "乙知道甲只会选 X 或 Y：P 给乙 (5, 4)，R 给乙 (3, 3)，P 两种情形都比较多，乙选 P。",
+          "甲知道乙选 P：X 得 3、Y 得 5，甲选 Y。结果是（Y, P），获利 (5, 4)。",
+          "检查：甲选 Y 时，乙改选 Q 或 R 只得 2 或 3，少于 4；乙选 P 时，甲改选 X 或 Z 只得 3 或 4，少于 5。两家都不想单方面改变。合计 5 + 4 = 9 万元。"
+        ],
+        "en": [
+          "Call an option dominated if, whatever the rival chooses, it earns less than some other option of one's own; a rational shop never picks it. Check for dominated options step by step.",
+          "A at the start: against B's P, Q, R, X gives A (3, 6, 7), Y gives (5, 4, 6), Z gives (4, 9, 2). Every pair wins somewhere and loses somewhere, so A has no dominated option. B at the start: against A's X, Y, Z, R gives B (3, 3, 7) and Q gives (1, 2, 5); R beats Q in every case, so B never chooses Q. (P gives B (5, 4, 1), which neither beats nor loses to R in every case.)",
+          "A knows B will not choose Q, so only columns P and R matter: X gives A (3, 7), Y gives (5, 6), Z gives (4, 2). Y beats Z in both (5 > 4, 6 > 2), so A never chooses Z. (X and Y still each win somewhere.)",
+          "B knows A will choose only X or Y: P gives B (5, 4) and R gives (3, 3). P is better in both cases, so B chooses P.",
+          "A knows B chooses P: X earns 3 and Y earns 5, so A chooses Y. The outcome is (Y, P) with profits (5, 4).",
+          "Check: with A on Y, B switching to Q or R earns 2 or 3, less than 4; with B on P, A switching to X or Z earns 3 or 4, less than 5. Neither wants to switch alone. The total is 5 + 4 = 9."
+        ],
+        "ja": [
+          "「相手が何を選んでも、自分の別の案より利益が少ない」案を、支配される案と呼びます。合理的な店はそれを選びません。順に調べます。",
+          "最初の甲：乙の P、Q、R に対して X は甲に (3, 6, 7)、Y は (5, 4, 6)、Z は (4, 9, 2) を与えます。どの 2 つを比べても勝ち負けがあるので、甲に支配される案はありません。最初の乙：甲の X、Y、Z に対して R は乙に (3, 3, 7)、Q は (1, 2, 5) を与え、R はすべての場合で Q より多いので、乙は Q を選びません。（P は乙に (5, 4, 1) で、R とは勝ち負けがあります。）",
+          "甲は乙が Q を選ばないと知っているので、P と R の列だけを比べます。X は甲に (3, 7)、Y は (5, 6)、Z は (4, 2) で、Y は Z に対して 5 > 4、6 > 2 なので、甲は Z を選びません。（X と Y はまだ勝ち負けがあります。）",
+          "乙は甲が X か Y しか選ばないと知っています。P は乙に (5, 4)、R は (3, 3) で、P がどちらの場合も多いので乙は P を選びます。",
+          "甲は乙が P を選ぶと知っているので、X なら 3、Y なら 5 で、Y を選びます。結果は（Y, P）、利益は (5, 4) です。",
+          "確認：甲が Y のとき乙が Q や R に変えると 2 や 3 で 4 より少なく、乙が P のとき甲が X や Z に変えると 3 や 4 で 5 より少ないので、どちらも単独で変えたくありません。合計は 5 + 4 = 9 万元です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "logic-grade12-foundation",
+        "notes": "Iterated elimination of strictly dominated strategies on an original 3 by 3 payoff table, requiring four alternating rounds."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "logic_grade12_foundation_082",
+      "topic": "logic",
+      "subtopic": "minimum_cost_network_cycle_rule",
+      "tags": [
+        "c:graph_theory",
+        "c:logic_deduction",
+        "m:extremal"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade12",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "六個村莊 A、B、C、D、E、F 之間要鋪設光纖。可以鋪的路段與費用（百萬元）如下：A–B 8、A–C 3、B–C 5、B–D 6、C–D 9、C–E 7、D–E 4、D–F 10、E–F 2、B–F 11。要從中選一些路段鋪設，使任兩個村莊之間都能經由鋪好的路段相通。總費用最少是多少百萬元？",
+        "zh-Hans": "六个村庄 A、B、C、D、E、F 之间要铺设光纤。可以铺的路段与费用（百万元）如下：A–B 8、A–C 3、B–C 5、B–D 6、C–D 9、C–E 7、D–E 4、D–F 10、E–F 2、B–F 11。要从中选一些路段铺设，使任两个村庄之间都能经由铺好的路段相通。总费用最少是多少百万元？",
+        "en": "Optical fibre is to be laid between six villages A, B, C, D, E, F. The possible links and their costs (in millions) are: A–B 8, A–C 3, B–C 5, B–D 6, C–D 9, C–E 7, D–E 4, D–F 10, E–F 2, B–F 11. Some links are to be chosen so that any two villages are connected through the chosen links. What is the minimum total cost, in millions?",
+        "ja": "6 つの村 A、B、C、D、E、F の間に光ファイバーを敷きます。敷ける区間と費用（百万元）は A–B 8、A–C 3、B–C 5、B–D 6、C–D 9、C–E 7、D–E 4、D–F 10、E–F 2、B–F 11 です。いくつかの区間を選んで敷き、どの 2 つの村も敷いた区間を通ってつながるようにします。費用の合計は最小で何百万元ですか。"
+      },
+      "answerMode": "integer_input",
+      "correctAnswer": {
+        "type": "integer",
+        "value": "20"
+      },
+      "inputConstraints": {
+        "allowNegative": false,
+        "maxDigits": 2
+      },
+      "answer": {
+        "zh-Hant": "答案是 20。",
+        "zh-Hans": "答案是 20。",
+        "en": "The answer is 20.",
+        "ja": "答えは 20 です。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "最便宜的連法一定沒有迴路：若鋪好的路段形成迴路，拿掉迴路上任何一段，大家仍然相通，費用卻變少。",
+          "判斷原則：若某一段是某個迴路上最貴的一段，它一定可以不鋪。理由：任何鋪了它的連法，把它拿掉後村莊分成兩群；這個迴路扣掉它之後，剩下的部分仍然從一群繞到另一群，其中一定有一段連接這兩群，換上這一段仍然相通，而且更便宜。",
+          "依費用由小到大考慮：E–F 2 鋪；A–C 3 鋪；D–E 4 鋪；B–C 5 鋪（A、B、C 相通）；B–D 6 鋪（把 {A, B, C} 和 {D, E, F} 連起來，六個村莊全部相通）。",
+          "其餘每一段都和比它便宜的已鋪路段形成迴路，而且是那個迴路上最貴的：C–E 7（迴路 C–B–D–E–C）、A–B 8（A–C–B–A）、C–D 9（C–B–D–C）、D–F 10（D–E–F–D）、B–F 11（B–D–E–F–B）。依上面的原則都可以不鋪。",
+          "被排除的路段都不必鋪，剩下的 5 段恰好讓六個村莊相通、沒有迴路，所以它們就是最便宜的連法。",
+          "總費用最少是 2 + 3 + 4 + 5 + 6 = 20 百萬元。"
+        ],
+        "zh-Hans": [
+          "最便宜的连法一定没有回路：若铺好的路段形成回路，拿掉回路上任何一段，大家仍然相通，费用却变少。",
+          "判断原则：若某一段是某个回路上最贵的一段，它一定可以不铺。理由：任何铺了它的连法，把它拿掉后村庄分成两群；这个回路去掉它之后，剩下的部分仍然从一群绕到另一群，其中一定有一段连接这两群，换上这一段仍然相通，而且更便宜。",
+          "按费用由小到大考虑：E–F 2 铺；A–C 3 铺；D–E 4 铺；B–C 5 铺（A、B、C 相通）；B–D 6 铺（把 {A, B, C} 和 {D, E, F} 连起来，六个村庄全部相通）。",
+          "其余每一段都和比它便宜的已铺路段形成回路，而且是那个回路上最贵的：C–E 7（回路 C–B–D–E–C）、A–B 8（A–C–B–A）、C–D 9（C–B–D–C）、D–F 10（D–E–F–D）、B–F 11（B–D–E–F–B）。按上面的原则都可以不铺。",
+          "被排除的路段都不必铺，剩下的 5 段恰好让六个村庄相通、没有回路，所以它们就是最便宜的连法。",
+          "总费用最少是 2 + 3 + 4 + 5 + 6 = 20 百万元。"
+        ],
+        "en": [
+          "A cheapest network has no cycle: if the chosen links contained a cycle, removing any link of that cycle would keep everything connected and lower the cost.",
+          "Rule: if a link is the most expensive link on some cycle, it never needs to be used. Reason: in any network using it, removing it splits the villages into two groups; the rest of the cycle still runs between the groups, so one of its other links joins the two groups, and using that link instead keeps everything connected at lower cost.",
+          "Consider links from cheapest up: E–F 2, take it; A–C 3, take it; D–E 4, take it; B–C 5, take it (A, B, C connected); B–D 6, take it (joining {A, B, C} with {D, E, F}, so all six villages are connected).",
+          "Every remaining link forms a cycle with cheaper links already taken and is the most expensive on that cycle: C–E 7 (cycle C–B–D–E–C), A–B 8 (A–C–B–A), C–D 9 (C–B–D–C), D–F 10 (D–E–F–D), B–F 11 (B–D–E–F–B). By the rule, none of them is needed.",
+          "With all excluded links unnecessary, the 5 remaining links connect all six villages with no cycle, so they form the cheapest network.",
+          "The minimum total cost is 2 + 3 + 4 + 5 + 6 = 20 million."
+        ],
+        "ja": [
+          "最も安いつなぎ方には閉路がありません。閉路があれば、その上の 1 区間を外しても全体はつながったままで、費用は減るからです。",
+          "判断の原則：ある区間が、ある閉路の中で最も高い区間なら、それは敷かなくてよいです。理由：それを使うつなぎ方からそれを外すと村は 2 つのグループに分かれますが、閉路の残りの部分は 2 グループの間を通っているので、そのうちの 1 区間が 2 グループを結びます。それに取りかえれば全体はつながったままで、より安くなります。",
+          "費用の安い順に見ていきます。E–F 2 を敷く、A–C 3 を敷く、D–E 4 を敷く、B–C 5 を敷く（A、B、C がつながる）、B–D 6 を敷く（{A, B, C} と {D, E, F} がつながり、6 村すべてがつながる）。",
+          "残りの区間はどれも、より安い敷設済みの区間と閉路を作り、その閉路で最も高い区間です。C–E 7（閉路 C–B–D–E–C）、A–B 8（A–C–B–A）、C–D 9（C–B–D–C）、D–F 10（D–E–F–D）、B–F 11（B–D–E–F–B）。原則により、どれも敷かなくてかまいません。",
+          "除外した区間はすべて不要で、残る 5 区間はちょうど 6 村を閉路なしにつなぐので、これが最も安いつなぎ方です。",
+          "費用の合計の最小値は 2 + 3 + 4 + 5 + 6 = 20 百万元です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "logic-grade12-foundation",
+        "notes": "Minimum spanning tree on an original 6-vertex weighted graph, justified by the cycle property rather than quoted as an algorithm."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "logic_grade12_foundation_083",
+      "topic": "logic",
+      "subtopic": "pairwise_independence_not_mutual",
+      "tags": [
+        "c:probability",
+        "c:logic_deduction",
+        "m:construction"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade12",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "A、B、C 是同一個試驗中的三個事件，機率都大於 0。下列哪一個敘述是錯誤的？",
+        "zh-Hans": "A、B、C 是同一个试验中的三个事件，概率都大于 0。下列哪一个叙述是错误的？",
+        "en": "A, B and C are events of the same experiment, each with positive probability. Which statement is false?",
+        "ja": "A、B、C は同じ試行における 3 つの事象で、どの確率も 0 より大きいとします。次のうち誤っているものはどれですか。"
+      },
+      "answerMode": "multiple_choice",
+      "options": {
+        "A": {
+          "zh-Hant": "若 A、B 獨立，則 A 與 B 的餘事件 B′ 也獨立，即 P(A ∩ B′) = P(A)P(B′)",
+          "zh-Hans": "若 A、B 相互独立，则 A 与 B 的对立事件 B̄ 也相互独立，即 P(A ∩ B̄) = P(A)P(B̄)",
+          "en": "If A and B are independent, then A and the complement B′ are independent: P(A ∩ B′) = P(A)P(B′)",
+          "ja": "A と B が独立ならば、A と B の余事象 B̄ も独立、つまり P(A ∩ B̄) = P(A)P(B̄) である"
+        },
+        "B": {
+          "zh-Hant": "若 A、B 互斥（不會同時發生），則 A、B 一定不獨立，即 P(A ∩ B) ≠ P(A)P(B)",
+          "zh-Hans": "若 A、B 互斥（不会同时发生），则 A、B 一定不相互独立，即 P(A ∩ B) ≠ P(A)P(B)",
+          "en": "If A and B are mutually exclusive (cannot both occur), then they are not independent: P(A ∩ B) ≠ P(A)P(B)",
+          "ja": "A と B が排反（同時には起こらない）ならば、A と B は独立でない、つまり P(A ∩ B) ≠ P(A)P(B) である"
+        },
+        "C": {
+          "zh-Hant": "若 A、B、C 兩兩獨立，則 P(A ∩ B ∩ C) = P(A)P(B)P(C)",
+          "zh-Hans": "若 A、B、C 两两独立，则 P(A ∩ B ∩ C) = P(A)P(B)P(C)",
+          "en": "If A, B, C are pairwise independent, then P(A ∩ B ∩ C) = P(A)P(B)P(C)",
+          "ja": "A、B、C が 2 つずつ独立ならば、P(A ∩ B ∩ C) = P(A)P(B)P(C) である"
+        },
+        "D": {
+          "zh-Hant": "若 P(A | B) = P(A)，則 A、B 獨立，即 P(A ∩ B) = P(A)P(B)",
+          "zh-Hans": "若 P(A | B) = P(A)，则 A、B 相互独立，即 P(A ∩ B) = P(A)P(B)",
+          "en": "If P(A | B) = P(A), then A and B are independent: P(A ∩ B) = P(A)P(B)",
+          "ja": "P(A | B) = P(A) ならば、A と B は独立、つまり P(A ∩ B) = P(A)P(B) である"
+        }
+      },
+      "correctAnswer": {
+        "type": "choice",
+        "value": "C"
+      },
+      "answer": {
+        "zh-Hant": "答案是 C：若 A、B、C 兩兩獨立，則 P(A ∩ B ∩ C) = P(A)P(B)P(C)。",
+        "zh-Hans": "答案是 C：若 A、B、C 两两独立，则 P(A ∩ B ∩ C) = P(A)P(B)P(C)。",
+        "en": "The answer is C: If A, B, C are pairwise independent, then P(A ∩ B ∩ C) = P(A)P(B)P(C).",
+        "ja": "答えは C：A、B、C が 2 つずつ独立ならば、P(A ∩ B ∩ C) = P(A)P(B)P(C) である。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "A 正確：P(A ∩ B′) = P(A) − P(A ∩ B) = P(A) − P(A)P(B) = P(A)(1 − P(B)) = P(A)P(B′)。",
+          "B 正確：互斥時 P(A ∩ B) = 0，但 P(A) > 0、P(B) > 0，所以 P(A)P(B) > 0，兩者不相等，A、B 不獨立。",
+          "D 正確：P(A | B) = P(A ∩ B) ÷ P(B) = P(A)，兩邊同乘 P(B) 得 P(A ∩ B) = P(A)P(B)，就是獨立。",
+          "C 錯誤，找反例：擲兩枚公正硬幣。A：第一枚正面；B：第二枚正面；C：兩枚同一面。P(A) = P(B) = P(C) = 1/2。A ∩ B、A ∩ C、B ∩ C 都等於「兩枚都正面」，機率 1/4 = (1/2)(1/2)，所以三者兩兩獨立。",
+          "可是 A ∩ B ∩ C 仍是「兩枚都正面」，機率 1/4，而 P(A)P(B)P(C) = 1/8，不相等。原因是：一旦知道 A、B 都發生，C 就一定發生；兩兩獨立推不出三者合起來也獨立。",
+          "答案是 C。"
+        ],
+        "zh-Hans": [
+          "A 正确：P(A ∩ B̄) = P(A) − P(A ∩ B) = P(A) − P(A)P(B) = P(A)(1 − P(B)) = P(A)P(B̄)。",
+          "B 正确：互斥时 P(A ∩ B) = 0，但 P(A) > 0、P(B) > 0，所以 P(A)P(B) > 0，两者不相等，A、B 不相互独立。",
+          "D 正确：P(A | B) = P(A ∩ B) ÷ P(B) = P(A)，两边同乘 P(B) 得 P(A ∩ B) = P(A)P(B)，就是相互独立。",
+          "C 错误，找反例：掷两枚均匀硬币。A：第一枚正面；B：第二枚正面；C：两枚同一面。P(A) = P(B) = P(C) = 1/2。A ∩ B、A ∩ C、B ∩ C 都等于「两枚都正面」，概率 1/4 = (1/2)(1/2)，所以三者两两独立。",
+          "可是 A ∩ B ∩ C 仍是「两枚都正面」，概率 1/4，而 P(A)P(B)P(C) = 1/8，不相等。原因是：一旦知道 A、B 都发生，C 就一定发生；两两独立推不出三者相互独立。",
+          "答案是 C。"
+        ],
+        "en": [
+          "A is true: P(A ∩ B′) = P(A) − P(A ∩ B) = P(A) − P(A)P(B) = P(A)(1 − P(B)) = P(A)P(B′).",
+          "B is true: for mutually exclusive events P(A ∩ B) = 0, while P(A) > 0 and P(B) > 0 give P(A)P(B) > 0. They differ, so A and B are not independent.",
+          "D is true: P(A | B) = P(A ∩ B) ÷ P(B) = P(A); multiplying by P(B) gives P(A ∩ B) = P(A)P(B), which is independence.",
+          "C is false. Counterexample: toss two fair coins. A: the first is heads; B: the second is heads; C: the two coins show the same face. P(A) = P(B) = P(C) = 1/2. Each of A ∩ B, A ∩ C and B ∩ C is 'both heads', with probability 1/4 = (1/2)(1/2), so the events are pairwise independent.",
+          "But A ∩ B ∩ C is still 'both heads', with probability 1/4, whereas P(A)P(B)P(C) = 1/8. Once A and B both occur, C must occur; pairwise independence does not imply that all three are independent together.",
+          "The answer is C."
+        ],
+        "ja": [
+          "A は正しい：P(A ∩ B̄) = P(A) − P(A ∩ B) = P(A) − P(A)P(B) = P(A)(1 − P(B)) = P(A)P(B̄)。",
+          "B は正しい：排反なら P(A ∩ B) = 0 ですが、P(A) > 0、P(B) > 0 より P(A)P(B) > 0 なので等しくなく、A と B は独立ではありません。",
+          "D は正しい：P(A | B) = P(A ∩ B) ÷ P(B) = P(A) の両辺に P(B) を掛けると P(A ∩ B) = P(A)P(B) で、これが独立の定義です。",
+          "C は誤り。反例：公正な硬貨を 2 枚投げます。A：1 枚目が表、B：2 枚目が表、C：2 枚が同じ面。P(A) = P(B) = P(C) = 1/2 です。A ∩ B、A ∩ C、B ∩ C はどれも「2 枚とも表」で確率 1/4 = (1/2)(1/2) なので、3 つは 2 つずつ独立です。",
+          "しかし A ∩ B ∩ C も「2 枚とも表」で確率 1/4 であり、P(A)P(B)P(C) = 1/8 と等しくありません。A と B がともに起これば C は必ず起こるからで、2 つずつ独立でも 3 つ全体として独立とは限りません。",
+          "答えは C です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "logic-grade12-foundation",
+        "notes": "True/false discrimination about independence, mutual exclusivity and pairwise versus mutual independence, with the standard two-coin counterexample."
+      },
+      "reviewStatus": "ok"
+    },
+    {
+      "id": "logic_grade12_foundation_084",
+      "topic": "logic",
+      "subtopic": "ignorant_host_three_doors_switch",
+      "tags": [
+        "c:probability",
+        "c:logic_deduction",
+        "m:casework"
+      ],
+      "difficulty": "foundation",
+      "levelStage": "grade12",
+      "challengeTier": "foundation",
+      "prompt": {
+        "zh-Hant": "三扇門後面只有一扇有獎品，每扇門有獎品的機會相同。你先選了 1 號門。主持人「不知道」獎品在哪裡，他從 2 號、3 號門中隨機打開一扇（各一半機會），結果後面恰好沒有獎品。在這個情況下，如果你改選另一扇還關著的門，得到獎品的機率是多少？",
+        "zh-Hans": "三扇门后面只有一扇有奖品，每扇门有奖品的机会相同。你先选了 1 号门。主持人「不知道」奖品在哪里，他从 2 号、3 号门中随机打开一扇（各一半机会），结果后面恰好没有奖品。在这个情况下，如果你改选另一扇还关着的门，得到奖品的概率是多少？",
+        "en": "Exactly one of three doors hides a prize, each door equally likely. You pick door 1. The host does NOT know where the prize is; he opens door 2 or door 3 at random (each with probability 1/2), and it happens to show no prize. Given this, if you switch to the other closed door, what is the probability of winning the prize?",
+        "ja": "3 つの扉のうち 1 つだけに賞品があり、どの扉も同じ確からしさです。あなたは 1 番の扉を選びました。司会者は賞品の場所を「知らず」、2 番と 3 番の扉から無作為に（半々の確率で）1 つを開けたところ、たまたま賞品はありませんでした。この状況で、もう 1 つの閉じた扉に変えると、賞品を得る確率はいくらですか。"
+      },
+      "answerMode": "multiple_choice",
+      "options": {
+        "A": {
+          "zh-Hant": "1/3",
+          "zh-Hans": "1/3",
+          "en": "1/3",
+          "ja": "1/3"
+        },
+        "B": {
+          "zh-Hant": "1/2",
+          "zh-Hans": "1/2",
+          "en": "1/2",
+          "ja": "1/2"
+        },
+        "C": {
+          "zh-Hant": "2/3",
+          "zh-Hans": "2/3",
+          "en": "2/3",
+          "ja": "2/3"
+        },
+        "D": {
+          "zh-Hant": "3/4",
+          "zh-Hans": "3/4",
+          "en": "3/4",
+          "ja": "3/4"
+        }
+      },
+      "correctAnswer": {
+        "type": "choice",
+        "value": "B"
+      },
+      "answer": {
+        "zh-Hant": "答案是 B：1/2。",
+        "zh-Hans": "答案是 B：1/2。",
+        "en": "The answer is B: 1/2.",
+        "ja": "答えは B：1/2。"
+      },
+      "solutionSteps": {
+        "zh-Hant": [
+          "獎品在 1、2、3 號門各 1/3；主持人開 2 號或 3 號各 1/2。全部 6 種情形各 1/6，逐一列出。",
+          "獎品在 1 號：開 2 號（空）、開 3 號（空）都會「開到空門」，各 1/6；這兩種情形改選會輸。",
+          "獎品在 2 號：開 2 號會看到獎品，不符合題目所說的情形，排除；開 3 號是空門（1/6），改選 2 號會贏。",
+          "獎品在 3 號：開 3 號看到獎品，排除；開 2 號是空門（1/6），改選 3 號會贏。",
+          "符合「主持人開到空門」的情形共 4 種，機率合計 4/6；其中改選會贏的有 2 種，機率 2/6。所以條件機率是 (2/6) ÷ (4/6) = 1/2。",
+          "和一般的三門問題不同：那裡主持人知道獎品位置、一定開空門，開門不受獎品位置影響，改選贏的機率是 2/3。這裡開到空門本身是一個隨機結果，它讓「獎品在 1 號」的情形相對變得更可能，兩扇門於是一樣好。答案是 B。"
+        ],
+        "zh-Hans": [
+          "奖品在 1、2、3 号门各 1/3；主持人开 2 号或 3 号各 1/2。全部 6 种情形各 1/6，逐一列出。",
+          "奖品在 1 号：开 2 号（空）、开 3 号（空）都会「开到空门」，各 1/6；这两种情形改选会输。",
+          "奖品在 2 号：开 2 号会看到奖品，不符合题目所说的情形，排除；开 3 号是空门（1/6），改选 2 号会赢。",
+          "奖品在 3 号：开 3 号看到奖品，排除；开 2 号是空门（1/6），改选 3 号会赢。",
+          "符合「主持人开到空门」的情形共 4 种，概率合计 4/6；其中改选会赢的有 2 种，概率 2/6。所以条件概率是 (2/6) ÷ (4/6) = 1/2。",
+          "和一般的三门问题不同：那里主持人知道奖品位置、一定开空门，开门不受奖品位置影响，改选赢的概率是 2/3。这里开到空门本身是一个随机结果，它让「奖品在 1 号」的情形相对变得更可能，两扇门于是一样好。答案是 B。"
+        ],
+        "en": [
+          "The prize is behind door 1, 2 or 3 with probability 1/3 each, and the host opens door 2 or 3 with probability 1/2 each. List all 6 cases, each with probability 1/6.",
+          "Prize behind door 1: opening door 2 or door 3 both show an empty door, 1/6 each; switching loses in both.",
+          "Prize behind door 2: opening door 2 reveals the prize, which is not what happened, so discard it; opening door 3 shows an empty door (1/6), and switching to door 2 wins.",
+          "Prize behind door 3: opening door 3 reveals the prize, discard; opening door 2 shows an empty door (1/6), and switching to door 3 wins.",
+          "The cases matching 'the host showed an empty door' are 4, with total probability 4/6; switching wins in 2 of them, probability 2/6. So the conditional probability is (2/6) ÷ (4/6) = 1/2.",
+          "This differs from the usual three-door problem, where the host knows and always opens an empty door, so his action does not depend on the luck of the draw and switching wins with probability 2/3. Here, showing an empty door is itself a random outcome, which makes 'prize behind door 1' relatively more likely, and the two doors become equally good. The answer is B."
+        ],
+        "ja": [
+          "賞品は 1、2、3 番に各 1/3、司会者が開けるのは 2 番か 3 番が各 1/2 です。6 通りすべて（各 1/6）を書き出します。",
+          "賞品が 1 番：2 番を開けても 3 番を開けても空の扉で、各 1/6。どちらも変えると負けです。",
+          "賞品が 2 番：2 番を開けると賞品が見えてしまい、問題の状況と合わないので除外します。3 番を開けると空（1/6）で、2 番に変えれば勝ちです。",
+          "賞品が 3 番：3 番を開けると賞品が見えるので除外。2 番を開けると空（1/6）で、3 番に変えれば勝ちです。",
+          "「司会者が空の扉を開けた」に合う場合は 4 通りで確率の合計は 4/6、そのうち変えて勝つのは 2 通りで 2/6 です。条件付き確率は (2/6) ÷ (4/6) = 1/2 です。",
+          "ふつうの 3 つの扉の問題では、司会者は場所を知っていて必ず空の扉を開けるので、変えると勝つ確率は 2/3 です。ここでは空の扉が出たこと自体が偶然の結果で、「賞品が 1 番」の場合が相対的に起こりやすくなり、2 つの扉は同じ確率になります。答えは B です。"
+        ]
+      },
+      "figure": {
+        "type": "custom",
+        "kind": "none",
+        "params": {}
+      },
+      "source": {
+        "type": "rewritten_olympiad_style",
+        "name": "MathSpring Editorial",
+        "reference": "logic-grade12-foundation",
+        "notes": "Ignorant-host variant of the Monty Hall problem, solved by listing the six equally likely cases and conditioning."
+      },
+      "reviewStatus": "ok"
     }
   ]
 }
